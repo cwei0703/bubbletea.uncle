@@ -336,95 +336,98 @@
       color: #b78d70; margin: -2px 0;
     }
 
-    .journal-stage {
+    /* 手搖杯小記者特報（小報紙卡片） */
+    .reporter-stage {
       position: relative;
       flex: 1 1 auto;
       min-height: 280px;
-      background: linear-gradient(180deg, #fff9f4 0%, #fdf2e9 100%);
-      border: 2px dashed #e7cbb6;
+      background: linear-gradient(180deg, #fffdf9 0%, #fdf3e8 100%);
+      border: 2px dashed #d6b89c;
       border-radius: 22px;
       padding: 16px;
-      overflow: hidden;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .journal-stage::before {
-      content: "";
-      position: absolute;
-      top: -8px;
-      left: 50%;
-      width: 74px;
-      height: 18px;
-      transform: translateX(-50%) rotate(-2.5deg);
-      background: rgba(216, 164, 127, 0.55);
-      border-radius: 4px;
-      box-shadow: 0 2px 6px rgba(120, 86, 62, 0.12);
-      pointer-events: none;
-      z-index: 60;
-    }
-    .journal-stage.pop {
+    .reporter-stage.pop {
       animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .journal-collage-layer {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 248px;
-    }
-    .journal-polaroid {
-      position: absolute;
-      width: 56%;
-      max-width: 225px;
-      background: #fffdf9;
-      padding: 8px 8px 20px;
-      border-radius: 10px;
-      border: 1px solid #efe0d3;
-      box-shadow: 0 10px 22px rgba(120, 86, 62, 0.14);
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .journal-polaroid::before {
-      content: "";
-      position: absolute;
-      top: -7px;
-      left: 50%;
-      width: 54px;
-      height: 14px;
-      transform: translateX(-50%) rotate(-2deg);
-      background: rgba(219, 192, 162, 0.75);
-      border-radius: 3px;
-      pointer-events: none;
-    }
-    .journal-polaroid:hover {
-      box-shadow: 0 16px 30px rgba(120, 86, 62, 0.24);
-    }
-    .journal-polaroid img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-    .journal-collage-layer.is-single .journal-polaroid {
-      width: 72%;
-      max-width: 270px;
-    }
-    .journal-collage-layer.is-many {
+    .reporter-masthead {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-content: flex-start;
-      min-height: 0;
-      height: auto;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid #ead8c5;
+      padding-bottom: 8px;
+      font-size: 12px;
+      color: #8c6d53;
+      font-weight: 700;
     }
-    .journal-collage-layer.is-many .journal-polaroid {
-      position: relative;
-      left: auto !important;
-      top: auto !important;
-      width: calc(50% - 5px);
-      max-width: none;
+    .reporter-paper {
+      background: #ffffff;
+      border: 1.5px solid #edd9c6;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(120, 86, 62, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .reporter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .reporter-brand {
+      display: inline-block;
+      background: #fff2e8;
+      color: #8c4a27;
+      border: 1px solid #ead2c0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .reporter-stars {
+      color: #d48c3a;
+      font-size: 13px;
+      letter-spacing: 1px;
+      font-weight: 700;
+    }
+    .reporter-headline {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .reporter-headline a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .reporter-headline a:hover {
+      text-decoration: underline;
+    }
+    .reporter-bubble {
+      background: #fff8f2;
+      border-left: 4px solid #d8a47f;
+      border-radius: 0 10px 10px 0;
+      padding: 9px 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #6b5240;
+    }
+    .reporter-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .reporter-index {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; max-height: 430px; -webkit-overflow-scrolling: touch; }
@@ -562,18 +565,29 @@
           </div>
         </div>
 
-        <div id="journalPhotoCard" class="card grow">
+        <div id="reporterCard" class="card grow">
           <div class="card-head">
             <h2>
               <span class="sec-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h5"/></svg>
               </span>
-              照片手帳
+              手搖杯小記者特報
             </h2>
-            <span id="journalDateBadge" class="date-pill">-</span>
+            <span id="reporterUpdated" class="date-pill">-</span>
           </div>
-          <div id="journalPhotoStage" class="journal-stage">
-            <div class="drink-empty">這天沒有貼照片</div>
+          <div id="reporterStage" class="reporter-stage">
+            <div class="reporter-masthead">
+              <span>BUBBLETEA DAILY</span>
+              <span id="reporterSource">自動採訪中</span>
+            </div>
+            <div id="reporterBody" class="reporter-paper">
+              <div class="drink-empty">正在整理最新新品快報…</div>
+            </div>
+            <div class="reporter-footer">
+              <button id="reporterPrev" type="button" class="soft-btn">‹ 上一則</button>
+              <span id="reporterIndex" class="reporter-index">0 / 0</span>
+              <button id="reporterNext" type="button" class="soft-btn">下一則 ›</button>
+            </div>
           </div>
         </div>
       </div>
@@ -650,7 +664,9 @@
 
     let allRows = [];
     let year2025ByDate = {};
-    let threadsPhotosByDate = {};
+    let newsItems = [];
+    let newsUpdatedAt = '';
+    let reporterIdx = 0;
     let activeMonth = '';
     let selectedDate = '';
     let sortKey = '';
@@ -690,53 +706,6 @@
       return `${now.getMonth() + 1}/${now.getDate()}`;
     };
     const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-    function hashDateSeed(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return Math.abs(h >>> 0);
-    }
-
-    function getCollageLayout(mdKey, count) {
-      const seed = hashDateSeed(mdKey || '00/00');
-      const rand = (offset) => ((seed + offset * 2654435761) % 1000) / 1000;
-
-      if (count === 1) {
-        return [{
-          left: '14%',
-          top: '12%',
-          rotate: ((rand(1) * 6) - 3).toFixed(1) + 'deg',
-          z: 2
-        }];
-      }
-
-      if (count === 2) {
-        return [
-          {
-            left: '4%',
-            top: '6%',
-            rotate: (-6 - rand(2) * 3).toFixed(1) + 'deg',
-            z: 2
-          },
-          {
-            left: '40%',
-            top: '32%',
-            rotate: (4 + rand(3) * 4).toFixed(1) + 'deg',
-            z: 3
-          }
-        ];
-      }
-
-      return Array.from({ length: count }, (_, idx) => ({
-        left: '0%',
-        top: '0%',
-        rotate: ((rand(idx + 10) * 8) - 4).toFixed(1) + 'deg',
-        z: 2 + idx
-      }));
-    }
 
     function scrollToCompareOnMobile() {
       if (window.innerWidth <= 1024) {
@@ -903,72 +872,39 @@
       }));
     }
 
-    function getPhotosList(key) {
-      if (!threadsPhotosByDate || !key) return [];
-      const val = threadsPhotosByDate[key];
-      if (Array.isArray(val)) return val.filter(Boolean);
-      if (typeof val === 'string' && val.trim()) return [val.trim()];
-      return [];
-    }
+    function renderReporterCard(animate = false) {
+      const stage = document.getElementById('reporterStage');
+      const body = document.getElementById('reporterBody');
+      const updated = document.getElementById('reporterUpdated');
+      const source = document.getElementById('reporterSource');
+      const idxEl = document.getElementById('reporterIndex');
+      if (!stage || !body) return;
 
-    function renderJournalPhoto(mdKey, animate = false) {
-      const key = mdKey || getTodayKey();
-      const [m, d] = key.split('/');
-      const badge = document.getElementById('journalDateBadge');
-      const stage = document.getElementById('journalPhotoStage');
-      if (badge) badge.textContent = (m && d) ? `${Number(m)}月${Number(d)}日` : key;
-      if (!stage) return;
+      updated.textContent = newsUpdatedAt ? `更新 ${newsUpdatedAt}` : '待同步';
 
-      const photos = getPhotosList(key);
-      stage.innerHTML = '';
-
-      if (!photos.length) {
-        stage.innerHTML = '<div class="drink-empty">這天沒有貼照片</div>';
-      } else {
-        const layer = document.createElement('div');
-        layer.className = 'journal-collage-layer';
-        if (photos.length === 1) layer.classList.add('is-single');
-        if (photos.length >= 3) layer.classList.add('is-many');
-
-        const layouts = getCollageLayout(key, photos.length);
-        let topZ = 10;
-
-        const syncEmptyState = () => {
-          if (!layer.querySelector('.journal-polaroid')) {
-            stage.innerHTML = '<div class="drink-empty">這天沒有貼照片</div>';
-          }
-        };
-
-        photos.forEach((url, idx) => {
-          const pos = layouts[idx] || layouts[layouts.length - 1];
-          const card = document.createElement('div');
-          card.className = 'journal-polaroid';
-          card.style.left = pos.left;
-          card.style.top = pos.top;
-          card.style.zIndex = String(pos.z);
-          card.style.transform = `rotate(${pos.rotate})`;
-
-          const img = document.createElement('img');
-          img.src = url;
-          img.alt = `${m}月${d}日照片 ${idx + 1}`;
-          img.loading = 'lazy';
-          img.referrerPolicy = 'no-referrer';
-          img.addEventListener('error', () => {
-            card.remove();
-            syncEmptyState();
-          }, { once: true });
-
-          card.addEventListener('click', () => {
-            topZ += 1;
-            card.style.zIndex = String(topZ);
-          });
-
-          card.appendChild(img);
-          layer.appendChild(card);
-        });
-
-        stage.appendChild(layer);
+      if (!Array.isArray(newsItems) || !newsItems.length) {
+        body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報，跑完 NewsSync 的 testSyncNews 就會出現囉！</div>';
+        source.textContent = 'BUBBLETEA DAILY';
+        idxEl.textContent = '0 / 0';
+        return;
       }
+
+      if (reporterIdx >= newsItems.length) reporterIdx = 0;
+      const item = newsItems[reporterIdx];
+      const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
+
+      source.textContent = item.source || '手搖情報';
+      body.innerHTML = `
+        <div class="reporter-meta">
+          <span class="reporter-brand">${esc(item.brand || '手搖情報')}${item.date ? ` ・ ${esc(item.date)}` : ''}</span>
+          <span class="reporter-stars">${esc(item.stars || '★★★★☆')}</span>
+        </div>
+        <div class="reporter-headline">
+          <a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a>
+        </div>
+        <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '最新手搖新品情報，點標題看原文！')}</div>
+      `;
+      idxEl.textContent = `${reporterIdx + 1} / ${newsItems.length}`;
 
       if (animate) {
         stage.classList.remove('pop');
@@ -1039,7 +975,6 @@
         void box.offsetWidth;
         box.classList.add('pop');
       }
-      renderJournalPhoto(key, animate);
     }
 
     function pickRandomDay(rows) {
@@ -1123,6 +1058,7 @@
 
       renderHeatmap(rows);
       renderShopBubbles(topShops);
+      renderReporterCard(false);
 
       const months = [...new Set(allRows.map((r) => r.month).filter((m) => m !== '其他'))]
         .sort((a,b) => parseInt(a,10) - parseInt(b,10));
@@ -1200,7 +1136,9 @@
 
         allRows = normalizeRows(payload.rows || []);
         year2025ByDate = payload.year2025ByDate || {};
-        threadsPhotosByDate = payload.threadsPhotosByDate || {};
+        newsItems = Array.isArray(payload.newsItems) ? payload.newsItems : [];
+        newsUpdatedAt = payload.newsUpdatedAt || '';
+        reporterIdx = 0;
 
         buildFilters(allRows);
         renderDashboard();
@@ -1208,7 +1146,9 @@
         showError('讀取資料失敗：' + (err && err.message ? err.message : String(err)));
         allRows = normalizeRows(FALLBACK_DATA);
         year2025ByDate = {};
-        threadsPhotosByDate = {};
+        newsItems = [];
+        newsUpdatedAt = '';
+        reporterIdx = 0;
         buildFilters(allRows);
         renderDashboard();
       } finally {
@@ -1226,6 +1166,16 @@
       renderCompare(selectedDate, true);
     });
     document.getElementById('randomDayBtn').addEventListener('click', () => pickRandomDay(getFilteredRows()));
+    document.getElementById('reporterPrev').addEventListener('click', () => {
+      if (!newsItems.length) return;
+      reporterIdx = (reporterIdx - 1 + newsItems.length) % newsItems.length;
+      renderReporterCard(true);
+    });
+    document.getElementById('reporterNext').addEventListener('click', () => {
+      if (!newsItems.length) return;
+      reporterIdx = (reporterIdx + 1) % newsItems.length;
+      renderReporterCard(true);
+    });
     document.querySelectorAll('th[data-key]').forEach((th) => {
       th.addEventListener('click', () => {
         const k = th.dataset.key;
@@ -1235,7 +1185,7 @@
       });
     });
     window.addEventListener('DOMContentLoaded', () => {
-      renderJournalPhoto(getTodayKey(), false);
+      renderReporterCard(false);
       loadData(false);
     });
   </script>
