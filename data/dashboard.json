@@ -1,0 +1,30 @@
+{
+  "rows": [
+    {
+      "date": "12月22日",
+      "mdKey": "12/22",
+      "shop": "50嵐",
+      "item": "波霸綠茶拿鐵",
+      "sugar": "微糖",
+      "ice": "少冰",
+      "topping": "波霸",
+      "size": "L",
+      "price": 75,
+      "note": "測試用資料"
+    }
+  ],
+  "year2025ByDate": {
+    "12/22": [
+      {
+        "shop": "得正",
+        "item": "輕烏龍鮮奶",
+        "sugar": "微糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": 65
+      }
+    ]
+  },
+  "threadsPhotosByDate": {}
+}
