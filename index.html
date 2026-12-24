@@ -339,16 +339,15 @@
     .journal-stage {
       position: relative;
       flex: 1 1 auto;
-      min-height: 240px;
+      min-height: 280px;
       background: linear-gradient(180deg, #fff9f4 0%, #fdf2e9 100%);
       border: 2px dashed #e7cbb6;
       border-radius: 22px;
-      padding: 18px 16px 16px;
+      padding: 16px;
+      overflow: hidden;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
     }
     .journal-stage::before {
       content: "";
@@ -362,34 +361,70 @@
       border-radius: 4px;
       box-shadow: 0 2px 6px rgba(120, 86, 62, 0.12);
       pointer-events: none;
+      z-index: 60;
     }
     .journal-stage.pop {
       animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .polaroid-grid {
+    .journal-collage-layer {
+      position: relative;
       width: 100%;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+      height: 100%;
+      min-height: 248px;
     }
-    .polaroid-frame {
-      width: 100%;
-      background: #ffffff;
-      padding: 10px 10px 22px;
-      border-radius: 12px;
+    .journal-polaroid {
+      position: absolute;
+      width: 56%;
+      max-width: 225px;
+      background: #fffdf9;
+      padding: 8px 8px 20px;
+      border-radius: 10px;
       border: 1px solid #efe0d3;
-      box-shadow: 0 10px 22px rgba(120, 86, 62, 0.12);
-      transform: rotate(-0.8deg);
+      box-shadow: 0 10px 22px rgba(120, 86, 62, 0.14);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .polaroid-frame:nth-child(even) {
-      transform: rotate(0.8deg);
+    .journal-polaroid::before {
+      content: "";
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      width: 54px;
+      height: 14px;
+      transform: translateX(-50%) rotate(-2deg);
+      background: rgba(219, 192, 162, 0.75);
+      border-radius: 3px;
+      pointer-events: none;
     }
-    .polaroid-frame img {
+    .journal-polaroid:hover {
+      box-shadow: 0 16px 30px rgba(120, 86, 62, 0.24);
+    }
+    .journal-polaroid img {
       display: block;
       width: 100%;
       aspect-ratio: 4 / 3;
       object-fit: cover;
-      border-radius: 8px;
+      border-radius: 6px;
+    }
+    .journal-collage-layer.is-single .journal-polaroid {
+      width: 72%;
+      max-width: 270px;
+    }
+    .journal-collage-layer.is-many {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-content: flex-start;
+      min-height: 0;
+      height: auto;
+    }
+    .journal-collage-layer.is-many .journal-polaroid {
+      position: relative;
+      left: auto !important;
+      top: auto !important;
+      width: calc(50% - 5px);
+      max-width: none;
     }
 
     .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; max-height: 430px; -webkit-overflow-scrolling: touch; }
@@ -656,6 +691,53 @@
     };
     const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
+    function hashDateSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h >>> 0);
+    }
+
+    function getCollageLayout(mdKey, count) {
+      const seed = hashDateSeed(mdKey || '00/00');
+      const rand = (offset) => ((seed + offset * 2654435761) % 1000) / 1000;
+
+      if (count === 1) {
+        return [{
+          left: '14%',
+          top: '12%',
+          rotate: ((rand(1) * 6) - 3).toFixed(1) + 'deg',
+          z: 2
+        }];
+      }
+
+      if (count === 2) {
+        return [
+          {
+            left: '4%',
+            top: '6%',
+            rotate: (-6 - rand(2) * 3).toFixed(1) + 'deg',
+            z: 2
+          },
+          {
+            left: '40%',
+            top: '32%',
+            rotate: (4 + rand(3) * 4).toFixed(1) + 'deg',
+            z: 3
+          }
+        ];
+      }
+
+      return Array.from({ length: count }, (_, idx) => ({
+        left: '0%',
+        top: '0%',
+        rotate: ((rand(idx + 10) * 8) - 4).toFixed(1) + 'deg',
+        z: 2 + idx
+      }));
+    }
+
     function scrollToCompareOnMobile() {
       if (window.innerWidth <= 1024) {
         const target = document.getElementById('compareCard');
@@ -834,31 +916,58 @@
       const [m, d] = key.split('/');
       const badge = document.getElementById('journalDateBadge');
       const stage = document.getElementById('journalPhotoStage');
-      if (badge) badge.textContent = `${m}月${d}日`;
+      if (badge) badge.textContent = (m && d) ? `${Number(m)}月${Number(d)}日` : key;
       if (!stage) return;
 
       const photos = getPhotosList(key);
+      stage.innerHTML = '';
+
       if (!photos.length) {
         stage.innerHTML = '<div class="drink-empty">這天沒有貼照片</div>';
       } else {
-        stage.innerHTML = `
-          <div class="polaroid-grid">
-            ${photos.map((url) => `
-              <div class="polaroid-frame">
-                <img src="${esc(url)}" alt="${esc(m)}月${esc(d)}日照片" loading="lazy" referrerpolicy="no-referrer" />
-              </div>
-            `).join('')}
-          </div>
-        `;
-        stage.querySelectorAll('img').forEach((img) => {
+        const layer = document.createElement('div');
+        layer.className = 'journal-collage-layer';
+        if (photos.length === 1) layer.classList.add('is-single');
+        if (photos.length >= 3) layer.classList.add('is-many');
+
+        const layouts = getCollageLayout(key, photos.length);
+        let topZ = 10;
+
+        const syncEmptyState = () => {
+          if (!layer.querySelector('.journal-polaroid')) {
+            stage.innerHTML = '<div class="drink-empty">這天沒有貼照片</div>';
+          }
+        };
+
+        photos.forEach((url, idx) => {
+          const pos = layouts[idx] || layouts[layouts.length - 1];
+          const card = document.createElement('div');
+          card.className = 'journal-polaroid';
+          card.style.left = pos.left;
+          card.style.top = pos.top;
+          card.style.zIndex = String(pos.z);
+          card.style.transform = `rotate(${pos.rotate})`;
+
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = `${m}月${d}日照片 ${idx + 1}`;
+          img.loading = 'lazy';
+          img.referrerPolicy = 'no-referrer';
           img.addEventListener('error', () => {
-            const frame = img.closest('.polaroid-frame');
-            if (frame) frame.remove();
-            if (!stage.querySelector('.polaroid-frame')) {
-              stage.innerHTML = '<div class="drink-empty">這天沒有貼照片</div>';
-            }
+            card.remove();
+            syncEmptyState();
           }, { once: true });
+
+          card.addEventListener('click', () => {
+            topZ += 1;
+            card.style.zIndex = String(topZ);
+          });
+
+          card.appendChild(img);
+          layer.appendChild(card);
         });
+
+        stage.appendChild(layer);
       }
 
       if (animate) {
