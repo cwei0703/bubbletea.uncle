@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手搖杯杯ㄉ紀錄</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #fdf6f0;
+      --card: #ffffff;
+      --ink: #46352c;
+      --muted: #8d7668;
+      --line: #f1e3d8;
+      --cream: #fff8f2;
+      --milk-tea: #d8a47f;
+      --taro: #b892b8;
+      --matcha: #8ab17d;
+      --peach: #f4a28c;
+      --shadow: 0 8px 24px rgba(120, 86, 62, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at top right, #fff1e6 0%, var(--bg) 55%);
+      color: var(--ink);
+    }
+    body { padding: 22px; }
+    .wrap { max-width: 1260px; width: 100%; margin: 0 auto; min-width: 0; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 16px;
+      background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+      padding: 18px 22px; box-shadow: var(--shadow); min-width: 0; max-width: 100%;
+    }
+    .title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .title-icon {
+      width: 44px; height: 44px; flex: 0 0 44px;
+      border-radius: 14px; background: #fff2e8; border: 1.5px solid var(--line);
+      display: grid; place-items: center; color: #b87449;
+      padding: 0; cursor: pointer; box-shadow: none;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .title-icon:hover {
+      background: #ffe6d4;
+      transform: translateY(-1px) scale(1.04);
+    }
+    .title-icon:active { transform: scale(0.96); }
+    .title-icon.spinning svg { animation: spinSync 0.8s linear infinite; }
+    @keyframes spinSync {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; }
+    button {
+      padding: 10px 16px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #d8a47f, #c2855b);
+      color: #fff; font-weight: 600; font-size: 14px; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(194, 133, 91, 0.25);
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button.soft-btn {
+      padding: 6px 12px; font-size: 12px;
+      background: #fff2e8; color: #8c4a27; border: 1.5px solid #ead2c0;
+      box-shadow: none;
+    }
+    button.soft-btn:hover { background: #ffe5d2; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 18px; min-width: 0; max-width: 100%;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+    .pill {
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: var(--card); color: var(--ink); font-size: 13px; cursor: pointer;
+      box-shadow: none;
+    }
+    .pill.active {
+      background: var(--milk-tea); color: #fff; border-color: var(--milk-tea);
+    }
+    select, input[type="search"] {
+      padding: 9px 14px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: var(--card); color: var(--ink); font-size: 14px; outline: none;
+      min-width: 0; max-width: 100%;
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; margin-bottom: 18px; width: 100%;
+    }
+    .kpi {
+      background: var(--card); border: 2px solid var(--line); border-radius: 22px;
+      padding: 16px 18px; box-shadow: var(--shadow); min-width: 0; max-width: 100%;
+    }
+    .kpi .label { font-size: 13px; color: var(--muted); }
+    .kpi .val { font-size: 26px; font-weight: 800; margin-top: 6px; word-break: break-word; }
+    .grid-2 {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px; margin-bottom: 18px; width: 100%;
+    }
+    .grid-compare {
+      display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1.25fr);
+      gap: 16px; margin-bottom: 18px; align-items: stretch; width: 100%;
+    }
+    .right-stack {
+      display: flex; flex-direction: column; gap: 16px; min-width: 0; max-width: 100%;
+    }
+    .card {
+      background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+      padding: 18px 20px; box-shadow: var(--shadow); min-width: 0; max-width: 100%;
+      scroll-margin-top: 16px;
+      margin-bottom: 18px;
+    }
+    .grid-compare .card, .grid-2 .card, .right-stack .card { margin-bottom: 0; }
+    .card.grow {
+      flex: 1 1 auto; display: flex; flex-direction: column;
+      min-height: 0; overflow: hidden;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 16px; display: flex; align-items: center; gap: 8px;
+    }
+    .card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 12px;
+    }
+    .card-head h2 { margin: 0; }
+    .card-actions { display: flex; gap: 6px; align-items: center; }
+    .sec-icon {
+      width: 24px; height: 24px; flex: 0 0 24px;
+      border-radius: 8px; background: #fff2e8; color: #b87449;
+      display: inline-grid; place-items: center;
+    }
+    .chart-box { position: relative; height: 280px; width: 100%; max-width: 100%; }
+
+    .bubble-stage {
+      min-height: 280px;
+      border-radius: 18px;
+      padding: 16px 12px;
+      background: radial-gradient(circle at 30% 20%, #fffaf5, #f6e6d8);
+      border: 1.5px dashed #e7cbb6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .bubble-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .bubble {
+      position: relative;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6px;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        inset -6px -8px 14px rgba(58, 32, 16, 0.16),
+        inset 4px 5px 10px rgba(255, 255, 255, 0.35),
+        0 8px 16px rgba(120, 86, 62, 0.16);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .bubble::before {
+      content: "";
+      position: absolute;
+      top: 16%;
+      right: 20%;
+      width: 20%;
+      height: 12%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.58);
+      transform: rotate(32deg);
+      pointer-events: none;
+    }
+    .bubble::after {
+      content: "";
+      position: absolute;
+      top: 30%;
+      right: 14%;
+      width: 7%;
+      height: 7%;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.48);
+      pointer-events: none;
+    }
+    .bubble:hover {
+      transform: translateY(-4px) scale(1.09);
+      box-shadow:
+        inset -6px -8px 14px rgba(58, 32, 16, 0.18),
+        inset 4px 5px 10px rgba(255, 255, 255, 0.4),
+        0 14px 24px rgba(120, 86, 62, 0.24);
+      z-index: 2;
+    }
+    .bubble.active-shop {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+    .bubble .rank-tag {
+      font-size: 10px;
+      font-weight: 800;
+      opacity: 0.85;
+      line-height: 1;
+      margin-bottom: 1px;
+    }
+    .bubble strong {
+      font-size: 11.5px;
+      line-height: 1.15;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      max-width: 90%;
+    }
+    .bubble span.cups {
+      font-size: 10.5px;
+      opacity: 0.92;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .bubble-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: right;
+    }
+
+    .heatmap-months {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .month-box {
+      background: var(--cream);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .month-title {
+      font-size: 13px; font-weight: 700; color: var(--ink);
+      margin-bottom: 6px; display: flex; justify-content: space-between;
+    }
+    .month-title span { color: var(--muted); font-weight: 500; }
+    .weekday-row, .month-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    }
+    .weekday-row {
+      font-size: 10px; color: var(--muted); text-align: center; margin-bottom: 4px;
+    }
+    .cell {
+      aspect-ratio: 1; border-radius: 5px; background: #f6ece4;
+      border: 1px solid #ead8c9; cursor: pointer; transition: transform 0.12s;
+    }
+    .cell.empty {
+      background: transparent; border-color: transparent; cursor: default;
+    }
+    .cell:not(.empty):hover { transform: scale(1.15); z-index: 2; }
+    .cell.l1 { background: #f4d5be; }
+    .cell.l2 { background: #e5b28e; }
+    .cell.l3 { background: #c9865b; }
+    .cell.selected { outline: 2.5px solid var(--ink); }
+    .legend {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--muted); margin-top: 12px;
+    }
+
+    .compare-stage {
+      background: linear-gradient(180deg, #fff9f4 0%, #fdf2e9 100%);
+      border: 2px dashed #e7cbb6;
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .compare-stage.pop {
+      animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes cardPop {
+      0% { transform: scale(0.97) rotate(-0.6deg); opacity: 0.75; }
+      60% { transform: scale(1.015) rotate(0.4deg); }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .compare-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .date-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #ffffff; border: 1.5px solid #edd6c4; border-radius: 999px;
+      padding: 4px 12px; font-weight: 800; font-size: 13px; color: var(--ink);
+    }
+    .vibe-badge {
+      font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: #f5e6f5; color: #7c4d7c;
+    }
+    .ticket-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 4px 12px rgba(120, 86, 62, 0.05);
+    }
+    .ticket-card.y26 { border-left: 5px solid #d8a47f; }
+    .ticket-card.y25 { border-left: 5px solid #8ab17d; }
+    .compare-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px;
+      border-radius: 999px; margin-bottom: 6px;
+    }
+    .tag-26 { background: #ffe8d6; color: #8c4a27; }
+    .tag-25 { background: #e8f3e6; color: #3d683b; }
+    .drink-line {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      gap: 6px; padding: 3px 0;
+    }
+    .drink-line + .drink-line { border-top: 1px dashed #f1e3d8; margin-top: 4px; padding-top: 6px; }
+    .drink-main { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .drink-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .drink-price {
+      font-size: 12px; font-weight: 700; color: #9c623b;
+      background: #fff3ea; padding: 2px 8px; border-radius: 999px;
+    }
+    .drink-empty { font-size: 13px; color: var(--muted); font-style: italic; }
+    .vs-divider {
+      text-align: center; font-size: 10.5px; font-weight: 800; letter-spacing: 2px;
+      color: #b78d70; margin: -2px 0;
+    }
+
+    .journal-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 240px;
+      background: linear-gradient(180deg, #fff9f4 0%, #fdf2e9 100%);
+      border: 2px dashed #e7cbb6;
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .journal-stage::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 74px;
+      height: 18px;
+      transform: translateX(-50%) rotate(-2.5deg);
+      background: rgba(216, 164, 127, 0.55);
+      border-radius: 4px;
+      box-shadow: 0 2px 6px rgba(120, 86, 62, 0.12);
+      pointer-events: none;
+    }
+    .journal-stage.pop {
+      animation: cardPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .polaroid-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .polaroid-frame {
+      width: 100%;
+      background: #ffffff;
+      padding: 10px 10px 22px;
+      border-radius: 12px;
+      border: 1px solid #efe0d3;
+      box-shadow: 0 10px 22px rgba(120, 86, 62, 0.12);
+      transform: rotate(-0.8deg);
+    }
+    .polaroid-frame:nth-child(even) {
+      transform: rotate(0.8deg);
+    }
+    .polaroid-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; max-height: 430px; -webkit-overflow-scrolling: touch; }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 13px; line-height: 1.45; font-family: inherit;
+    }
+    th, td {
+      padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left;
+      white-space: nowrap; font-size: 13px; line-height: 1.45; font-family: inherit;
+      vertical-align: middle;
+    }
+    th {
+      color: var(--muted); font-weight: 600; cursor: pointer;
+      position: sticky; top: 0; background: var(--card); z-index: 1;
+    }
+    td { color: var(--ink); font-weight: 400; }
+    .td-2025 {
+      color: var(--ink); font-weight: 400; font-size: 13px;
+      line-height: 1.45; font-family: inherit;
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      background: #fff2e8; color: #8b5434; font-size: 12px; font-weight: 500;
+      line-height: 1.35;
+    }
+    .err {
+      background: #fff0f0; color: #a62626; border: 1.5px solid #f5c2c2;
+      padding: 12px 16px; border-radius: 16px; margin-bottom: 14px; display: none;
+    }
+    @media (max-width: 1024px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-compare { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 920px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      body { padding: 12px; -webkit-text-size-adjust: 100%; }
+      header { padding: 14px 16px; border-radius: 18px; width: 100%; }
+      h1 { font-size: 19px; }
+      .controls { flex-direction: column; align-items: stretch; width: 100%; }
+      .pills {
+        display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+        width: 100%; max-width: 100%; padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+      }
+      .pills::-webkit-scrollbar { display: none; }
+      .pill { flex: 0 0 auto; white-space: nowrap; }
+      select, input[type="search"] { width: 100%; max-width: 100%; min-width: 0; border-radius: 12px; }
+      .kpis { gap: 10px; width: 100%; }
+      .kpi .val { font-size: 21px; }
+      .card { padding: 14px; border-radius: 18px; width: 100%; }
+      .chart-box { height: 240px; }
+      .heatmap-months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      table, th, td, .td-2025 { font-size: 13px; line-height: 1.45; font-weight: 400; }
+      th { font-weight: 600; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title-group">
+        <button id="reloadBtn" type="button" class="title-icon" title="點擊重新同步資料" aria-label="重新同步資料">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 9h14l-1.5 11a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8L5 9z"/>
+            <path d="M4 9h16"/>
+            <path d="M10 9l3-6 3 2"/>
+            <circle cx="9.5" cy="17" r="1" fill="currentColor"/>
+            <circle cx="13" cy="18.5" r="1" fill="currentColor"/>
+            <circle cx="15" cy="15.5" r="1" fill="currentColor"/>
+          </svg>
+        </button>
+        <div>
+          <h1>手搖杯杯ㄉ紀錄</h1>
+        </div>
+      </div>
+    </header>
+
+    <div id="errorBox" class="err"></div>
+
+    <div class="controls">
+      <div id="monthPills" class="pills"></div>
+      <select id="shopFilter"><option value="">全部店家</option></select>
+      <input id="searchInput" type="search" placeholder="搜尋品名、加料、備註..." />
+    </div>
+
+    <section class="kpis">
+      <div class="kpi"><div class="label">總杯數</div><div id="kpiCount" class="val">-</div></div>
+      <div class="kpi"><div class="label">總花費</div><div id="kpiSpend" class="val">-</div></div>
+      <div class="kpi"><div class="label">平均單價</div><div id="kpiAvg" class="val">-</div></div>
+      <div class="kpi"><div class="label">最常喝店家</div><div id="kpiTopShop" class="val">-</div></div>
+    </section>
+
+    <section class="grid-compare">
+      <div class="card">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          </span>
+          喝飲料熱力圖（點日期看喝什麼呢）
+        </h2>
+        <div id="heatmap" class="heatmap-months"></div>
+        <div class="legend">
+          <span>少</span>
+          <span class="cell" style="width:14px;height:14px;display:inline-block;"></span>
+          <span class="cell l1" style="width:14px;height:14px;display:inline-block;"></span>
+          <span class="cell l2" style="width:14px;height:14px;display:inline-block;"></span>
+          <span class="cell l3" style="width:14px;height:14px;display:inline-block;"></span>
+          <span>多</span>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div id="compareCard" class="card">
+          <div class="card-head">
+            <h2>
+              <span class="sec-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 9h6l-1 10H5L4 9z"/>
+                  <path d="M14 9h6l-1 10h-4l-1-10z"/>
+                  <path d="M7 5v4M17 5v4"/>
+                </svg>
+              </span>
+              同一天喝什麼呢
+            </h2>
+            <div class="card-actions">
+              <button id="todayDayBtn" type="button" class="soft-btn">今天</button>
+              <button id="randomDayBtn" type="button" class="soft-btn">隨機抽一天</button>
+            </div>
+          </div>
+          <div id="compareBox" class="compare-stage">
+            <div class="drink-empty">居然沒喝！</div>
+          </div>
+        </div>
+
+        <div id="journalPhotoCard" class="card grow">
+          <div class="card-head">
+            <h2>
+              <span class="sec-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              照片手帳
+            </h2>
+            <span id="journalDateBadge" class="date-pill">-</span>
+          </div>
+          <div id="journalPhotoStage" class="journal-stage">
+            <div class="drink-empty">這天沒有貼照片</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9h12v5a6 6 0 0 1-12 0V9z"/><path d="M12 15v5M8 20h8"/></svg>
+          </span>
+          愛店排行 Top 10
+        </h2>
+        <div id="shopBubbles" class="bubble-stage"></div>
+        <div class="bubble-hint">顏色深淺代表名次｜點珍珠可直接看該店每月杯數及花費</div>
+      </div>
+      <div class="card">
+        <h2>
+          <span class="sec-icon" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-6"/></svg>
+          </span>
+          月度杯數與花費
+        </h2>
+        <div class="chart-box"><canvas id="monthChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>
+        <span class="sec-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </span>
+        喝飲料明細
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-key="date">日期</th>
+              <th data-key="shop">店名</th>
+              <th data-key="item">品名</th>
+              <th data-key="sugar">甜度</th>
+              <th data-key="ice">冰塊</th>
+              <th data-key="topping">加料</th>
+              <th data-key="size">容量</th>
+              <th data-key="price">價錢</th>
+              <th data-key="note">備註</th>
+              <th>2025 同期</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const FALLBACK_DATA = [
+      { date: '1月2日', shop: '50嵐', item: '綠茶拿鐵', sugar: '微糖', ice: '熱', topping: '波霸', size: 'L', price: 75, note: '', y2025Shop: '得正', y2025Item: '輕烏龍鮮奶' }
+    ];
+
+    const RANK_COLORS = [
+      { bg: 'radial-gradient(circle at 35% 30%, #a5613a 0%, #6f3719 100%)', fg: '#ffffff' },
+      { bg: 'radial-gradient(circle at 35% 30%, #bc754a 0%, #8c4b28 100%)', fg: '#ffffff' },
+      { bg: 'radial-gradient(circle at 35% 30%, #cf895e 0%, #a35e37 100%)', fg: '#ffffff' },
+      { bg: 'radial-gradient(circle at 35% 30%, #db9d73 0%, #b87449 100%)', fg: '#ffffff' },
+      { bg: 'radial-gradient(circle at 35% 30%, #e4b18b 0%, #c88961 100%)', fg: '#ffffff' },
+      { bg: 'radial-gradient(circle at 35% 30%, #ecc2a2 0%, #d49f7b 100%)', fg: '#46352c' },
+      { bg: 'radial-gradient(circle at 35% 30%, #f2d1b6 0%, #dfb292 100%)', fg: '#46352c' },
+      { bg: 'radial-gradient(circle at 35% 30%, #f6dec8 0%, #e6c2a6 100%)', fg: '#46352c' },
+      { bg: 'radial-gradient(circle at 35% 30%, #f9e8d8 0%, #edd0ba 100%)', fg: '#46352c' },
+      { bg: 'radial-gradient(circle at 35% 30%, #fcf1e6 0%, #f2dccb 100%)', fg: '#46352c' }
+    ];
+
+    let allRows = [];
+    let year2025ByDate = {};
+    let threadsPhotosByDate = {};
+    let activeMonth = '';
+    let selectedDate = '';
+    let sortKey = '';
+    let sortAsc = true;
+    const charts = {};
+
+    const normShop = (s) => {
+      const t = (s || '').trim();
+      if (t.toLowerCase() === 'comebuy') return 'comebuy';
+      return t || '未填寫';
+    };
+    const normTopping = (s) => {
+      const t = (s || '').trim();
+      if (!t) return '無加料';
+      if (t === '波霸珍珠') return '波霸';
+      return t;
+    };
+    const parseMonthDay = (d) => {
+      const s = String(d || '').trim();
+      let m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
+      if (m) return { month: Number(m[1]), day: Number(m[2]) };
+      m = s.match(/(?:\d{4}[\/\-])?(\d{1,2})[\/\-](\d{1,2})/);
+      if (m) return { month: Number(m[1]), day: Number(m[2]) };
+      return null;
+    };
+    const parseMonth = (d) => {
+      const p = parseMonthDay(d);
+      return p ? `${p.month}月` : '其他';
+    };
+    const parsePrice = (p) => {
+      if (typeof p === 'number') return Number.isFinite(p) ? p : 0;
+      const n = Number(String(p || '').replace(/[^0-9.-]/g, ''));
+      return Number.isFinite(n) ? n : 0;
+    };
+    const getTodayKey = () => {
+      const now = new Date();
+      return `${now.getMonth() + 1}/${now.getDate()}`;
+    };
+    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function scrollToCompareOnMobile() {
+      if (window.innerWidth <= 1024) {
+        const target = document.getElementById('compareCard');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('errorBox');
+      el.textContent = msg;
+      el.style.display = 'block';
+    }
+    function clearError() {
+      const el = document.getElementById('errorBox');
+      el.textContent = '';
+      el.style.display = 'none';
+    }
+
+    function normalizeRows(raw) {
+      return (Array.isArray(raw) ? raw : []).map((r) => {
+        const md = parseMonthDay(r.date);
+        const mdKey = r.mdKey || (md ? `${md.month}/${md.day}` : '');
+        return {
+          date: String(r.date || '').trim(),
+          mdKey: mdKey,
+          month: parseMonth(r.date),
+          shop: normShop(r.shop),
+          item: String(r.item || '').trim(),
+          sugar: String(r.sugar || '').trim() || '未填寫',
+          ice: String(r.ice || '').trim() || '未填寫',
+          topping: normTopping(r.topping),
+          size: String(r.size || '').trim(),
+          price: parsePrice(r.price),
+          note: String(r.note || '').trim(),
+          y2025Shop: String(r.y2025Shop || '').trim(),
+          y2025Item: String(r.y2025Item || '').trim(),
+          y2025Sugar: String(r.y2025Sugar || '').trim(),
+          y2025Ice: String(r.y2025Ice || '').trim(),
+          y2025Topping: String(r.y2025Topping || '').trim(),
+          y2025Size: String(r.y2025Size || '').trim(),
+          y2025Price: String(r.y2025Price || '').trim()
+        };
+      }).filter((r) => r.date || r.shop || r.item);
+    }
+
+    function buildFilters(rows) {
+      const months = [...new Set(rows.map((r) => r.month).filter((m) => m !== '其他'))]
+        .sort((a,b) => parseInt(a,10) - parseInt(b,10));
+      const pills = document.getElementById('monthPills');
+      pills.innerHTML = `<button type="button" class="pill ${activeMonth===''?'active':''}" data-m="">全部月份</button>` +
+        months.map((m) => `<button type="button" class="pill ${activeMonth===m?'active':''}" data-m="${m}">${m}</button>`).join('');
+      pills.querySelectorAll('.pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeMonth = btn.dataset.m;
+          buildFilters(allRows);
+          renderDashboard();
+        });
+      });
+
+      const shopSel = document.getElementById('shopFilter');
+      const prev = shopSel.value;
+      const shops = [...new Set(rows.map((r) => r.shop))].sort((a,b) => a.localeCompare(b, 'zh-Hant'));
+      shopSel.innerHTML = '<option value="">全部店家</option>' + shops.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+      if (shops.includes(prev)) shopSel.value = prev;
+    }
+
+    function getFilteredRows() {
+      const shop = document.getElementById('shopFilter').value;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      let rows = allRows.filter((r) => {
+        if (activeMonth && r.month !== activeMonth) return false;
+        if (shop && r.shop !== shop) return false;
+        if (q && !`${r.shop} ${r.item} ${r.topping} ${r.note}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (sortKey) {
+        rows = [...rows].sort((a,b) => {
+          const cmp = typeof a[sortKey] === 'number' && typeof b[sortKey] === 'number'
+            ? a[sortKey] - b[sortKey]
+            : String(a[sortKey]).localeCompare(String(b[sortKey]), 'zh-Hant');
+          return sortAsc ? cmp : -cmp;
+        });
+      }
+      return rows;
+    }
+
+    function countBy(rows, fn) {
+      const map = new Map();
+      rows.forEach((r) => {
+        const k = fn(r);
+        map.set(k, (map.get(k) || 0) + 1);
+      });
+      return [...map.entries()].sort((a,b) => b[1] - a[1]);
+    }
+
+    function renderShopBubbles(topShops) {
+      const box = document.getElementById('shopBubbles');
+      if (!box) return;
+      const top10 = topShops.slice(0, 10);
+      if (!top10.length) {
+        box.innerHTML = '<div class="drink-empty">目前篩選條件下沒有店家資料</div>';
+        return;
+      }
+
+      const maxCount = top10[0][1];
+      const currentShop = document.getElementById('shopFilter').value;
+
+      const makeBubble = ([shop, count], idx) => {
+        const size = Math.round(62 + (count / maxCount) * 48);
+        const palette = RANK_COLORS[idx] || RANK_COLORS[RANK_COLORS.length - 1];
+        const isActive = currentShop === shop ? 'active-shop' : '';
+        return `
+          <div class="bubble ${isActive}" data-shop="${esc(shop)}"
+               title="#${idx + 1} ${esc(shop)}：${count} 杯（點擊篩選）"
+               style="width:${size}px;height:${size}px;background:${palette.bg};color:${palette.fg};">
+            <span class="rank-tag">#${idx + 1}</span>
+            <strong>${esc(shop)}</strong>
+            <span class="cups">${count} 杯</span>
+          </div>
+        `;
+      };
+
+      if (top10.length > 5) {
+        const row1 = top10.slice(0, 4).map((item, i) => makeBubble(item, i)).join('');
+        const row2 = top10.slice(4).map((item, i) => makeBubble(item, i + 4)).join('');
+        box.innerHTML = `<div class="bubble-row">${row1}</div><div class="bubble-row">${row2}</div>`;
+      } else {
+        box.innerHTML = `<div class="bubble-row">${top10.map((item, i) => makeBubble(item, i)).join('')}</div>`;
+      }
+
+      box.querySelectorAll('.bubble').forEach((el) => {
+        el.addEventListener('click', () => {
+          const shopSel = document.getElementById('shopFilter');
+          const picked = el.dataset.shop;
+          shopSel.value = shopSel.value === picked ? '' : picked;
+          renderDashboard();
+        });
+      });
+    }
+
+    function renderChart(id, type, labels, datasets, options = {}) {
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(document.getElementById(id).getContext('2d'), {
+        type,
+        data: { labels, datasets },
+        options: { responsive: true, maintainAspectRatio: false, ...options }
+      });
+    }
+
+    function get2025List(key) {
+      if (year2025ByDate && Array.isArray(year2025ByDate[key]) && year2025ByDate[key].length) {
+        return year2025ByDate[key];
+      }
+      const fallback = allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item));
+      return fallback.map((r) => ({
+        shop: r.y2025Shop,
+        item: r.y2025Item,
+        sugar: r.y2025Sugar,
+        ice: r.y2025Ice,
+        topping: r.y2025Topping,
+        size: r.y2025Size,
+        price: r.y2025Price
+      }));
+    }
+
+    function getPhotosList(key) {
+      if (!threadsPhotosByDate || !key) return [];
+      const val = threadsPhotosByDate[key];
+      if (Array.isArray(val)) return val.filter(Boolean);
+      if (typeof val === 'string' && val.trim()) return [val.trim()];
+      return [];
+    }
+
+    function renderJournalPhoto(mdKey, animate = false) {
+      const key = mdKey || getTodayKey();
+      const [m, d] = key.split('/');
+      const badge = document.getElementById('journalDateBadge');
+      const stage = document.getElementById('journalPhotoStage');
+      if (badge) badge.textContent = `${m}月${d}日`;
+      if (!stage) return;
+
+      const photos = getPhotosList(key);
+      if (!photos.length) {
+        stage.innerHTML = '<div class="drink-empty">這天沒有貼照片</div>';
+      } else {
+        stage.innerHTML = `
+          <div class="polaroid-grid">
+            ${photos.map((url) => `
+              <div class="polaroid-frame">
+                <img src="${esc(url)}" alt="${esc(m)}月${esc(d)}日照片" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+            `).join('')}
+          </div>
+        `;
+        stage.querySelectorAll('img').forEach((img) => {
+          img.addEventListener('error', () => {
+            const frame = img.closest('.polaroid-frame');
+            if (frame) frame.remove();
+            if (!stage.querySelector('.polaroid-frame')) {
+              stage.innerHTML = '<div class="drink-empty">這天沒有貼照片</div>';
+            }
+          }, { once: true });
+        });
+      }
+
+      if (animate) {
+        stage.classList.remove('pop');
+        void stage.offsetWidth;
+        stage.classList.add('pop');
+      }
+    }
+
+    function renderCompare(mdKey, animate = false) {
+      const box = document.getElementById('compareBox');
+      const key = mdKey || getTodayKey();
+      const [m, d] = key.split('/');
+      const r26 = allRows.filter((r) => r.mdKey === key);
+      const r25 = get2025List(key);
+
+      const sameShop = r26.some((x) => r25.some((y) => y.shop && normShop(y.shop) === x.shop));
+      let vibe = '換新口味';
+      if (!r26.length) vibe = '今天沒喝';
+      else if (!r25.length) vibe = '去年放假沒喝';
+      else if (sameShop) vibe = '跨年真愛同店';
+
+      const c26 = r26.length
+        ? r26.map((r) => `
+            <div class="drink-line">
+              <div>
+                <div class="drink-main">${esc(r.shop)} ・ ${esc(r.item)}</div>
+                <div class="drink-sub">${esc([r.sugar, r.ice, r.topping, r.size].filter(Boolean).join(' / '))}</div>
+              </div>
+              <span class="drink-price">NT$${r.price}</span>
+            </div>
+          `).join('')
+        : '<div class="drink-empty">居然沒喝！</div>';
+
+      const c25 = r25.length
+        ? r25.map((y) => {
+            const meta25 = [y.sugar, y.ice, y.topping, y.size].filter(Boolean).join(' / ');
+            const priceText = y.price ? (String(y.price).startsWith('NT') ? y.price : `NT$${y.price}`) : '';
+            return `
+              <div class="drink-line">
+                <div>
+                  <div class="drink-main">${esc(y.shop || '未記店名')} ・ ${esc(y.item || '未記品名')}</div>
+                  ${meta25 ? `<div class="drink-sub">${esc(meta25)}</div>` : ''}
+                </div>
+                ${priceText ? `<span class="drink-price">${esc(priceText)}</span>` : ''}
+              </div>
+            `;
+          }).join('')
+        : '<div class="drink-empty">去年同一天沒喝</div>';
+
+      box.innerHTML = `
+        <div class="compare-top">
+          <span class="date-pill">${esc(m)}月${esc(d)}日</span>
+          <span class="vibe-badge">${vibe}</span>
+        </div>
+        <div class="ticket-card y26">
+          <span class="compare-tag tag-26">2026年</span>
+          ${c26}
+        </div>
+        <div class="vs-divider">VS</div>
+        <div class="ticket-card y25">
+          <span class="compare-tag tag-25">2025年</span>
+          ${c25}
+        </div>
+      `;
+
+      if (animate) {
+        box.classList.remove('pop');
+        void box.offsetWidth;
+        box.classList.add('pop');
+      }
+      renderJournalPhoto(key, animate);
+    }
+
+    function pickRandomDay(rows) {
+      const keys = [...new Set(rows.map((r) => r.mdKey).filter(Boolean))];
+      const pool = keys.length ? keys : [...new Set(allRows.map((r) => r.mdKey).filter(Boolean))];
+      if (!pool.length) return;
+      const candidates = pool.filter((k) => k !== selectedDate);
+      const list = candidates.length ? candidates : pool;
+      selectedDate = list[Math.floor(Math.random() * list.length)];
+      renderHeatmap(rows);
+      renderCompare(selectedDate, true);
+    }
+
+    function renderHeatmap(rows) {
+      const countMap = new Map();
+      const monthSet = new Set();
+
+      rows.forEach((r) => {
+        if (!r.mdKey) return;
+        countMap.set(r.mdKey, (countMap.get(r.mdKey) || 0) + 1);
+        const m = Number(r.mdKey.split('/')[0]);
+        monthSet.add(m);
+      });
+
+      if (!selectedDate) {
+        selectedDate = getTodayKey();
+      }
+
+      const months = [...monthSet].sort((a,b) => a - b);
+      const hm = document.getElementById('heatmap');
+      const weekdays = ['日','一','二','三','四','五','六'];
+
+      if (!months.length) {
+        hm.innerHTML = '<div style="color:var(--muted);font-size:13px;">目前篩選條件下沒有日期資料</div>';
+      } else {
+        hm.innerHTML = months.map((m) => {
+          const daysInMonth = new Date(2026, m, 0).getDate();
+          const firstWeekday = new Date(2026, m - 1, 1).getDay();
+          let monthCups = 0;
+          let cells = '';
+          for (let i = 0; i < firstWeekday; i++) cells += '<div class="cell empty"></div>';
+          for (let d = 1; d <= daysInMonth; d++) {
+            const key = `${m}/${d}`;
+            const n = countMap.get(key) || 0;
+            monthCups += n;
+            const lv = n >= 3 ? 'l3' : n === 2 ? 'l2' : n === 1 ? 'l1' : '';
+            const sel = selectedDate === key ? 'selected' : '';
+            cells += `<div class="cell ${lv} ${sel}" title="${m}月${d}日：${n} 杯" data-k="${key}"></div>`;
+          }
+          return `
+            <div class="month-box">
+              <div class="month-title">${m}月<span>${monthCups} 杯</span></div>
+              <div class="weekday-row">${weekdays.map((w)=>`<div>${w}</div>`).join('')}</div>
+              <div class="month-grid">${cells}</div>
+            </div>
+          `;
+        }).join('');
+
+        hm.querySelectorAll('.cell:not(.empty)').forEach((cell) => {
+          cell.addEventListener('click', () => {
+            selectedDate = cell.dataset.k;
+            renderHeatmap(rows);
+            renderCompare(selectedDate, true);
+            scrollToCompareOnMobile();
+          });
+        });
+      }
+
+      renderCompare(selectedDate, false);
+    }
+
+    function renderDashboard() {
+      const rows = getFilteredRows();
+      const totalSpend = rows.reduce((s,r) => s + r.price, 0);
+      const topShops = countBy(rows, (r) => r.shop);
+
+      document.getElementById('kpiCount').textContent = `${rows.length} 杯`;
+      document.getElementById('kpiSpend').textContent = `NT$${totalSpend.toLocaleString()}`;
+      document.getElementById('kpiAvg').textContent = `NT$${rows.length ? Math.round(totalSpend / rows.length) : 0}`;
+      document.getElementById('kpiTopShop').textContent = topShops[0] ? `${topShops[0][0]} (${topShops[0][1]}次)` : '-';
+
+      renderHeatmap(rows);
+      renderShopBubbles(topShops);
+
+      const months = [...new Set(allRows.map((r) => r.month).filter((m) => m !== '其他'))]
+        .sort((a,b) => parseInt(a,10) - parseInt(b,10));
+      renderChart('monthChart', 'bar', months, [
+        {
+          label: '花費 (NT$)',
+          type: 'line',
+          data: months.map((m)=>rows.filter((r)=>r.month===m).reduce((s,r)=>s+r.price,0)),
+          borderColor: '#6f9b61',
+          backgroundColor: '#6f9b61',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          pointBackgroundColor: '#ffffff',
+          pointBorderColor: '#6f9b61',
+          pointBorderWidth: 2,
+          tension: 0.25,
+          yAxisID: 'y1',
+          order: 0
+        },
+        {
+          label: '杯數',
+          data: months.map((m)=>rows.filter((r)=>r.month===m).length),
+          backgroundColor: 'rgba(244, 162, 140, 0.85)',
+          yAxisID: 'y',
+          borderRadius: 8,
+          order: 1
+        }
+      ], {
+        scales: {
+          y: { beginAtZero: true },
+          y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false } }
+        }
+      });
+
+      const frag = document.createDocumentFragment();
+      rows.forEach((r) => {
+        const tr = document.createElement('tr');
+        const list25 = get2025List(r.mdKey);
+        const y25 = list25.length
+          ? list25.map((y) => [y.shop, y.item].filter(Boolean).join(' / ')).filter(Boolean).join('；')
+          : [r.y2025Shop, r.y2025Item].filter(Boolean).join(' / ');
+
+        tr.innerHTML = `
+          <td>${esc(r.date)}</td>
+          <td><span class="badge">${esc(r.shop)}</span></td>
+          <td>${esc(r.item)}</td>
+          <td>${esc(r.sugar)}</td>
+          <td>${esc(r.ice)}</td>
+          <td>${esc(r.topping)}</td>
+          <td>${esc(r.size)}</td>
+          <td>NT$${r.price}</td>
+          <td>${esc(r.note)}</td>
+          <td class="td-2025">${esc(y25)}</td>
+        `;
+        frag.appendChild(tr);
+      });
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+      tbody.appendChild(frag);
+    }
+
+    async function loadData(forceRefresh = false) {
+      clearError();
+      const btn = document.getElementById('reloadBtn');
+      if (btn) btn.classList.add('spinning');
+      const done = () => { if (btn) btn.classList.remove('spinning'); };
+
+      try {
+        const url = forceRefresh
+          ? `./data/dashboard.json?t=${Date.now()}`
+          : './data/dashboard.json';
+        const res = await fetch(url, { cache: forceRefresh ? 'no-store' : 'default' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+
+        allRows = normalizeRows(payload.rows || []);
+        year2025ByDate = payload.year2025ByDate || {};
+        threadsPhotosByDate = payload.threadsPhotosByDate || {};
+
+        buildFilters(allRows);
+        renderDashboard();
+      } catch (err) {
+        showError('讀取資料失敗：' + (err && err.message ? err.message : String(err)));
+        allRows = normalizeRows(FALLBACK_DATA);
+        year2025ByDate = {};
+        threadsPhotosByDate = {};
+        buildFilters(allRows);
+        renderDashboard();
+      } finally {
+        done();
+      }
+    }
+
+    document.getElementById('shopFilter').addEventListener('change', renderDashboard);
+    document.getElementById('searchInput').addEventListener('input', renderDashboard);
+    document.getElementById('reloadBtn').addEventListener('click', () => loadData(true));
+    document.getElementById('todayDayBtn').addEventListener('click', () => {
+      selectedDate = getTodayKey();
+      const rows = getFilteredRows();
+      renderHeatmap(rows);
+      renderCompare(selectedDate, true);
+    });
+    document.getElementById('randomDayBtn').addEventListener('click', () => pickRandomDay(getFilteredRows()));
+    document.querySelectorAll('th[data-key]').forEach((th) => {
+      th.addEventListener('click', () => {
+        const k = th.dataset.key;
+        sortAsc = sortKey === k ? !sortAsc : true;
+        sortKey = k;
+        renderDashboard();
+      });
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+      renderJournalPhoto(getTodayKey(), false);
+      loadData(false);
+    });
+  </script>
+</body>
+</html>
