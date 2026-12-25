@@ -311,14 +311,14 @@
       border: 1.5px solid var(--line);
       box-shadow: 0 4px 12px rgba(120, 86, 62, 0.05);
     }
-    .ticket-card.y26 { border-left: 5px solid #d8a47f; }
-    .ticket-card.y25 { border-left: 5px solid #8ab17d; }
+    .ticket-card.y-curr { border-left: 5px solid #d8a47f; }
+    .ticket-card.y-prev { border-left: 5px solid #8ab17d; }
     .compare-tag {
       display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 9px;
       border-radius: 999px; margin-bottom: 6px;
     }
-    .tag-26 { background: #ffe8d6; color: #8c4a27; }
-    .tag-25 { background: #e8f3e6; color: #3d683b; }
+    .tag-curr { background: #ffe8d6; color: #8c4a27; }
+    .tag-prev { background: #e8f3e6; color: #3d683b; }
     .drink-line {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
       gap: 6px; padding: 3px 0;
@@ -336,7 +336,6 @@
       color: #b78d70; margin: -2px 0;
     }
 
-    /* 手搖杯小記者特報（小報紙卡片） */
     .reporter-updated {
       font-size: 12px;
       color: var(--muted);
@@ -449,7 +448,7 @@
       position: sticky; top: 0; background: var(--card); z-index: 1;
     }
     td { color: var(--ink); font-weight: 400; }
-    .td-2025 {
+    .td-prev {
       color: var(--ink); font-weight: 400; font-size: 13px;
       line-height: 1.45; font-family: inherit;
     }
@@ -487,7 +486,7 @@
       .card { padding: 14px; border-radius: 18px; width: 100%; }
       .chart-box { height: 240px; }
       .heatmap-months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      table, th, td, .td-2025 { font-size: 13px; line-height: 1.45; font-weight: 400; }
+      table, th, td, .td-prev { font-size: 13px; line-height: 1.45; font-weight: 400; }
       th { font-weight: 600; }
     }
   </style>
@@ -507,7 +506,7 @@
           </svg>
         </button>
         <div>
-          <h1>手搖杯杯ㄉ紀錄</h1>
+          <h1>手搖杯杯🧓ㄉ紀錄</h1>
         </div>
       </div>
     </header>
@@ -515,6 +514,7 @@
     <div id="errorBox" class="err"></div>
 
     <div class="controls">
+      <select id="yearFilter" aria-label="選擇年份"><option value="2026">2026 年</option></select>
       <div id="monthPills" class="pills"></div>
       <select id="shopFilter"><option value="">全部店家</option></select>
       <input id="searchInput" type="search" placeholder="搜尋品名、加料、備註..." />
@@ -639,7 +639,7 @@
               <th data-key="size">容量</th>
               <th data-key="price">價錢</th>
               <th data-key="note">備註</th>
-              <th>2025 同期</th>
+              <th id="prevYearColHead">去年同期</th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
@@ -666,7 +666,11 @@
       { bg: 'radial-gradient(circle at 35% 30%, #fcf1e6 0%, #f2dccb 100%)', fg: '#46352c' }
     ];
 
+    let dashboardPayload = null;
+    let availableYears = ['2026'];
+    let selectedYear = '2026';
     let allRows = [];
+    let yearByDate = {};
     let year2025ByDate = {};
     let newsItems = [];
     let newsUpdatedAt = '';
@@ -756,6 +760,35 @@
       }).filter((r) => r.date || r.shop || r.item);
     }
 
+    function buildYearSelector() {
+      const sel = document.getElementById('yearFilter');
+      if (!sel) return;
+      const years = availableYears.length ? availableYears : [selectedYear];
+      sel.innerHTML = years.map((y) => `<option value="${esc(y)}">${esc(y)} 年</option>`).join('');
+      sel.value = years.includes(selectedYear) ? selectedYear : years[0];
+      selectedYear = sel.value;
+    }
+
+    function applyYearData(year) {
+      selectedYear = String(year || '2026');
+      const payload = dashboardPayload || {};
+      const rowsByYear = payload.rowsByYear || {};
+
+      if (rowsByYear && Object.prototype.hasOwnProperty.call(rowsByYear, selectedYear)) {
+        allRows = normalizeRows(rowsByYear[selectedYear] || []);
+      } else {
+        allRows = normalizeRows(payload.rows || []);
+      }
+
+      const prevYear = String(Number(selectedYear) - 1);
+      const colHead = document.getElementById('prevYearColHead');
+      if (colHead) colHead.textContent = `${prevYear} 同期`;
+
+      activeMonth = '';
+      buildFilters(allRows);
+      renderDashboard();
+    }
+
     function buildFilters(rows) {
       const months = [...new Set(rows.map((r) => r.month).filter((m) => m !== '其他'))]
         .sort((a,b) => parseInt(a,10) - parseInt(b,10));
@@ -786,7 +819,7 @@
         if (q && !`${r.shop} ${r.item} ${r.topping} ${r.note}`.toLowerCase().includes(q)) return false;
         return true;
       });
-if (sortKey) {
+      if (sortKey) {
         rows = [...rows].sort((a, b) => {
           let cmp = 0;
           if (sortKey === 'date') {
@@ -820,7 +853,7 @@ if (sortKey) {
       if (!box) return;
       const top10 = topShops.slice(0, 10);
       if (!top10.length) {
-        box.innerHTML = '<div class="drink-empty">目前篩選條件下沒有店家資料</div>';
+        box.innerHTML = `<div class="drink-empty">${esc(selectedYear)} 年目前還沒有紀錄</div>`;
         return;
       }
 
@@ -869,20 +902,27 @@ if (sortKey) {
       });
     }
 
-    function get2025List(key) {
-      if (year2025ByDate && Array.isArray(year2025ByDate[key]) && year2025ByDate[key].length) {
+    function getPrevYearList(key, targetYear) {
+      const prevYear = String(Number(targetYear || selectedYear) - 1);
+      if (yearByDate && yearByDate[prevYear] && Array.isArray(yearByDate[prevYear][key]) && yearByDate[prevYear][key].length) {
+        return yearByDate[prevYear][key];
+      }
+      if (prevYear === '2025' && year2025ByDate && Array.isArray(year2025ByDate[key]) && year2025ByDate[key].length) {
         return year2025ByDate[key];
       }
-      const fallback = allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item));
-      return fallback.map((r) => ({
-        shop: r.y2025Shop,
-        item: r.y2025Item,
-        sugar: r.y2025Sugar,
-        ice: r.y2025Ice,
-        topping: r.y2025Topping,
-        size: r.y2025Size,
-        price: r.y2025Price
-      }));
+      if (prevYear === '2025') {
+        const fallback = allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item));
+        return fallback.map((r) => ({
+          shop: r.y2025Shop,
+          item: r.y2025Item,
+          sugar: r.y2025Sugar,
+          ice: r.y2025Ice,
+          topping: r.y2025Topping,
+          size: r.y2025Size,
+          price: r.y2025Price
+        }));
+      }
+      return [];
     }
 
     function renderReporterCard(animate = false) {
@@ -931,17 +971,20 @@ if (sortKey) {
       const box = document.getElementById('compareBox');
       const key = mdKey || getTodayKey();
       const [m, d] = key.split('/');
-      const r26 = allRows.filter((r) => r.mdKey === key);
-      const r25 = get2025List(key);
+      const currYear = selectedYear;
+      const prevYear = String(Number(currYear) - 1);
 
-      const sameShop = r26.some((x) => r25.some((y) => y.shop && normShop(y.shop) === x.shop));
+      const rCurr = allRows.filter((r) => r.mdKey === key);
+      const rPrev = getPrevYearList(key, currYear);
+
+      const sameShop = rCurr.some((x) => rPrev.some((y) => y.shop && normShop(y.shop) === x.shop));
       let vibe = '換新口味';
-      if (!r26.length) vibe = '今天沒喝';
-      else if (!r25.length) vibe = '去年放假沒喝';
+      if (!rCurr.length) vibe = '這天沒喝';
+      else if (!rPrev.length) vibe = `${prevYear}放假沒喝`;
       else if (sameShop) vibe = '跨年真愛同店';
 
-      const c26 = r26.length
-        ? r26.map((r) => `
+      const cCurr = rCurr.length
+        ? rCurr.map((r) => `
             <div class="drink-line">
               <div>
                 <div class="drink-main">${esc(r.shop)} ・ ${esc(r.item)}</div>
@@ -952,35 +995,35 @@ if (sortKey) {
           `).join('')
         : '<div class="drink-empty">居然沒喝！</div>';
 
-      const c25 = r25.length
-        ? r25.map((y) => {
-            const meta25 = [y.sugar, y.ice, y.topping, y.size].filter(Boolean).join(' / ');
+      const cPrev = rPrev.length
+        ? rPrev.map((y) => {
+            const metaPrev = [y.sugar, y.ice, y.topping, y.size].filter(Boolean).join(' / ');
             const priceText = y.price ? (String(y.price).startsWith('NT') ? y.price : `NT$${y.price}`) : '';
             return `
               <div class="drink-line">
                 <div>
                   <div class="drink-main">${esc(y.shop || '未記店名')} ・ ${esc(y.item || '未記品名')}</div>
-                  ${meta25 ? `<div class="drink-sub">${esc(meta25)}</div>` : ''}
+                  ${metaPrev ? `<div class="drink-sub">${esc(metaPrev)}</div>` : ''}
                 </div>
                 ${priceText ? `<span class="drink-price">${esc(priceText)}</span>` : ''}
               </div>
             `;
           }).join('')
-        : '<div class="drink-empty">去年同一天沒喝</div>';
+        : `<div class="drink-empty">${esc(prevYear)}年同一天沒喝</div>`;
 
       box.innerHTML = `
         <div class="compare-top">
           <span class="date-pill">${esc(m)}月${esc(d)}日</span>
           <span class="vibe-badge">${vibe}</span>
         </div>
-        <div class="ticket-card y26">
-          <span class="compare-tag tag-26">2026年</span>
-          ${c26}
+        <div class="ticket-card y-curr">
+          <span class="compare-tag tag-curr">${esc(currYear)}年</span>
+          ${cCurr}
         </div>
         <div class="vs-divider">VS</div>
-        <div class="ticket-card y25">
-          <span class="compare-tag tag-25">2025年</span>
-          ${c25}
+        <div class="ticket-card y-prev">
+          <span class="compare-tag tag-prev">${esc(prevYear)}年</span>
+          ${cPrev}
         </div>
       `;
 
@@ -1017,16 +1060,17 @@ if (sortKey) {
         selectedDate = getTodayKey();
       }
 
+      const calYear = Number(selectedYear) || new Date().getFullYear();
       const months = [...monthSet].sort((a,b) => a - b);
       const hm = document.getElementById('heatmap');
       const weekdays = ['日','一','二','三','四','五','六'];
 
       if (!months.length) {
-        hm.innerHTML = '<div style="color:var(--muted);font-size:13px;">目前篩選條件下沒有日期資料</div>';
+        hm.innerHTML = `<div style="color:var(--muted);font-size:13px;">${esc(selectedYear)} 年目前沒有日期資料</div>`;
       } else {
         hm.innerHTML = months.map((m) => {
-          const daysInMonth = new Date(2026, m, 0).getDate();
-          const firstWeekday = new Date(2026, m - 1, 1).getDay();
+          const daysInMonth = new Date(calYear, m, 0).getDate();
+          const firstWeekday = new Date(calYear, m - 1, 1).getDay();
           let monthCups = 0;
           let cells = '';
           for (let i = 0; i < firstWeekday; i++) cells += '<div class="cell empty"></div>';
@@ -1036,7 +1080,7 @@ if (sortKey) {
             monthCups += n;
             const lv = n >= 3 ? 'l3' : n === 2 ? 'l2' : n === 1 ? 'l1' : '';
             const sel = selectedDate === key ? 'selected' : '';
-            cells += `<div class="cell ${lv} ${sel}" title="${m}月${d}日：${n} 杯" data-k="${key}"></div>`;
+            cells += `<div class="cell ${lv} ${sel}" title="${calYear}年${m}月${d}日：${n} 杯" data-k="${key}"></div>`;
           }
           return `
             <div class="month-box">
@@ -1110,10 +1154,10 @@ if (sortKey) {
       const frag = document.createDocumentFragment();
       rows.forEach((r) => {
         const tr = document.createElement('tr');
-        const list25 = get2025List(r.mdKey);
-        const y25 = list25.length
-          ? list25.map((y) => [y.shop, y.item].filter(Boolean).join(' / ')).filter(Boolean).join('；')
-          : [r.y2025Shop, r.y2025Item].filter(Boolean).join(' / ');
+        const listPrev = getPrevYearList(r.mdKey, selectedYear);
+        const yPrev = listPrev.length
+          ? listPrev.map((y) => [y.shop, y.item].filter(Boolean).join(' / ')).filter(Boolean).join('；')
+          : (selectedYear === '2026' ? [r.y2025Shop, r.y2025Item].filter(Boolean).join(' / ') : '');
 
         tr.innerHTML = `
           <td>${esc(r.date)}</td>
@@ -1125,7 +1169,7 @@ if (sortKey) {
           <td>${esc(r.size)}</td>
           <td>NT$${r.price}</td>
           <td>${esc(r.note)}</td>
-          <td class="td-2025">${esc(y25)}</td>
+          <td class="td-prev">${esc(yPrev)}</td>
         `;
         frag.appendChild(tr);
       });
@@ -1148,21 +1192,38 @@ if (sortKey) {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const payload = await res.json();
 
-        allRows = normalizeRows(payload.rows || []);
+        dashboardPayload = payload;
+        yearByDate = payload.yearByDate || {};
         year2025ByDate = payload.year2025ByDate || {};
         newsItems = Array.isArray(payload.newsItems) ? payload.newsItems : [];
         newsUpdatedAt = payload.newsUpdatedAt || '';
         reporterIdx = 0;
 
-        buildFilters(allRows);
-        renderDashboard();
+        const rowsByYear = payload.rowsByYear || {};
+        const fromPayloadYears = Array.isArray(payload.years) ? payload.years.map(String) : [];
+        const fromMapYears = Object.keys(rowsByYear);
+        availableYears = [...new Set([...fromPayloadYears, ...fromMapYears])]
+          .filter((y) => /^\d{4}$/.test(y))
+          .sort((a, b) => Number(b) - Number(a));
+        if (!availableYears.length) availableYears = ['2026'];
+
+        selectedYear = String(payload.activeYear || availableYears[0] || '2026');
+        buildYearSelector();
+        applyYearData(selectedYear);
       } catch (err) {
         showError('讀取資料失敗：' + (err && err.message ? err.message : String(err)));
+        dashboardPayload = null;
+        availableYears = ['2026'];
+        selectedYear = '2026';
+        buildYearSelector();
         allRows = normalizeRows(FALLBACK_DATA);
+        yearByDate = {};
         year2025ByDate = {};
         newsItems = [];
         newsUpdatedAt = '';
         reporterIdx = 0;
+        const colHead = document.getElementById('prevYearColHead');
+        if (colHead) colHead.textContent = '2025 同期';
         buildFilters(allRows);
         renderDashboard();
       } finally {
@@ -1170,6 +1231,9 @@ if (sortKey) {
       }
     }
 
+    document.getElementById('yearFilter').addEventListener('change', (e) => {
+      applyYearData(e.target.value);
+    });
     document.getElementById('shopFilter').addEventListener('change', renderDashboard);
     document.getElementById('searchInput').addEventListener('input', renderDashboard);
     document.getElementById('reloadBtn').addEventListener('click', () => loadData(true));
