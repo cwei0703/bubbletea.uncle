@@ -673,8 +673,8 @@
     let reporterIdx = 0;
     let activeMonth = '';
     let selectedDate = '';
-    let sortKey = '';
-    let sortAsc = true;
+    let sortKey = 'date';
+    let sortAsc = false; // false = 最新到最舊
     const charts = {};
 
     const normShop = (s) => {
@@ -786,11 +786,20 @@
         if (q && !`${r.shop} ${r.item} ${r.topping} ${r.note}`.toLowerCase().includes(q)) return false;
         return true;
       });
-      if (sortKey) {
-        rows = [...rows].sort((a,b) => {
-          const cmp = typeof a[sortKey] === 'number' && typeof b[sortKey] === 'number'
-            ? a[sortKey] - b[sortKey]
-            : String(a[sortKey]).localeCompare(String(b[sortKey]), 'zh-Hant');
+if (sortKey) {
+        rows = [...rows].sort((a, b) => {
+          let cmp = 0;
+          if (sortKey === 'date') {
+            const pA = parseMonthDay(a.date);
+            const pB = parseMonthDay(b.date);
+            const vA = pA ? pA.month * 100 + pA.day : 0;
+            const vB = pB ? pB.month * 100 + pB.day : 0;
+            cmp = vA - vB;
+          } else if (typeof a[sortKey] === 'number' && typeof b[sortKey] === 'number') {
+            cmp = a[sortKey] - b[sortKey];
+          } else {
+            cmp = String(a[sortKey]).localeCompare(String(b[sortKey]), 'zh-Hant');
+          }
           return sortAsc ? cmp : -cmp;
         });
       }
