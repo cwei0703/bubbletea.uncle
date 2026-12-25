@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>手搖杯杯👨🏻‍🦳ㄉ紀錄</title>
+  <title>手搖杯杯🧋ㄉ紀錄</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root {
@@ -457,6 +457,10 @@
       background: #fff2e8; color: #8b5434; font-size: 12px; font-weight: 500;
       line-height: 1.35;
     }
+    .adj-tag {
+      display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 999px;
+      background: #eef6ec; color: #3d683b; font-size: 11px; font-weight: 600;
+    }
     .err {
       background: #fff0f0; color: #a62626; border: 1.5px solid #f5c2c2;
       padding: 12px 16px; border-radius: 16px; margin-bottom: 14px; display: none;
@@ -637,7 +641,7 @@
               <th data-key="ice">冰塊</th>
               <th data-key="topping">加料</th>
               <th data-key="size">容量</th>
-              <th data-key="price">價錢</th>
+              <th data-key="effectivePrice">價錢</th>
               <th data-key="note">備註</th>
               <th id="prevYearColHead">去年同期</th>
             </tr>
@@ -709,6 +713,17 @@
       const n = Number(String(p || '').replace(/[^0-9.-]/g, ''));
       return Number.isFinite(n) ? n : 0;
     };
+    function calcEffectivePrice(price, note) {
+      const base = parsePrice(price);
+      const text = String(note || '');
+      if (text.includes('請客')) {
+        return { amount: 0, reason: '請客 0 元' };
+      }
+      if (text.includes('環保杯')) {
+        return { amount: Math.max(0, base - 5), reason: '環保杯 -5 元' };
+      }
+      return { amount: base, reason: '' };
+    }
     const getTodayKey = () => {
       const now = new Date();
       return `${now.getMonth() + 1}/${now.getDate()}`;
@@ -737,6 +752,9 @@
       return (Array.isArray(raw) ? raw : []).map((r) => {
         const md = parseMonthDay(r.date);
         const mdKey = r.mdKey || (md ? `${md.month}/${md.day}` : '');
+        const rawPrice = parsePrice(r.price);
+        const note = String(r.note || '').trim();
+        const eff = calcEffectivePrice(rawPrice, note);
         return {
           date: String(r.date || '').trim(),
           mdKey: mdKey,
@@ -747,8 +765,10 @@
           ice: String(r.ice || '').trim() || '未填寫',
           topping: normTopping(r.topping),
           size: String(r.size || '').trim(),
-          price: parsePrice(r.price),
-          note: String(r.note || '').trim(),
+          price: rawPrice,
+          effectivePrice: eff.amount,
+          priceReason: eff.reason,
+          note: note,
           y2025Shop: String(r.y2025Shop || '').trim(),
           y2025Item: String(r.y2025Item || '').trim(),
           y2025Sugar: String(r.y2025Sugar || '').trim(),
@@ -990,7 +1010,7 @@
                 <div class="drink-main">${esc(r.shop)} ・ ${esc(r.item)}</div>
                 <div class="drink-sub">${esc([r.sugar, r.ice, r.topping, r.size].filter(Boolean).join(' / '))}</div>
               </div>
-              <span class="drink-price">NT$${r.price}</span>
+              <span class="drink-price" title="${esc(r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`)}">NT$${r.effectivePrice}</span>
             </div>
           `).join('')
         : '<div class="drink-empty">居然沒喝！</div>';
@@ -1106,7 +1126,7 @@
 
     function renderDashboard() {
       const rows = getFilteredRows();
-      const totalSpend = rows.reduce((s,r) => s + r.price, 0);
+      const totalSpend = rows.reduce((s,r) => s + r.effectivePrice, 0);
       const topShops = countBy(rows, (r) => r.shop);
 
       document.getElementById('kpiCount').textContent = `${rows.length} 杯`;
@@ -1124,7 +1144,7 @@
         {
           label: '花費 (NT$)',
           type: 'line',
-          data: months.map((m)=>rows.filter((r)=>r.month===m).reduce((s,r)=>s+r.price,0)),
+          data: months.map((m)=>rows.filter((r)=>r.month===m).reduce((s,r)=>s+r.effectivePrice,0)),
           borderColor: '#6f9b61',
           backgroundColor: '#6f9b61',
           borderWidth: 2.5,
@@ -1159,6 +1179,11 @@
           ? listPrev.map((y) => [y.shop, y.item].filter(Boolean).join(' / ')).filter(Boolean).join('；')
           : (selectedYear === '2026' ? [r.y2025Shop, r.y2025Item].filter(Boolean).join(' / ') : '');
 
+        const priceTitle = r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`;
+        const priceBadge = r.priceReason
+          ? `<span class="adj-tag" title="${esc(priceTitle)}">${esc(r.priceReason)}</span>`
+          : '';
+
         tr.innerHTML = `
           <td>${esc(r.date)}</td>
           <td><span class="badge">${esc(r.shop)}</span></td>
@@ -1167,7 +1192,7 @@
           <td>${esc(r.ice)}</td>
           <td>${esc(r.topping)}</td>
           <td>${esc(r.size)}</td>
-          <td>NT$${r.price}</td>
+          <td title="${esc(priceTitle)}">NT$${r.effectivePrice}${priceBadge}</td>
           <td>${esc(r.note)}</td>
           <td class="td-prev">${esc(yPrev)}</td>
         `;
