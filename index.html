@@ -337,6 +337,15 @@
     }
 
     /* 手搖杯小記者特報（小報紙卡片） */
+    .reporter-updated {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
     .reporter-stage {
       position: relative;
       flex: 1 1 auto;
@@ -381,20 +390,15 @@
       flex-wrap: wrap;
     }
     .reporter-brand {
-      display: inline-block;
-      background: #fff2e8;
-      color: #8c4a27;
-      border: 1px solid #ead2c0;
+      display: inline-flex;
+      align-items: center;
+      background: #f6efe8;
+      color: #8c7a6b;
+      border: none;
       font-size: 12px;
-      font-weight: 700;
-      padding: 2px 10px;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 999px;
-    }
-    .reporter-stars {
-      color: #d48c3a;
-      font-size: 13px;
-      letter-spacing: 1px;
-      font-weight: 700;
     }
     .reporter-headline {
       font-size: 15px;
@@ -573,7 +577,7 @@
               </span>
               手搖杯小記者特報
             </h2>
-            <span id="reporterUpdated" class="date-pill">-</span>
+            <span id="reporterUpdated" class="reporter-updated">待同步</span>
           </div>
           <div id="reporterStage" class="reporter-stage">
             <div class="reporter-masthead">
@@ -872,46 +876,47 @@
       }));
     }
 
-function renderReporterCard(animate = false) {
-  const stage = document.getElementById('reporterStage');
-  const body = document.getElementById('reporterBody');
-  const updated = document.getElementById('reporterUpdated');
-  const source = document.getElementById('reporterSource');
-  const idxEl = document.getElementById('reporterIndex');
-  if (!stage || !body) return;
+    function renderReporterCard(animate = false) {
+      const stage = document.getElementById('reporterStage');
+      const body = document.getElementById('reporterBody');
+      const updated = document.getElementById('reporterUpdated');
+      const source = document.getElementById('reporterSource');
+      const idxEl = document.getElementById('reporterIndex');
+      if (!stage || !body) return;
 
-  updated.textContent = newsUpdatedAt ? `更新 ${newsUpdatedAt}` : '待同步';
+      updated.textContent = newsUpdatedAt ? `更新 ${newsUpdatedAt}` : '待同步';
 
-  if (!Array.isArray(newsItems) || !newsItems.length) {
-    body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報，跑完 NewsSync 的 testSyncNews 就會出現囉！</div>';
-    source.textContent = 'BUBBLETEA DAILY';
-    idxEl.textContent = '0 / 0';
-    return;
-  }
+      if (!Array.isArray(newsItems) || !newsItems.length) {
+        body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報，跑完 NewsSync 的 testSyncNews 就會出現囉！</div>';
+        source.textContent = 'BUBBLETEA DAILY';
+        idxEl.textContent = '0 / 0';
+        return;
+      }
 
-  if (reporterIdx >= newsItems.length) reporterIdx = 0;
-  const item = newsItems[reporterIdx];
-  const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
-  const dateOnly = String(item.date || '').trim() || item.brand || '';
+      if (reporterIdx >= newsItems.length) reporterIdx = 0;
+      const item = newsItems[reporterIdx];
+      const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
+      const rawDate = String(item.date || '').trim();
+      const metaLabel = rawDate ? `${rawDate} 報導` : (item.brand || '');
 
-  source.textContent = item.source || '手搖情報';
-  body.innerHTML = `
-    <div class="reporter-meta">
-      ${dateOnly ? `<span class="reporter-brand">${esc(dateOnly)}</span>` : ''}
-    </div>
-    <div class="reporter-headline">
-      <a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a>
-    </div>
-    <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '點擊標題看完整報導。')}</div>
-  `;
-  idxEl.textContent = `${reporterIdx + 1} / ${newsItems.length}`;
+      source.textContent = item.source || '手搖情報';
+      body.innerHTML = `
+        <div class="reporter-meta">
+          ${metaLabel ? `<span class="reporter-brand">${esc(metaLabel)}</span>` : ''}
+        </div>
+        <div class="reporter-headline">
+          <a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a>
+        </div>
+        <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '點擊標題看完整報導。')}</div>
+      `;
+      idxEl.textContent = `${reporterIdx + 1} / ${newsItems.length}`;
 
-  if (animate) {
-    stage.classList.remove('pop');
-    void stage.offsetWidth;
-    stage.classList.add('pop');
-  }
-}
+      if (animate) {
+        stage.classList.remove('pop');
+        void stage.offsetWidth;
+        stage.classList.add('pop');
+      }
+    }
 
     function renderCompare(mdKey, animate = false) {
       const box = document.getElementById('compareBox');
