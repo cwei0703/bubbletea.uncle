@@ -14885,6 +14885,25 @@
         "y2025Topping": "",
         "y2025Size": "L",
         "y2025Price": "NT$75"
+      },
+      {
+        "date": "12月25日",
+        "mdKey": "12/25",
+        "shop": "樂法",
+        "item": "蘋果鮮綠茶",
+        "sugar": "無糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$100",
+        "note": "",
+        "y2025Shop": "",
+        "y2025Item": "",
+        "y2025Sugar": "",
+        "y2025Ice": "",
+        "y2025Topping": "",
+        "y2025Size": "",
+        "y2025Price": ""
       }
     ],
     "2027": []
@@ -23934,6 +23953,18 @@
           "price": "NT$75",
           "note": ""
         }
+      ],
+      "12/25": [
+        {
+          "shop": "樂法",
+          "item": "蘋果鮮綠茶",
+          "sugar": "無糖",
+          "ice": "完全去冰",
+          "topping": "珍珠",
+          "size": "L",
+          "price": "NT$100",
+          "note": ""
+        }
       ]
     },
     "2027": {}
@@ -30968,6 +30999,25 @@
       "y2025Topping": "",
       "y2025Size": "L",
       "y2025Price": "NT$75"
+    },
+    {
+      "date": "12月25日",
+      "mdKey": "12/25",
+      "shop": "樂法",
+      "item": "蘋果鮮綠茶",
+      "sugar": "無糖",
+      "ice": "完全去冰",
+      "topping": "珍珠",
+      "size": "L",
+      "price": "NT$100",
+      "note": "",
+      "y2025Shop": "",
+      "y2025Item": "",
+      "y2025Sugar": "",
+      "y2025Ice": "",
+      "y2025Topping": "",
+      "y2025Size": "",
+      "y2025Price": ""
     }
   ],
   "year2025ByDate": {
