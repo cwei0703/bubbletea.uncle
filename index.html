@@ -872,46 +872,46 @@
       }));
     }
 
-    function renderReporterCard(animate = false) {
-      const stage = document.getElementById('reporterStage');
-      const body = document.getElementById('reporterBody');
-      const updated = document.getElementById('reporterUpdated');
-      const source = document.getElementById('reporterSource');
-      const idxEl = document.getElementById('reporterIndex');
-      if (!stage || !body) return;
+function renderReporterCard(animate = false) {
+  const stage = document.getElementById('reporterStage');
+  const body = document.getElementById('reporterBody');
+  const updated = document.getElementById('reporterUpdated');
+  const source = document.getElementById('reporterSource');
+  const idxEl = document.getElementById('reporterIndex');
+  if (!stage || !body) return;
 
-      updated.textContent = newsUpdatedAt ? `更新 ${newsUpdatedAt}` : '待同步';
+  updated.textContent = newsUpdatedAt ? `更新 ${newsUpdatedAt}` : '待同步';
 
-      if (!Array.isArray(newsItems) || !newsItems.length) {
-        body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報，跑完 NewsSync 的 testSyncNews 就會出現囉！</div>';
-        source.textContent = 'BUBBLETEA DAILY';
-        idxEl.textContent = '0 / 0';
-        return;
-      }
+  if (!Array.isArray(newsItems) || !newsItems.length) {
+    body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報，跑完 NewsSync 的 testSyncNews 就會出現囉！</div>';
+    source.textContent = 'BUBBLETEA DAILY';
+    idxEl.textContent = '0 / 0';
+    return;
+  }
 
-      if (reporterIdx >= newsItems.length) reporterIdx = 0;
-      const item = newsItems[reporterIdx];
-      const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
+  if (reporterIdx >= newsItems.length) reporterIdx = 0;
+  const item = newsItems[reporterIdx];
+  const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
+  const dateOnly = String(item.date || '').trim() || item.brand || '';
 
-      source.textContent = item.source || '手搖情報';
-      body.innerHTML = `
-        <div class="reporter-meta">
-          <span class="reporter-brand">${esc(item.brand || '手搖情報')}${item.date ? ` ・ ${esc(item.date)}` : ''}</span>
-          <span class="reporter-stars">${esc(item.stars || '★★★★☆')}</span>
-        </div>
-        <div class="reporter-headline">
-          <a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a>
-        </div>
-        <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '最新手搖新品情報，點標題看原文！')}</div>
-      `;
-      idxEl.textContent = `${reporterIdx + 1} / ${newsItems.length}`;
+  source.textContent = item.source || '手搖情報';
+  body.innerHTML = `
+    <div class="reporter-meta">
+      ${dateOnly ? `<span class="reporter-brand">${esc(dateOnly)}</span>` : ''}
+    </div>
+    <div class="reporter-headline">
+      <a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a>
+    </div>
+    <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '點擊標題看完整報導。')}</div>
+  `;
+  idxEl.textContent = `${reporterIdx + 1} / ${newsItems.length}`;
 
-      if (animate) {
-        stage.classList.remove('pop');
-        void stage.offsetWidth;
-        stage.classList.add('pop');
-      }
-    }
+  if (animate) {
+    stage.classList.remove('pop');
+    void stage.offsetWidth;
+    stage.classList.add('pop');
+  }
+}
 
     function renderCompare(mdKey, animate = false) {
       const box = document.getElementById('compareBox');
