@@ -14908,13 +14908,13 @@
       {
         "date": "12月26日",
         "mdKey": "12/26",
-        "shop": "",
-        "item": "",
-        "sugar": "",
-        "ice": "",
-        "topping": "",
-        "size": "",
-        "price": "",
+        "shop": "天仁釀茶所",
+        "item": "鮮奶綠",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$90",
         "note": "",
         "y2025Shop": "天仁茗茶",
         "y2025Item": "珍珠鮮奶綠",
@@ -23984,6 +23984,18 @@
           "price": "NT$100",
           "note": ""
         }
+      ],
+      "12/26": [
+        {
+          "shop": "天仁釀茶所",
+          "item": "鮮奶綠",
+          "sugar": "無糖",
+          "ice": "溫",
+          "topping": "珍珠",
+          "size": "L",
+          "price": "NT$90",
+          "note": ""
+        }
       ]
     },
     "2027": {}
@@ -31041,13 +31053,13 @@
     {
       "date": "12月26日",
       "mdKey": "12/26",
-      "shop": "",
-      "item": "",
-      "sugar": "",
-      "ice": "",
-      "topping": "",
-      "size": "",
-      "price": "",
+      "shop": "天仁釀茶所",
+      "item": "鮮奶綠",
+      "sugar": "無糖",
+      "ice": "溫",
+      "topping": "珍珠",
+      "size": "L",
+      "price": "NT$90",
       "note": "",
       "y2025Shop": "天仁茗茶",
       "y2025Item": "珍珠鮮奶綠",
