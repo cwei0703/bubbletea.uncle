@@ -14904,6 +14904,25 @@
         "y2025Topping": "",
         "y2025Size": "",
         "y2025Price": ""
+      },
+      {
+        "date": "12月26日",
+        "mdKey": "12/26",
+        "shop": "",
+        "item": "",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "",
+        "price": "",
+        "note": "",
+        "y2025Shop": "天仁茗茶",
+        "y2025Item": "珍珠鮮奶綠",
+        "y2025Sugar": "無糖",
+        "y2025Ice": "溫",
+        "y2025Topping": "",
+        "y2025Size": "L",
+        "y2025Price": "NT$45"
       }
     ],
     "2027": []
@@ -31018,6 +31037,25 @@
       "y2025Topping": "",
       "y2025Size": "",
       "y2025Price": ""
+    },
+    {
+      "date": "12月26日",
+      "mdKey": "12/26",
+      "shop": "",
+      "item": "",
+      "sugar": "",
+      "ice": "",
+      "topping": "",
+      "size": "",
+      "price": "",
+      "note": "",
+      "y2025Shop": "天仁茗茶",
+      "y2025Item": "珍珠鮮奶綠",
+      "y2025Sugar": "無糖",
+      "y2025Ice": "溫",
+      "y2025Topping": "",
+      "y2025Size": "L",
+      "y2025Price": "NT$45"
     }
   ],
   "year2025ByDate": {
