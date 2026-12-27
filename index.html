@@ -446,7 +446,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="openGhConfigBtn" type="button" class="soft-btn">寫入設定</button>
+        <!-- 已移除「寫入設定」按鈕，維持最簡潔首頁 -->
       </div>
     </header>
 
@@ -641,7 +641,7 @@
           </div>
         </div>
         <div id="addDrinkTip" class="modal-tip">
-          尚未設定 GitHub Token 時，會先存到本機瀏覽器並更新畫面；設定後可同步寫入 <code>data/dashboard.json</code>。
+          送出後會直接寫入 Google Sheet 並即時更新畫面；若未填 GAS 網址則先存於本機。
         </div>
         <div class="modal-actions">
           <button id="cancelAddDrinkBtn" type="button" class="soft-btn">取消</button>
@@ -651,51 +651,11 @@
     </div>
   </div>
 
-  <!-- GitHub 寫入設定彈窗 -->
-  <div id="ghConfigModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ghConfigTitle">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="ghConfigTitle">GitHub 寫入設定</h3>
-        <button id="closeGhConfigBtn" type="button" class="soft-btn">✕</button>
-      </div>
-      <form id="ghConfigForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="ghOwner">Owner</label>
-            <input id="ghOwner" type="text" value="cwei0703" required />
-          </div>
-          <div class="field">
-            <label for="ghRepo">Repo</label>
-            <input id="ghRepo" type="text" value="bubbletea.uncle" required />
-          </div>
-          <div class="field">
-            <label for="ghBranch">Branch</label>
-            <input id="ghBranch" type="text" value="main" required />
-          </div>
-          <div class="field">
-            <label for="ghPin">通關 PIN 碼（選填）</label>
-            <input id="ghPin" type="password" placeholder="留空表示不啟用" />
-          </div>
-          <div class="field full">
-            <label for="ghToken">Fine-grained PAT（需 Contents: Read and write）</label>
-            <input id="ghToken" type="password" placeholder="github_pat_..." />
-          </div>
-        </div>
-        <div class="modal-tip">
-          Token 只會保存在這台裝置的 <code>localStorage</code>，不會寫進 GitHub 檔案。
-        </div>
-        <div class="modal-actions">
-          <button id="clearGhConfigBtn" type="button" class="soft-btn">清除設定</button>
-          <button type="submit" class="primary-btn">儲存設定</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <div id="toastMsg" class="toast-msg"></div>
 
   <script>
-    const GH_CFG_KEY = 'bubbletea_gh_write_cfg_v1';
+    // 填入你部署好的 Google Apps Script Web App 網址（.../exec）
+    const GAS_WEB_APP_URL = '';
     const LOCAL_ROWS_KEY = 'bubbletea_local_rows_v1';
     const FALLBACK_DATA = [];
 
@@ -818,34 +778,6 @@
       renderDashboard();
     }
 
-    function loadGhConfig() {
-      try {
-        const raw = localStorage.getItem(GH_CFG_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return {
-          owner: parsed.owner || 'cwei0703',
-          repo: parsed.repo || 'bubbletea.uncle',
-          branch: parsed.branch || 'main',
-          token: parsed.token || '',
-          pin: parsed.pin || ''
-        };
-      } catch (_) {
-        return { owner: 'cwei0703', repo: 'bubbletea.uncle', branch: 'main', token: '', pin: '' };
-      }
-    }
-    function saveGhConfig(cfg) { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); }
-    function encodeUtf8Base64(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
-    }
-    function decodeBase64Utf8(b64) {
-      const bin = atob(String(b64 || '').replace(/\n/g, ''));
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new TextDecoder().decode(bytes);
-    }
     function populateShopSuggestions() {
       const dl = document.getElementById('shopSuggestions');
       if (!dl) return;
@@ -880,65 +812,34 @@
       } catch (_) {}
     }
 
-    async function appendDrinkToGithub(newRecord, targetYear) {
-      const cfg = loadGhConfig();
-      const apiBase = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/data/dashboard.json`;
-      const headers = {
-        'Authorization': `Bearer ${cfg.token}`,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      };
-      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: 'no-store' });
-      if (!getRes.ok) throw new Error(`讀取 GitHub 檔案失敗 (HTTP ${getRes.status})`);
-      const fileJson = await getRes.json();
-      const remotePayload = JSON.parse(decodeBase64Utf8(fileJson.content || ''));
-      if (!remotePayload.rowsByYear || typeof remotePayload.rowsByYear !== 'object') remotePayload.rowsByYear = {};
-      if (!Array.isArray(remotePayload.rowsByYear[targetYear])) remotePayload.rowsByYear[targetYear] = [];
-      remotePayload.rowsByYear[targetYear].unshift(newRecord);
-      if (Array.isArray(remotePayload.years) && !remotePayload.years.includes(targetYear)) remotePayload.years.unshift(targetYear);
-      remotePayload.updatedAt = new Date().toISOString();
-
-      const putRes = await fetch(apiBase, {
-        method: 'PUT',
-        headers,
+    async function appendDrinkToGoogleSheet(newRecord, targetYear, pin) {
+      if (!GAS_WEB_APP_URL) return false;
+      await fetch(GAS_WEB_APP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
-          message: `feat: add drink ${newRecord.date} ${newRecord.shop} ${newRecord.item}`,
-          content: encodeUtf8Base64(JSON.stringify(remotePayload, null, 2)),
-          sha: fileJson.sha,
-          branch: cfg.branch
+          year: targetYear,
+          pin: pin || '',
+          ...newRecord
         })
       });
-      if (!putRes.ok) {
-        const errText = await putRes.text().catch(() => '');
-        throw new Error(`寫入 GitHub 失敗 (HTTP ${putRes.status}) ${errText.slice(0, 120)}`);
-      }
-      return remotePayload;
+      return true;
     }
 
     function openAddDrinkModal() {
       populateShopSuggestions();
-      const cfg = loadGhConfig();
       const tip = document.getElementById('addDrinkTip');
       if (tip) {
-        tip.innerHTML = cfg.token
-          ? `已連線 <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code>（<code>${esc(cfg.branch)}</code>），送出後會直接寫入 <code>data/dashboard.json</code>。`
-          : `尚未設定 GitHub Token 時，會先存到本機瀏覽器並更新畫面；點右上角「寫入設定」可啟用雲端同步。`;
+        tip.innerHTML = GAS_WEB_APP_URL
+          ? '已連線 Google Sheet，送出後會自動寫入並立即更新畫面。'
+          : '尚未填入 <code>GAS_WEB_APP_URL</code>，目前會先更新畫面並存於本機。';
       }
       const dateInput = document.getElementById('drinkDate');
       if (dateInput && !dateInput.value) dateInput.value = getDefaultTodayText();
       document.getElementById('addDrinkModal').classList.add('open');
     }
     function closeAddDrinkModal() { document.getElementById('addDrinkModal').classList.remove('open'); }
-    function openGhConfigModal() {
-      const cfg = loadGhConfig();
-      document.getElementById('ghOwner').value = cfg.owner;
-      document.getElementById('ghRepo').value = cfg.repo;
-      document.getElementById('ghBranch').value = cfg.branch;
-      document.getElementById('ghToken').value = cfg.token;
-      document.getElementById('ghPin').value = cfg.pin;
-      document.getElementById('ghConfigModal').classList.add('open');
-    }
-    function closeGhConfigModal() { document.getElementById('ghConfigModal').classList.remove('open'); }
 
     function buildFilters(rows) {
       const months = [...new Set(rows.map((r) => r.month).filter((m) => m !== '其他'))]
@@ -1302,38 +1203,10 @@
     document.getElementById('cancelAddDrinkBtn').addEventListener('click', closeAddDrinkModal);
     document.getElementById('addDrinkModal').addEventListener('click', (e) => { if (e.target.id === 'addDrinkModal') closeAddDrinkModal(); });
 
-    document.getElementById('openGhConfigBtn').addEventListener('click', openGhConfigModal);
-    document.getElementById('closeGhConfigBtn').addEventListener('click', closeGhConfigModal);
-    document.getElementById('ghConfigModal').addEventListener('click', (e) => { if (e.target.id === 'ghConfigModal') closeGhConfigModal(); });
-
-    document.getElementById('ghConfigForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      saveGhConfig({
-        owner: document.getElementById('ghOwner').value.trim() || 'cwei0703',
-        repo: document.getElementById('ghRepo').value.trim() || 'bubbletea.uncle',
-        branch: document.getElementById('ghBranch').value.trim() || 'main',
-        token: document.getElementById('ghToken').value.trim(),
-        pin: document.getElementById('ghPin').value
-      });
-      closeGhConfigModal();
-      showToast('已儲存 GitHub 寫入設定');
-    });
-    document.getElementById('clearGhConfigBtn').addEventListener('click', () => {
-      localStorage.removeItem(GH_CFG_KEY);
-      document.getElementById('ghToken').value = '';
-      document.getElementById('ghPin').value = '';
-      showToast('已清除本機寫入設定');
-    });
-
     document.getElementById('addDrinkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isSubmittingDrink) return;
-      const cfg = loadGhConfig();
       const enteredPin = document.getElementById('drinkPin').value;
-      if (cfg.pin && enteredPin !== cfg.pin) {
-        showToast('通關 PIN 碼不正確');
-        return;
-      }
       const dateVal = document.getElementById('drinkDate').value.trim() || getDefaultTodayText();
       const md = parseMonthDay(dateVal);
       const mdKey = md ? `${md.month}/${md.day}` : getTodayKey();
@@ -1357,12 +1230,10 @@
         if (!Array.isArray(dashboardPayload.rowsByYear[selectedYear])) dashboardPayload.rowsByYear[selectedYear] = [];
         dashboardPayload.rowsByYear[selectedYear].unshift(newRecord);
         saveLocalRowBackup(selectedYear, newRecord);
-        if (cfg.token) {
-          dashboardPayload = await appendDrinkToGithub(newRecord, selectedYear);
-          showToast('已同步寫入 GitHub data/dashboard.json！');
-        } else {
-          showToast('已新增到本機畫面（尚未設定 GitHub Token）');
-        }
+
+        const sent = await appendDrinkToGoogleSheet(newRecord, selectedYear, enteredPin);
+        showToast(sent ? '已送出到 Google Sheet 並更新畫面！' : '已新增到本機畫面（未設定 GAS 網址）');
+
         applyYearData(selectedYear);
         selectedDate = mdKey;
         renderHeatmap(getFilteredRows());
@@ -1372,8 +1243,9 @@
         document.getElementById('drinkTopping').value = '';
         document.getElementById('drinkPrice').value = '';
         document.getElementById('drinkNote').value = '';
+        document.getElementById('drinkPin').value = '';
       } catch (err) {
-        showToast('同步失敗，已保留在本機：' + (err && err.message ? err.message : String(err)));
+        showToast('送出失敗，已保留在本機：' + (err && err.message ? err.message : String(err)));
         applyYearData(selectedYear);
       } finally {
         isSubmittingDrink = false;
