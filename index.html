@@ -86,7 +86,6 @@
 
     .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    /* 頂部下拉刷新提示 */
     .ptr-indicator {
       position: fixed;
       top: -46px;
@@ -106,7 +105,6 @@
     }
     .ptr-indicator.visible { top: 12px; }
 
-    /* 彈窗與提示 */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(70, 53, 44, 0.55);
       display: none; align-items: center; justify-content: center;
@@ -231,7 +229,6 @@
     }
     .chart-box { position: relative; height: 280px; width: 100%; max-width: 100%; }
 
-    /* Top 10 圓珍珠 */
     .bubble-stage {
       min-height: 280px;
       border-radius: 0px;
@@ -267,7 +264,6 @@
     .bubble span.cups { font-size: 10.5px; opacity: 0.92; margin-top: 2px; font-weight: 600; }
     .bubble-hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; text-align: right; }
 
-    /* 熱力圖 */
     .heatmap-months {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 12px; margin-top: 8px;
@@ -296,7 +292,6 @@
     .cell.selected { outline: 2.5px solid var(--line); outline-offset: -1px; z-index: 3; }
     .legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 12px; }
 
-    /* 同一天喝什麼呢 */
     .compare-stage {
       background: var(--cream); border: 2.5px solid var(--line); border-radius: 0px;
       padding: 15px; display: flex; flex-direction: column; gap: 10px;
@@ -340,7 +335,6 @@
     .drink-empty { font-size: 13px; color: var(--muted); }
     .vs-divider { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #8c4a27; margin: -2px 0; }
 
-    /* 杯杯特報 */
     .reporter-updated { font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; }
     .reporter-stage {
       position: relative; flex: 1 1 auto; min-height: 280px;
@@ -372,7 +366,6 @@
     .reporter-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .reporter-index { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    /* 明細表格 */
     .table-wrap {
       width: 100%; max-width: 100%; overflow-x: auto; max-height: 430px;
       -webkit-overflow-scrolling: touch; border: 2.5px solid var(--line);
@@ -445,9 +438,7 @@
           <h1>手搖杯杯👨🏻‍🦳紀錄</h1>
         </div>
       </div>
-      <div class="header-actions">
-        <!-- 已移除「寫入設定」按鈕，維持最簡潔首頁 -->
-      </div>
+      <div class="header-actions"></div>
     </header>
 
     <div id="errorBox" class="err"></div>
@@ -631,10 +622,6 @@
             <label for="drinkPrice">原價 (NT$)</label>
             <input id="drinkPrice" type="number" min="0" step="1" placeholder="75" required />
           </div>
-          <div class="field">
-            <label for="drinkPin">通關 PIN 碼（選填）</label>
-            <input id="drinkPin" type="password" placeholder="若已設定請輸入" />
-          </div>
           <div class="field full">
             <label for="drinkNote">備註（含「環保杯」自動 -5，「請客」自動 0）</label>
             <input id="drinkNote" type="text" placeholder="例：環保杯 / 請客" />
@@ -655,9 +642,8 @@
 
   <script>
     // 填入你部署好的 Google Apps Script Web App 網址（.../exec）
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
+    const GAS_WEB_APP_URL = '';
     const LOCAL_ROWS_KEY = 'bubbletea_local_rows_v1';
-    const FALLBACK_DATA = [];
 
     const RANK_COLORS = [
       { bg: '#6f3719', fg: '#ffffff' },
@@ -812,7 +798,7 @@
       } catch (_) {}
     }
 
-    async function appendDrinkToGoogleSheet(newRecord, targetYear, pin) {
+    async function appendDrinkToGoogleSheet(newRecord, targetYear) {
       if (!GAS_WEB_APP_URL) return false;
       await fetch(GAS_WEB_APP_URL, {
         method: 'POST',
@@ -820,7 +806,6 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           year: targetYear,
-          pin: pin || '',
           ...newRecord
         })
       });
@@ -931,8 +916,10 @@
     }
 
     function renderChart(id, type, labels, datasets, options = {}) {
+      const canvas = document.getElementById(id);
+      if (!canvas || typeof Chart === 'undefined') return;
       if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id).getContext('2d'), {
+      charts[id] = new Chart(canvas.getContext('2d'), {
         type,
         data: { labels, datasets },
         options: { responsive: true, maintainAspectRatio: false, ...options }
@@ -1181,14 +1168,15 @@
         buildYearSelector();
         applyYearData(selectedYear);
       } catch (err) {
-        showError('讀取資料失敗：' + (err && err.message ? err.message : String(err)));
-        dashboardPayload = null;
+        dashboardPayload = { rowsByYear: { '2026': [] } };
+        mergeLocalRowsIntoPayload(dashboardPayload);
         availableYears = ['2026'];
         selectedYear = '2026';
         buildYearSelector();
-        allRows = normalizeRows(FALLBACK_DATA);
-        buildFilters(allRows);
-        renderDashboard();
+        applyYearData(selectedYear);
+        if (window.location.protocol !== 'blob:') {
+          showError('讀取資料失敗：' + (err && err.message ? err.message : String(err)));
+        }
       } finally {
         if (btn) btn.classList.remove('spinning');
       }
@@ -1206,7 +1194,6 @@
     document.getElementById('addDrinkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isSubmittingDrink) return;
-      const enteredPin = document.getElementById('drinkPin').value;
       const dateVal = document.getElementById('drinkDate').value.trim() || getDefaultTodayText();
       const md = parseMonthDay(dateVal);
       const mdKey = md ? `${md.month}/${md.day}` : getTodayKey();
@@ -1231,7 +1218,7 @@
         dashboardPayload.rowsByYear[selectedYear].unshift(newRecord);
         saveLocalRowBackup(selectedYear, newRecord);
 
-        const sent = await appendDrinkToGoogleSheet(newRecord, selectedYear, enteredPin);
+        const sent = await appendDrinkToGoogleSheet(newRecord, selectedYear);
         showToast(sent ? '已送出到 Google Sheet 並更新畫面！' : '已新增到本機畫面（未設定 GAS 網址）');
 
         applyYearData(selectedYear);
@@ -1243,7 +1230,6 @@
         document.getElementById('drinkTopping').value = '';
         document.getElementById('drinkPrice').value = '';
         document.getElementById('drinkNote').value = '';
-        document.getElementById('drinkPin').value = '';
       } catch (err) {
         showToast('送出失敗，已保留在本機：' + (err && err.message ? err.message : String(err)));
         applyYearData(selectedYear);
@@ -1253,7 +1239,6 @@
       }
     });
 
-    // 頂部下拉刷新
     (function setupPullToRefresh() {
       const indicator = document.getElementById('ptrIndicator');
       if (!indicator) return;
@@ -1315,9 +1300,15 @@
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderReporterCard(false);
-      loadData(false);
-      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+      try {
+        renderReporterCard(false);
+        loadData(false);
+        if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (err) {
+        showError('初始化發生問題：' + (err && err.message ? err.message : String(err)));
+      }
     });
   </script>
 </body>
