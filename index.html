@@ -47,6 +47,7 @@
     }
     body { padding: 18px; line-height: 1.5; }
     .wrap { max-width: 1260px; width: 100%; margin: 0 auto; min-width: 0; }
+
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 12px; margin-bottom: 16px;
@@ -69,6 +70,7 @@
       to { transform: rotate(360deg); }
     }
     h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; text-shadow: 2px 2px 0px #edd8c5; }
+
     button {
       font-family: var(--font-zh);
       padding: 9px 15px; border-radius: 0px; border: 2.5px solid var(--line);
@@ -76,14 +78,80 @@
       box-shadow: var(--shadow-sm);
       transition: transform 0.08s steps(2);
     }
-    button:hover { background: #c58d66; }
+    button:hover { background: #c78f68; }
     button:active { transform: translate(2px, 2px); box-shadow: none; }
-    button.soft-btn {
-      padding: 6px 12px; font-size: 12px;
-      background: #fff2e8; color: #8c4a27; border: 2px solid var(--line);
+    button.soft-btn { background: #fff2e8; color: #8c4a27; }
+    button.soft-btn:hover { background: #ffe4d1; }
+    button.primary-btn { background: #d8a47f; color: #ffffff; }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    /* 頂部下拉刷新提示 */
+    .ptr-indicator {
+      position: fixed;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 55;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid var(--line);
       box-shadow: var(--shadow-sm);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: top 0.14s steps(3);
+      pointer-events: none;
+      white-space: nowrap;
     }
-    button.soft-btn:hover { background: #ffe5d2; }
+    .ptr-indicator.visible { top: 12px; }
+
+    /* 彈窗與提示 */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(70, 53, 44, 0.55);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 520px;
+      background: var(--cream); border: 3px solid var(--line);
+      box-shadow: 6px 6px 0px var(--line);
+      padding: 18px 20px; max-height: 92vh; overflow-y: auto;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px dashed var(--soft-line); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 18px; }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12px; color: var(--muted); }
+    .field input, .field select {
+      font-family: var(--font-zh); font-size: 14px; color: var(--ink);
+      background: #ffffff; border: 2.5px solid var(--line);
+      padding: 7px 10px; outline: none; box-shadow: var(--shadow-sm);
+    }
+    .field input:focus, .field select:focus { background: #fffaf2; }
+    .modal-tip {
+      margin-top: 10px; padding: 8px 10px; font-size: 12px;
+      background: #fff2e8; border: 2px solid var(--soft-line); color: #8c4a27;
+    }
+    .modal-actions {
+      display: flex; justify-content: flex-end; gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--soft-line);
+    }
+    .toast-msg {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--line); color: var(--cream); border: 2.5px solid var(--cream);
+      box-shadow: var(--shadow); padding: 10px 18px; font-size: 13px;
+      display: none; z-index: 70; max-width: 90vw; text-align: center;
+    }
+    .toast-msg.show { display: block; }
+
     .controls {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
       margin-bottom: 16px; min-width: 0; max-width: 100%;
@@ -104,6 +172,7 @@
       background: var(--card); color: var(--ink); font-size: 14px; outline: none;
       box-shadow: var(--shadow-sm); min-width: 0; max-width: 100%;
     }
+
     .kpis {
       display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px; margin-bottom: 16px; width: 100%;
@@ -122,6 +191,7 @@
     .kpi:nth-child(4)::before { background: var(--taro); }
     .kpi .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .kpi .val { font-size: 24px; font-weight: 800; margin-top: 6px; word-break: break-word; }
+
     .grid-2 {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px; margin-bottom: 16px; width: 100%;
@@ -161,37 +231,20 @@
     }
     .chart-box { position: relative; height: 280px; width: 100%; max-width: 100%; }
 
-    /* Top 10 圓珍珠（保留圓形＋像素粗框＋方塊高光） */
+    /* Top 10 圓珍珠 */
     .bubble-stage {
       min-height: 280px;
       border-radius: 0px;
       padding: 16px 12px;
       background: radial-gradient(circle at 30% 20%, #fffaf5, #f6e6d8);
       border: 2.5px dashed var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px;
     }
-    .bubble-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
+    .bubble-row { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; width: 100%; }
     .bubble {
-      position: relative;
-      border-radius: 50%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 6px;
-      cursor: pointer;
+      position: relative; border-radius: 50%;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 6px; cursor: pointer;
       border: 3px solid var(--line);
       box-shadow:
         inset -6px -7px 0 rgba(58, 32, 16, 0.24),
@@ -202,41 +255,26 @@
     .bubble:hover { transform: translate(-1px, -3px); z-index: 2; }
     .bubble:active { transform: translate(2px, 2px); }
     .bubble.active-shop {
-      outline: 3px solid #46352c;
-      outline-offset: 2px;
+      outline: 3px solid #46352c; outline-offset: 2px;
       box-shadow:
         inset -6px -7px 0 rgba(58, 32, 16, 0.24),
         inset 4px 4px 0 rgba(255, 255, 255, 0.45),
         0 0 0 3px #f4a28c,
         4px 4px 0 var(--line);
     }
-    .bubble .rank-tag {
-      font-size: 10px; font-weight: 800; opacity: 0.9; line-height: 1; margin-bottom: 1px;
-    }
-    .bubble strong {
-      font-size: 11.5px; line-height: 1.15; word-break: keep-all;
-      overflow-wrap: break-word; max-width: 90%;
-    }
-    .bubble span.cups {
-      font-size: 10.5px; opacity: 0.92; margin-top: 2px; font-weight: 600;
-    }
-    .bubble-hint {
-      font-size: 11.5px; color: var(--muted); margin-top: 8px; text-align: right;
-    }
+    .bubble .rank-tag { font-size: 10px; font-weight: 800; opacity: 0.9; line-height: 1; margin-bottom: 1px; }
+    .bubble strong { font-size: 11.5px; line-height: 1.15; word-break: keep-all; overflow-wrap: break-word; max-width: 90%; }
+    .bubble span.cups { font-size: 10.5px; opacity: 0.92; margin-top: 2px; font-weight: 600; }
+    .bubble-hint { font-size: 11.5px; color: var(--muted); margin-top: 8px; text-align: right; }
 
     /* 熱力圖 */
     .heatmap-months {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 12px;
-      margin-top: 8px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px; margin-top: 8px;
     }
     .month-box {
-      background: var(--cream);
-      border: 2px solid var(--line);
-      border-radius: 0px;
-      padding: 10px 12px;
-      min-width: 0;
+      background: var(--cream); border: 2px solid var(--line); border-radius: 0px;
+      padding: 10px 12px; min-width: 0;
     }
     .month-title {
       font-size: 13px; font-weight: 700; color: var(--ink);
@@ -244,12 +282,8 @@
       border-bottom: 2px solid var(--soft-line); padding-bottom: 3px;
     }
     .month-title span { color: var(--muted); font-weight: 500; }
-    .weekday-row, .month-grid {
-      display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px;
-    }
-    .weekday-row {
-      font-size: 10px; color: var(--muted); text-align: center; margin-bottom: 4px;
-    }
+    .weekday-row, .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .weekday-row { font-size: 10px; color: var(--muted); text-align: center; margin-bottom: 4px; }
     .cell {
       aspect-ratio: 1; border-radius: 0px; background: #f3e6da;
       border: 1.5px solid #cbb6a5; cursor: pointer;
@@ -260,20 +294,12 @@
     .cell.l2 { background: #e5b28e; border-color: #7d4e2f; }
     .cell.l3 { background: #b87449; border-color: var(--line); }
     .cell.selected { outline: 2.5px solid var(--line); outline-offset: -1px; z-index: 3; }
-    .legend {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 12px; color: var(--muted); margin-top: 12px;
-    }
+    .legend { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 12px; }
 
     /* 同一天喝什麼呢 */
     .compare-stage {
-      background: var(--cream);
-      border: 2.5px solid var(--line);
-      border-radius: 0px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--cream); border: 2.5px solid var(--line); border-radius: 0px;
+      padding: 15px; display: flex; flex-direction: column; gap: 10px;
     }
     .compare-stage.pop { animation: cardPop 0.25s steps(3); }
     @keyframes cardPop {
@@ -281,26 +307,19 @@
       50% { transform: scale(1.02); }
       100% { transform: scale(1); }
     }
-    .compare-top {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .compare-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .date-pill {
       display: inline-flex; align-items: center; gap: 6px;
       background: #ffffff; border: 2px solid var(--line); border-radius: 0px;
-      box-shadow: var(--shadow-sm);
-      padding: 4px 12px; font-weight: 800; font-size: 13px; color: var(--ink);
+      box-shadow: var(--shadow-sm); padding: 4px 12px; font-weight: 800; font-size: 13px; color: var(--ink);
     }
     .vibe-badge {
       font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 0px;
-      border: 2px solid var(--line);
-      background: #f5e6f5; color: #7c4d7c;
+      border: 2px solid var(--line); background: #f5e6f5; color: #7c4d7c;
     }
     .ticket-card {
-      background: #ffffff;
-      border-radius: 0px;
-      padding: 11px 14px;
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow-sm);
+      background: #ffffff; border-radius: 0px; padding: 11px 14px;
+      border: 2px solid var(--line); box-shadow: var(--shadow-sm);
     }
     .ticket-card.y-curr { border-left: 7px solid #d8a47f; }
     .ticket-card.y-prev { border-left: 7px solid #8ab17d; }
@@ -310,10 +329,7 @@
     }
     .tag-curr { background: #ffe8d6; color: #8c4a27; }
     .tag-prev { background: #e8f3e6; color: #3d683b; }
-    .drink-line {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-      gap: 6px; padding: 3px 0;
-    }
+    .drink-line { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px; padding: 3px 0; }
     .drink-line + .drink-line { border-top: 2px dashed var(--soft-line); margin-top: 4px; padding-top: 6px; }
     .drink-main { font-size: 13.5px; font-weight: 700; color: var(--ink); }
     .drink-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
@@ -322,27 +338,14 @@
       background: #fff3ea; border: 1.5px solid var(--line); padding: 2px 8px; border-radius: 0px;
     }
     .drink-empty { font-size: 13px; color: var(--muted); }
-    .vs-divider {
-      text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 2px;
-      color: #8c4a27; margin: -2px 0;
-    }
+    .vs-divider { text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #8c4a27; margin: -2px 0; }
 
     /* 杯杯特報 */
-    .reporter-updated {
-      font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap;
-    }
+    .reporter-updated { font-size: 12px; color: var(--muted); font-weight: 500; white-space: nowrap; }
     .reporter-stage {
-      position: relative;
-      flex: 1 1 auto;
-      min-height: 280px;
-      background: var(--cream);
-      border: 2.5px dashed var(--line);
-      border-radius: 0px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      position: relative; flex: 1 1 auto; min-height: 280px;
+      background: var(--cream); border: 2.5px dashed var(--line); border-radius: 0px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
     .reporter-stage.pop { animation: cardPop 0.25s steps(3); }
     .reporter-masthead {
@@ -354,9 +357,7 @@
       background: #ffffff; border: 2px solid var(--line); box-shadow: var(--shadow-sm);
       border-radius: 0px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
     }
-    .reporter-meta {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
+    .reporter-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .reporter-brand {
       display: inline-flex; align-items: center; background: #fff2e8; color: #8c4a27;
       border: 1.5px solid var(--line); font-size: 12px; font-weight: 600; padding: 2px 9px;
@@ -368,23 +369,18 @@
       background: #fff8f2; border-left: 4px solid #d8a47f; padding: 9px 12px;
       font-size: 13px; line-height: 1.5; color: #6b5240;
     }
-    .reporter-footer {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
+    .reporter-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .reporter-index { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-    /* 飲料明細 */
+    /* 明細表格 */
     .table-wrap {
       width: 100%; max-width: 100%; overflow-x: auto; max-height: 430px;
       -webkit-overflow-scrolling: touch; border: 2.5px solid var(--line);
     }
-    table {
-      width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; font-family: inherit;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; font-family: inherit; }
     th, td {
       padding: 9px 11px; border-bottom: 1.5px solid var(--soft-line); text-align: left;
-      white-space: nowrap; font-size: 13px; line-height: 1.45; font-family: inherit;
-      vertical-align: middle;
+      white-space: nowrap; font-size: 13px; line-height: 1.45; font-family: inherit; vertical-align: middle;
     }
     th {
       color: var(--ink); font-weight: 700; cursor: pointer;
@@ -407,13 +403,12 @@
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-compare { grid-template-columns: 1fr; }
     }
-    @media (max-width: 920px) {
-      .grid-2 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
     @media (max-width: 600px) {
       body { padding: 12px; -webkit-text-size-adjust: 100%; }
       header { padding: 14px 16px; width: 100%; }
       h1 { font-size: 19px; }
+      .form-grid { grid-template-columns: 1fr; }
       .controls { flex-direction: column; align-items: stretch; width: 100%; }
       .pills {
         display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
@@ -432,10 +427,11 @@
   </style>
 </head>
 <body>
+  <div id="ptrIndicator" class="ptr-indicator" aria-live="polite">↓ 下拉重新同步</div>
   <div class="wrap">
     <header>
       <div class="title-group">
-        <button id="reloadBtn" type="button" class="title-icon" title="點擊重新同步資料" aria-label="重新同步資料">
+        <button id="openAddDrinkBtn" type="button" class="title-icon" title="點擊新增今天喝什麼" aria-label="新增今天喝什麼">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 9h14l-1.5 11a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8L5 9z"/>
             <path d="M4 9h16"/>
@@ -448,6 +444,9 @@
         <div>
           <h1>手搖杯杯👨🏻‍🦳紀錄</h1>
         </div>
+      </div>
+      <div class="header-actions">
+        <button id="openGhConfigBtn" type="button" class="soft-btn">寫入設定</button>
       </div>
     </header>
 
@@ -470,9 +469,7 @@
     <section class="grid-compare">
       <div class="card">
         <h2>
-          <span class="sec-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          </span>
+          <span class="sec-icon" aria-hidden="true">📅</span>
           杯杯ㄉ足跡（點日期看喝什麼呢）
         </h2>
         <div id="heatmap" class="heatmap-months"></div>
@@ -487,16 +484,10 @@
       </div>
 
       <div class="right-stack">
-        <div id="compareCard" class="card">
+        <div class="card" id="compareCard">
           <div class="card-head">
             <h2>
-              <span class="sec-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 9h6l-1 10H5L4 9z"/>
-                  <path d="M14 9h6l-1 10h-4l-1-10z"/>
-                  <path d="M7 5v4M17 5v4"/>
-                </svg>
-              </span>
+              <span class="sec-icon" aria-hidden="true">🧋</span>
               同一天喝什麼呢
             </h2>
             <div class="card-actions">
@@ -505,32 +496,28 @@
             </div>
           </div>
           <div id="compareBox" class="compare-stage">
-            <div class="drink-empty">居然沒喝！</div>
+            <div class="drink-empty">點左邊的日期格子看看喝了什麼！</div>
           </div>
         </div>
 
-        <div id="reporterCard" class="card grow">
+        <div class="card grow">
           <div class="card-head">
             <h2>
-              <span class="sec-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h5"/></svg>
-              </span>
+              <span class="sec-icon" aria-hidden="true">📰</span>
               杯杯特報
             </h2>
-            <span id="reporterUpdated" class="reporter-updated">待同步</span>
+            <span id="reporterUpdated" class="reporter-updated"></span>
           </div>
           <div id="reporterStage" class="reporter-stage">
             <div class="reporter-masthead">
-              <span>BUBBLETEA DAILY</span>
-              <span id="reporterSource">自動採訪中</span>
+              <span id="reporterSource">BUBBLETEA DAILY</span>
+              <span>NEW ARRIVALS</span>
             </div>
-            <div id="reporterBody" class="reporter-paper">
-              <div class="drink-empty">正在整理最新新品快報…</div>
-            </div>
+            <div id="reporterBody"></div>
             <div class="reporter-footer">
-              <button id="reporterPrev" type="button" class="soft-btn">‹ 上一則</button>
+              <button id="reporterPrev" type="button" class="soft-btn">← 上一則</button>
               <span id="reporterIndex" class="reporter-index">0 / 0</span>
-              <button id="reporterNext" type="button" class="soft-btn">下一則 ›</button>
+              <button id="reporterNext" type="button" class="soft-btn">下一則 →</button>
             </div>
           </div>
         </div>
@@ -540,19 +527,15 @@
     <section class="grid-2">
       <div class="card">
         <h2>
-          <span class="sec-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9h12v5a6 6 0 0 1-12 0V9z"/><path d="M12 15v5M8 20h8"/></svg>
-          </span>
+          <span class="sec-icon" aria-hidden="true">★</span>
           杯杯ㄉ手搖宇宙 Top 10
         </h2>
         <div id="shopBubbles" class="bubble-stage"></div>
-        <div class="bubble-hint">顏色深淺代表名次｜點珍珠可直接看該店每月杯數及花費</div>
+        <div class="bubble-hint">顏色深淺代表名次｜點珍珠可直接看該店紀錄</div>
       </div>
       <div class="card">
         <h2>
-          <span class="sec-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-6"/></svg>
-          </span>
+          <span class="sec-icon" aria-hidden="true">📈</span>
           每月杯數與花費
         </h2>
         <div class="chart-box"><canvas id="monthChart"></canvas></div>
@@ -561,10 +544,8 @@
 
     <section class="card">
       <h2>
-        <span class="sec-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-        </span>
-        飲料明細
+        <span class="sec-icon" aria-hidden="true">≡</span>
+        飲料明細（點標題可排序）
       </h2>
       <div class="table-wrap">
         <table>
@@ -579,7 +560,7 @@
               <th data-key="size">容量</th>
               <th data-key="effectivePrice">價錢</th>
               <th data-key="note">備註</th>
-              <th id="prevYearColHead">去年同期</th>
+              <th id="prevYearColHead">2025 同期</th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
@@ -588,28 +569,153 @@
     </section>
   </div>
 
+  <!-- 新增今天喝什麼彈窗 -->
+  <div id="addDrinkModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addDrinkTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="addDrinkTitle">新增今天喝什麼</h3>
+        <button id="closeAddDrinkBtn" type="button" class="soft-btn">✕</button>
+      </div>
+      <form id="addDrinkForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="drinkDate">日期（例：12月27日）</label>
+            <input id="drinkDate" type="text" required />
+          </div>
+          <div class="field">
+            <label for="drinkShop">店名</label>
+            <input id="drinkShop" type="text" list="shopSuggestions" placeholder="例：50嵐" required />
+            <datalist id="shopSuggestions"></datalist>
+          </div>
+          <div class="field full">
+            <label for="drinkItem">品名</label>
+            <input id="drinkItem" type="text" placeholder="例：波霸綠茶拿鐵" required />
+          </div>
+          <div class="field">
+            <label for="drinkSugar">甜度</label>
+            <select id="drinkSugar">
+              <option>無糖</option>
+              <option>1分糖</option>
+              <option selected>微糖</option>
+              <option>半糖</option>
+              <option>少糖</option>
+              <option>全糖</option>
+              <option>甜度固定</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="drinkIce">冰塊</label>
+            <select id="drinkIce">
+              <option>完全去冰</option>
+              <option selected>去冰</option>
+              <option>微冰</option>
+              <option>少冰</option>
+              <option>正常冰</option>
+              <option>溫</option>
+              <option>熱</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="drinkTopping">加料</label>
+            <input id="drinkTopping" type="text" placeholder="無加料可留白" />
+          </div>
+          <div class="field">
+            <label for="drinkSize">容量</label>
+            <select id="drinkSize">
+              <option selected>L</option>
+              <option>M</option>
+              <option>S</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="drinkPrice">原價 (NT$)</label>
+            <input id="drinkPrice" type="number" min="0" step="1" placeholder="75" required />
+          </div>
+          <div class="field">
+            <label for="drinkPin">通關 PIN 碼（選填）</label>
+            <input id="drinkPin" type="password" placeholder="若已設定請輸入" />
+          </div>
+          <div class="field full">
+            <label for="drinkNote">備註（含「環保杯」自動 -5，「請客」自動 0）</label>
+            <input id="drinkNote" type="text" placeholder="例：環保杯 / 請客" />
+          </div>
+        </div>
+        <div id="addDrinkTip" class="modal-tip">
+          尚未設定 GitHub Token 時，會先存到本機瀏覽器並更新畫面；設定後可同步寫入 <code>data/dashboard.json</code>。
+        </div>
+        <div class="modal-actions">
+          <button id="cancelAddDrinkBtn" type="button" class="soft-btn">取消</button>
+          <button id="submitAddDrinkBtn" type="submit" class="primary-btn">儲存紀錄</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- GitHub 寫入設定彈窗 -->
+  <div id="ghConfigModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ghConfigTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="ghConfigTitle">GitHub 寫入設定</h3>
+        <button id="closeGhConfigBtn" type="button" class="soft-btn">✕</button>
+      </div>
+      <form id="ghConfigForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="ghOwner">Owner</label>
+            <input id="ghOwner" type="text" value="cwei0703" required />
+          </div>
+          <div class="field">
+            <label for="ghRepo">Repo</label>
+            <input id="ghRepo" type="text" value="bubbletea.uncle" required />
+          </div>
+          <div class="field">
+            <label for="ghBranch">Branch</label>
+            <input id="ghBranch" type="text" value="main" required />
+          </div>
+          <div class="field">
+            <label for="ghPin">通關 PIN 碼（選填）</label>
+            <input id="ghPin" type="password" placeholder="留空表示不啟用" />
+          </div>
+          <div class="field full">
+            <label for="ghToken">Fine-grained PAT（需 Contents: Read and write）</label>
+            <input id="ghToken" type="password" placeholder="github_pat_..." />
+          </div>
+        </div>
+        <div class="modal-tip">
+          Token 只會保存在這台裝置的 <code>localStorage</code>，不會寫進 GitHub 檔案。
+        </div>
+        <div class="modal-actions">
+          <button id="clearGhConfigBtn" type="button" class="soft-btn">清除設定</button>
+          <button type="submit" class="primary-btn">儲存設定</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastMsg" class="toast-msg"></div>
+
   <script>
-    const FALLBACK_DATA = [
-      { date: '1月2日', shop: '50嵐', item: '綠茶拿鐵', sugar: '微糖', ice: '熱', topping: '波霸', size: 'L', price: 75, note: '', y2025Shop: '得正', y2025Item: '輕烏龍鮮奶' }
-    ];
+    const GH_CFG_KEY = 'bubbletea_gh_write_cfg_v1';
+    const LOCAL_ROWS_KEY = 'bubbletea_local_rows_v1';
+    const FALLBACK_DATA = [];
 
     const RANK_COLORS = [
-      { bg: 'radial-gradient(circle at 35% 30%, #a5613a 0%, #6f3719 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #bc754a 0%, #8c4b28 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #cf895e 0%, #a35e37 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #db9d73 0%, #b87449 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #e4b18b 0%, #c88961 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #ecc2a2 0%, #d49f7b 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f2d1b6 0%, #dfb292 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f6dec8 0%, #e6c2a6 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f9e8d8 0%, #edd0ba 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #fcf1e6 0%, #f2dccb 100%)', fg: '#46352c' }
+      { bg: '#6f3719', fg: '#ffffff' },
+      { bg: '#8c4b28', fg: '#ffffff' },
+      { bg: '#a35e37', fg: '#ffffff' },
+      { bg: '#b87449', fg: '#ffffff' },
+      { bg: '#c88961', fg: '#ffffff' },
+      { bg: '#d49f7b', fg: '#46352c' },
+      { bg: '#dfb292', fg: '#46352c' },
+      { bg: '#e6c2a6', fg: '#46352c' },
+      { bg: '#edd0ba', fg: '#46352c' },
+      { bg: '#f2dccb', fg: '#46352c' }
     ];
 
+    let allRows = [];
     let dashboardPayload = null;
     let availableYears = ['2026'];
     let selectedYear = '2026';
-    let allRows = [];
     let yearByDate = {};
     let year2025ByDate = {};
     let newsItems = [];
@@ -619,55 +725,35 @@
     let selectedDate = '';
     let sortKey = 'date';
     let sortAsc = false;
+    let isSubmittingDrink = false;
     const charts = {};
 
-    const normShop = (s) => {
-      const t = (s || '').trim();
-      if (t.toLowerCase() === 'comebuy') return 'comebuy';
-      return t || '未填寫';
-    };
-    const normTopping = (s) => {
-      const t = (s || '').trim();
-      if (!t) return '無加料';
-      if (t === '波霸珍珠') return '波霸';
-      return t;
-    };
-    const parseMonthDay = (d) => {
-      const s = String(d || '').trim();
-      let m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
-      m = s.match(/(?:\d{4}[\/\-])?(\d{1,2})[\/\-](\d{1,2})/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
-      return null;
-    };
-    const parseMonth = (d) => {
-      const p = parseMonthDay(d);
-      return p ? `${p.month}月` : '其他';
-    };
-    const parsePrice = (p) => {
-      if (typeof p === 'number') return Number.isFinite(p) ? p : 0;
-      const n = Number(String(p || '').replace(/[^0-9.-]/g, ''));
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const normShop = (s) => String(s || '').trim().replace(/\s+/g, ' ');
+    const parsePrice = (v) => {
+      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
+      const n = Number(String(v || '').replace(/[^\d.-]/g, ''));
       return Number.isFinite(n) ? n : 0;
     };
-    function calcEffectivePrice(price, note) {
-      const base = parsePrice(price);
-      const text = String(note || '');
-      if (text.includes('請客')) return { amount: 0, reason: '請客 0 元' };
-      if (text.includes('環保杯')) return { amount: Math.max(0, base - 5), reason: '環保杯 -5 元' };
-      return { amount: base, reason: '' };
-    }
+    const parseMonthDay = (d) => {
+      const m = String(d || '').match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
+      return m ? { month: Number(m[1]), day: Number(m[2]) } : null;
+    };
     const getTodayKey = () => {
       const now = new Date();
       return `${now.getMonth() + 1}/${now.getDate()}`;
     };
-    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-    function scrollToCompareOnMobile() {
-      if (window.innerWidth <= 1024) {
-        const target = document.getElementById('compareCard');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
+    const getDefaultTodayText = () => {
+      const now = new Date();
+      return `${now.getMonth() + 1}月${now.getDate()}日`;
+    };
+    const calcEffectivePrice = (price, note) => {
+      const base = parsePrice(price);
+      const text = String(note || '');
+      if (text.includes('請客')) return { amount: 0, reason: '請客 0元' };
+      if (text.includes('環保杯')) return { amount: Math.max(0, base - 5), reason: '環保杯 -5元' };
+      return { amount: base, reason: '' };
+    };
 
     function showError(msg) {
       const el = document.getElementById('errorBox');
@@ -679,67 +765,180 @@
       el.textContent = '';
       el.style.display = 'none';
     }
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
 
-    function normalizeRows(raw) {
-      return (Array.isArray(raw) ? raw : []).map((r) => {
+    function scrollToCompareOnMobile() {
+      if (window.innerWidth <= 1024) {
+        const card = document.getElementById('compareCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function normalizeRows(rawRows) {
+      return (Array.isArray(rawRows) ? rawRows : []).map((r) => {
         const md = parseMonthDay(r.date);
-        const mdKey = r.mdKey || (md ? `${md.month}/${md.day}` : '');
-        const rawPrice = parsePrice(r.price);
-        const note = String(r.note || '').trim();
-        const eff = calcEffectivePrice(rawPrice, note);
+        const eff = calcEffectivePrice(r.price, r.note);
         return {
-          date: String(r.date || '').trim(),
-          mdKey,
-          month: parseMonth(r.date),
+          ...r,
           shop: normShop(r.shop),
-          item: String(r.item || '').trim(),
-          sugar: String(r.sugar || '').trim() || '未填寫',
-          ice: String(r.ice || '').trim() || '未填寫',
-          topping: normTopping(r.topping),
-          size: String(r.size || '').trim(),
-          price: rawPrice,
+          month: md ? `${md.month}月` : '其他',
+          mdKey: r.mdKey || (md ? `${md.month}/${md.day}` : ''),
+          topping: r.topping || '無加料',
+          price: parsePrice(r.price),
           effectivePrice: eff.amount,
-          priceReason: eff.reason,
-          note,
-          y2025Shop: String(r.y2025Shop || '').trim(),
-          y2025Item: String(r.y2025Item || '').trim(),
-          y2025Sugar: String(r.y2025Sugar || '').trim(),
-          y2025Ice: String(r.y2025Ice || '').trim(),
-          y2025Topping: String(r.y2025Topping || '').trim(),
-          y2025Size: String(r.y2025Size || '').trim(),
-          y2025Price: String(r.y2025Price || '').trim()
+          priceReason: eff.reason
         };
-      }).filter((r) => r.date || r.shop || r.item);
+      });
     }
 
     function buildYearSelector() {
       const sel = document.getElementById('yearFilter');
       if (!sel) return;
-      const years = availableYears.length ? availableYears : [selectedYear];
-      sel.innerHTML = years.map((y) => `<option value="${esc(y)}">${esc(y)} 年</option>`).join('');
-      sel.value = years.includes(selectedYear) ? selectedYear : years[0];
-      selectedYear = sel.value;
+      sel.innerHTML = availableYears.map((y) => `<option value="${esc(y)}">${esc(y)} 年</option>`).join('');
+      sel.value = selectedYear;
     }
 
     function applyYearData(year) {
       selectedYear = String(year || '2026');
-      const payload = dashboardPayload || {};
-      const rowsByYear = payload.rowsByYear || {};
-
-      if (rowsByYear && Object.prototype.hasOwnProperty.call(rowsByYear, selectedYear)) {
-        allRows = normalizeRows(rowsByYear[selectedYear] || []);
-      } else {
-        allRows = normalizeRows(payload.rows || []);
-      }
-
-      const prevYear = String(Number(selectedYear) - 1);
-      const colHead = document.getElementById('prevYearColHead');
-      if (colHead) colHead.textContent = `${prevYear} 同期`;
-
+      const rowsByYear = (dashboardPayload && dashboardPayload.rowsByYear) || {};
+      const raw = Array.isArray(rowsByYear[selectedYear]) ? rowsByYear[selectedYear] : [];
+      allRows = normalizeRows(raw);
       activeMonth = '';
+      selectedDate = getTodayKey();
+      const colHead = document.getElementById('prevYearColHead');
+      if (colHead) colHead.textContent = `${Number(selectedYear) - 1} 同期`;
       buildFilters(allRows);
       renderDashboard();
     }
+
+    function loadGhConfig() {
+      try {
+        const raw = localStorage.getItem(GH_CFG_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          owner: parsed.owner || 'cwei0703',
+          repo: parsed.repo || 'bubbletea.uncle',
+          branch: parsed.branch || 'main',
+          token: parsed.token || '',
+          pin: parsed.pin || ''
+        };
+      } catch (_) {
+        return { owner: 'cwei0703', repo: 'bubbletea.uncle', branch: 'main', token: '', pin: '' };
+      }
+    }
+    function saveGhConfig(cfg) { localStorage.setItem(GH_CFG_KEY, JSON.stringify(cfg)); }
+    function encodeUtf8Base64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+    function decodeBase64Utf8(b64) {
+      const bin = atob(String(b64 || '').replace(/\n/g, ''));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+    function populateShopSuggestions() {
+      const dl = document.getElementById('shopSuggestions');
+      if (!dl) return;
+      const shops = [...new Set(allRows.map((r) => r.shop).filter(Boolean))];
+      dl.innerHTML = shops.map((s) => `<option value="${esc(s)}"></option>`).join('');
+    }
+    function saveLocalRowBackup(year, row) {
+      try {
+        const map = JSON.parse(localStorage.getItem(LOCAL_ROWS_KEY) || '{}');
+        if (!Array.isArray(map[year])) map[year] = [];
+        map[year].unshift(row);
+        localStorage.setItem(LOCAL_ROWS_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+    function mergeLocalRowsIntoPayload(payload) {
+      try {
+        const map = JSON.parse(localStorage.getItem(LOCAL_ROWS_KEY) || '{}');
+        if (!payload || !payload.rowsByYear) return;
+        Object.keys(map).forEach((yr) => {
+          const localList = Array.isArray(map[yr]) ? map[yr] : [];
+          if (!localList.length) return;
+          if (!Array.isArray(payload.rowsByYear[yr])) payload.rowsByYear[yr] = [];
+          const existingKeys = new Set(payload.rowsByYear[yr].map((r) => `${r.date}|${r.shop}|${r.item}|${r.price}`));
+          localList.forEach((r) => {
+            const k = `${r.date}|${r.shop}|${r.item}|${r.price}`;
+            if (!existingKeys.has(k)) {
+              payload.rowsByYear[yr].unshift(r);
+              existingKeys.add(k);
+            }
+          });
+        });
+      } catch (_) {}
+    }
+
+    async function appendDrinkToGithub(newRecord, targetYear) {
+      const cfg = loadGhConfig();
+      const apiBase = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/data/dashboard.json`;
+      const headers = {
+        'Authorization': `Bearer ${cfg.token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(cfg.branch)}`, { headers, cache: 'no-store' });
+      if (!getRes.ok) throw new Error(`讀取 GitHub 檔案失敗 (HTTP ${getRes.status})`);
+      const fileJson = await getRes.json();
+      const remotePayload = JSON.parse(decodeBase64Utf8(fileJson.content || ''));
+      if (!remotePayload.rowsByYear || typeof remotePayload.rowsByYear !== 'object') remotePayload.rowsByYear = {};
+      if (!Array.isArray(remotePayload.rowsByYear[targetYear])) remotePayload.rowsByYear[targetYear] = [];
+      remotePayload.rowsByYear[targetYear].unshift(newRecord);
+      if (Array.isArray(remotePayload.years) && !remotePayload.years.includes(targetYear)) remotePayload.years.unshift(targetYear);
+      remotePayload.updatedAt = new Date().toISOString();
+
+      const putRes = await fetch(apiBase, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify({
+          message: `feat: add drink ${newRecord.date} ${newRecord.shop} ${newRecord.item}`,
+          content: encodeUtf8Base64(JSON.stringify(remotePayload, null, 2)),
+          sha: fileJson.sha,
+          branch: cfg.branch
+        })
+      });
+      if (!putRes.ok) {
+        const errText = await putRes.text().catch(() => '');
+        throw new Error(`寫入 GitHub 失敗 (HTTP ${putRes.status}) ${errText.slice(0, 120)}`);
+      }
+      return remotePayload;
+    }
+
+    function openAddDrinkModal() {
+      populateShopSuggestions();
+      const cfg = loadGhConfig();
+      const tip = document.getElementById('addDrinkTip');
+      if (tip) {
+        tip.innerHTML = cfg.token
+          ? `已連線 <code>${esc(cfg.owner)}/${esc(cfg.repo)}</code>（<code>${esc(cfg.branch)}</code>），送出後會直接寫入 <code>data/dashboard.json</code>。`
+          : `尚未設定 GitHub Token 時，會先存到本機瀏覽器並更新畫面；點右上角「寫入設定」可啟用雲端同步。`;
+      }
+      const dateInput = document.getElementById('drinkDate');
+      if (dateInput && !dateInput.value) dateInput.value = getDefaultTodayText();
+      document.getElementById('addDrinkModal').classList.add('open');
+    }
+    function closeAddDrinkModal() { document.getElementById('addDrinkModal').classList.remove('open'); }
+    function openGhConfigModal() {
+      const cfg = loadGhConfig();
+      document.getElementById('ghOwner').value = cfg.owner;
+      document.getElementById('ghRepo').value = cfg.repo;
+      document.getElementById('ghBranch').value = cfg.branch;
+      document.getElementById('ghToken').value = cfg.token;
+      document.getElementById('ghPin').value = cfg.pin;
+      document.getElementById('ghConfigModal').classList.add('open');
+    }
+    function closeGhConfigModal() { document.getElementById('ghConfigModal').classList.remove('open'); }
 
     function buildFilters(rows) {
       const months = [...new Set(rows.map((r) => r.month).filter((m) => m !== '其他'))]
@@ -754,7 +953,6 @@
           renderDashboard();
         });
       });
-
       const shopSel = document.getElementById('shopFilter');
       const prev = shopSel.value;
       const shops = [...new Set(rows.map((r) => r.shop))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
@@ -791,10 +989,7 @@
 
     function countBy(rows, fn) {
       const map = new Map();
-      rows.forEach((r) => {
-        const k = fn(r);
-        map.set(k, (map.get(k) || 0) + 1);
-      });
+      rows.forEach((r) => { const k = fn(r); map.set(k, (map.get(k) || 0) + 1); });
       return [...map.entries()].sort((a, b) => b[1] - a[1]);
     }
 
@@ -806,10 +1001,8 @@
         box.innerHTML = `<div class="drink-empty">${esc(selectedYear)} 年目前還沒有紀錄</div>`;
         return;
       }
-
       const maxCount = top10[0][1];
       const currentShop = document.getElementById('shopFilter').value;
-
       const makeBubble = ([shop, count], idx) => {
         const size = Math.round(62 + (count / maxCount) * 48);
         const palette = RANK_COLORS[idx] || RANK_COLORS[RANK_COLORS.length - 1];
@@ -821,18 +1014,11 @@
             <span class="rank-tag">#${idx + 1}</span>
             <strong>${esc(shop)}</strong>
             <span class="cups">${count} 杯</span>
-          </div>
-        `;
+          </div>`;
       };
-
-      if (top10.length > 5) {
-        const row1 = top10.slice(0, 4).map((item, i) => makeBubble(item, i)).join('');
-        const row2 = top10.slice(4).map((item, i) => makeBubble(item, i + 4)).join('');
-        box.innerHTML = `<div class="bubble-row">${row1}</div><div class="bubble-row">${row2}</div>`;
-      } else {
-        box.innerHTML = `<div class="bubble-row">${top10.map((item, i) => makeBubble(item, i)).join('')}</div>`;
-      }
-
+      box.innerHTML = top10.length > 5
+        ? `<div class="bubble-row">${top10.slice(0, 4).map((item, i) => makeBubble(item, i)).join('')}</div><div class="bubble-row">${top10.slice(4).map((item, i) => makeBubble(item, i + 4)).join('')}</div>`
+        : `<div class="bubble-row">${top10.map((item, i) => makeBubble(item, i)).join('')}</div>`;
       box.querySelectorAll('.bubble').forEach((el) => {
         el.addEventListener('click', () => {
           const shopSel = document.getElementById('shopFilter');
@@ -854,22 +1040,11 @@
 
     function getPrevYearList(key, targetYear) {
       const prevYear = String(Number(targetYear || selectedYear) - 1);
-      if (yearByDate && yearByDate[prevYear] && Array.isArray(yearByDate[prevYear][key]) && yearByDate[prevYear][key].length) {
-        return yearByDate[prevYear][key];
-      }
-      if (prevYear === '2025' && year2025ByDate && Array.isArray(year2025ByDate[key]) && year2025ByDate[key].length) {
-        return year2025ByDate[key];
-      }
+      if (yearByDate && yearByDate[prevYear] && Array.isArray(yearByDate[prevYear][key]) && yearByDate[prevYear][key].length) return yearByDate[prevYear][key];
+      if (prevYear === '2025' && year2025ByDate && Array.isArray(year2025ByDate[key]) && year2025ByDate[key].length) return year2025ByDate[key];
       if (prevYear === '2025') {
-        const fallback = allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item));
-        return fallback.map((r) => ({
-          shop: r.y2025Shop,
-          item: r.y2025Item,
-          sugar: r.y2025Sugar,
-          ice: r.y2025Ice,
-          topping: r.y2025Topping,
-          size: r.y2025Size,
-          price: r.y2025Price
+        return allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item)).map((r) => ({
+          shop: r.y2025Shop, item: r.y2025Item, sugar: r.y2025Sugar, ice: r.y2025Ice, topping: r.y2025Topping, size: r.y2025Size, price: r.y2025Price
         }));
       }
       return [];
@@ -882,39 +1057,25 @@
       const source = document.getElementById('reporterSource');
       const idxEl = document.getElementById('reporterIndex');
       if (!stage || !body) return;
-
       updated.textContent = newsUpdatedAt ? `更新 ${newsUpdatedAt}` : '待同步';
-
       if (!Array.isArray(newsItems) || !newsItems.length) {
-        body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報，跑完 NewsSync 的 testSyncNews 就會出現囉！</div>';
+        body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報。</div>';
         source.textContent = 'BUBBLETEA DAILY';
         idxEl.textContent = '0 / 0';
         return;
       }
-
       if (reporterIdx >= newsItems.length) reporterIdx = 0;
       const item = newsItems[reporterIdx];
       const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
       const rawDate = String(item.date || '').trim();
       const metaLabel = rawDate ? `${rawDate} 報導` : (item.brand || '');
-
       source.textContent = item.source || '手搖情報';
       body.innerHTML = `
-        <div class="reporter-meta">
-          ${metaLabel ? `<span class="reporter-brand">${esc(metaLabel)}</span>` : ''}
-        </div>
-        <div class="reporter-headline">
-          <a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a>
-        </div>
-        <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '點擊標題看完整報導。')}</div>
-      `;
+        <div class="reporter-meta">${metaLabel ? `<span class="reporter-brand">${esc(metaLabel)}</span>` : ''}</div>
+        <div class="reporter-headline"><a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a></div>
+        <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '點擊標題看完整報導。')}</div>`;
       idxEl.textContent = `${reporterIdx + 1} / ${newsItems.length}`;
-
-      if (animate) {
-        stage.classList.remove('pop');
-        void stage.offsetWidth;
-        stage.classList.add('pop');
-      }
+      if (animate) { stage.classList.remove('pop'); void stage.offsetWidth; stage.classList.add('pop'); }
     }
 
     function renderCompare(mdKey, animate = false) {
@@ -923,10 +1084,8 @@
       const [m, d] = key.split('/');
       const currYear = selectedYear;
       const prevYear = String(Number(currYear) - 1);
-
       const rCurr = allRows.filter((r) => r.mdKey === key);
       const rPrev = getPrevYearList(key, currYear);
-
       const sameShop = rCurr.some((x) => rPrev.some((y) => y.shop && normShop(y.shop) === x.shop));
       let vibe = '換新口味';
       if (!rCurr.length) vibe = '這天沒喝';
@@ -940,9 +1099,8 @@
                 <div class="drink-main">${esc(r.shop)} ・ ${esc(r.item)}</div>
                 <div class="drink-sub">${esc([r.sugar, r.ice, r.topping, r.size].filter(Boolean).join(' / '))}</div>
               </div>
-              <span class="drink-price" title="${esc(r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`)}">NT$${r.effectivePrice}</span>
-            </div>
-          `).join('')
+              <span class="drink-price">NT$${r.effectivePrice}</span>
+            </div>`).join('')
         : '<div class="drink-empty">居然沒喝！</div>';
 
       const cPrev = rPrev.length
@@ -956,32 +1114,16 @@
                   ${metaPrev ? `<div class="drink-sub">${esc(metaPrev)}</div>` : ''}
                 </div>
                 ${priceText ? `<span class="drink-price">${esc(priceText)}</span>` : ''}
-              </div>
-            `;
+              </div>`;
           }).join('')
         : `<div class="drink-empty">${esc(prevYear)}年同一天沒喝</div>`;
 
       box.innerHTML = `
-        <div class="compare-top">
-          <span class="date-pill">${esc(m)}月${esc(d)}日</span>
-          <span class="vibe-badge">${vibe}</span>
-        </div>
-        <div class="ticket-card y-curr">
-          <span class="compare-tag tag-curr">${esc(currYear)}年</span>
-          ${cCurr}
-        </div>
+        <div class="compare-top"><span class="date-pill">${esc(m)}月${esc(d)}日</span><span class="vibe-badge">${vibe}</span></div>
+        <div class="ticket-card y-curr"><span class="compare-tag tag-curr">${esc(currYear)}年</span>${cCurr}</div>
         <div class="vs-divider">VS</div>
-        <div class="ticket-card y-prev">
-          <span class="compare-tag tag-prev">${esc(prevYear)}年</span>
-          ${cPrev}
-        </div>
-      `;
-
-      if (animate) {
-        box.classList.remove('pop');
-        void box.offsetWidth;
-        box.classList.add('pop');
-      }
+        <div class="ticket-card y-prev"><span class="compare-tag tag-prev">${esc(prevYear)}年</span>${cPrev}</div>`;
+      if (animate) { box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop'); }
     }
 
     function pickRandomDay(rows) {
@@ -998,15 +1140,12 @@
     function renderHeatmap(rows) {
       const countMap = new Map();
       const monthSet = new Set();
-
       rows.forEach((r) => {
         if (!r.mdKey) return;
         countMap.set(r.mdKey, (countMap.get(r.mdKey) || 0) + 1);
         monthSet.add(Number(r.mdKey.split('/')[0]));
       });
-
       if (!selectedDate) selectedDate = getTodayKey();
-
       const calYear = Number(selectedYear) || new Date().getFullYear();
       const months = [...monthSet].sort((a, b) => a - b);
       const hm = document.getElementById('heatmap');
@@ -1029,15 +1168,8 @@
             const sel = selectedDate === key ? 'selected' : '';
             cells += `<div class="cell ${lv} ${sel}" title="${calYear}年${m}月${d}日：${n} 杯" data-k="${key}"></div>`;
           }
-          return `
-            <div class="month-box">
-              <div class="month-title">${m}月<span>${monthCups} 杯</span></div>
-              <div class="weekday-row">${weekdays.map((w) => `<div>${w}</div>`).join('')}</div>
-              <div class="month-grid">${cells}</div>
-            </div>
-          `;
+          return `<div class="month-box"><div class="month-title">${m}月<span>${monthCups} 杯</span></div><div class="weekday-row">${weekdays.map((w) => `<div>${w}</div>`).join('')}</div><div class="month-grid">${cells}</div></div>`;
         }).join('');
-
         hm.querySelectorAll('.cell:not(.empty)').forEach((cell) => {
           cell.addEventListener('click', () => {
             selectedDate = cell.dataset.k;
@@ -1047,7 +1179,6 @@
           });
         });
       }
-
       renderCompare(selectedDate, false);
     }
 
@@ -1069,29 +1200,16 @@
         .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
       renderChart('monthChart', 'bar', months, [
         {
-          label: '花費 (NT$)',
-          type: 'line',
+          label: '花費 (NT$)', type: 'line',
           data: months.map((m) => rows.filter((r) => r.month === m).reduce((s, r) => s + r.effectivePrice, 0)),
-          borderColor: '#46352c',
-          backgroundColor: '#8ab17d',
-          borderWidth: 2.5,
-          pointRadius: 4,
-          pointBackgroundColor: '#ffffff',
-          pointBorderColor: '#46352c',
-          pointBorderWidth: 2,
-          tension: 0,
-          yAxisID: 'y1',
-          order: 0
+          borderColor: '#46352c', backgroundColor: '#8ab17d', borderWidth: 2.5,
+          pointRadius: 4, pointBackgroundColor: '#ffffff', pointBorderColor: '#46352c', pointBorderWidth: 2,
+          tension: 0, yAxisID: 'y1', order: 0
         },
         {
           label: '杯數',
           data: months.map((m) => rows.filter((r) => r.month === m).length),
-          backgroundColor: '#f4a28c',
-          borderColor: '#46352c',
-          borderWidth: 2,
-          yAxisID: 'y',
-          borderRadius: 0,
-          order: 1
+          backgroundColor: '#f4a28c', borderColor: '#46352c', borderWidth: 2, yAxisID: 'y', borderRadius: 0, order: 1
         }
       ], {
         scales: {
@@ -1108,9 +1226,7 @@
         const yPrev = listPrev.length
           ? listPrev.map((y) => [y.shop, y.item].filter(Boolean).join(' / ')).filter(Boolean).join('；')
           : (selectedYear === '2026' ? [r.y2025Shop, r.y2025Item].filter(Boolean).join(' / ') : '');
-
         const priceTitle = r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`;
-
         tr.innerHTML = `
           <td>${esc(r.date)}</td>
           <td><span class="badge">${esc(r.shop)}</span></td>
@@ -1121,8 +1237,7 @@
           <td>${esc(r.size)}</td>
           <td title="${esc(priceTitle)}">NT$${r.effectivePrice}</td>
           <td>${esc(r.note)}</td>
-          <td class="td-prev">${esc(yPrev)}</td>
-        `;
+          <td class="td-prev">${esc(yPrev)}</td>`;
         frag.appendChild(tr);
       });
       const tbody = document.getElementById('tableBody');
@@ -1132,17 +1247,14 @@
 
     async function loadData(forceRefresh = false) {
       clearError();
-      const btn = document.getElementById('reloadBtn');
-      if (btn) btn.classList.add('spinning');
-      const done = () => { if (btn) btn.classList.remove('spinning'); };
-
+      const btn = document.getElementById('openAddDrinkBtn');
+      if (btn && forceRefresh) btn.classList.add('spinning');
       try {
-        const url = forceRefresh
-          ? `./data/dashboard.json?t=${Date.now()}`
-          : './data/dashboard.json';
+        const url = forceRefresh ? `./data/dashboard.json?t=${Date.now()}` : './data/dashboard.json';
         const res = await fetch(url, { cache: forceRefresh ? 'no-store' : 'default' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const payload = await res.json();
+        mergeLocalRowsIntoPayload(payload);
 
         dashboardPayload = payload;
         yearByDate = payload.yearByDate || {};
@@ -1151,9 +1263,7 @@
         newsItems.sort((a, b) => {
           const pA = parseMonthDay(a && a.date);
           const pB = parseMonthDay(b && b.date);
-          const vA = pA ? pA.month * 100 + pA.day : 0;
-          const vB = pB ? pB.month * 100 + pB.day : 0;
-          return vB - vA;
+          return (pB ? pB.month * 100 + pB.day : 0) - (pA ? pA.month * 100 + pA.day : 0);
         });
         newsUpdatedAt = payload.newsUpdatedAt || '';
         reporterIdx = 0;
@@ -1176,26 +1286,136 @@
         selectedYear = '2026';
         buildYearSelector();
         allRows = normalizeRows(FALLBACK_DATA);
-        yearByDate = {};
-        year2025ByDate = {};
-        newsItems = [];
-        newsUpdatedAt = '';
-        reporterIdx = 0;
-        const colHead = document.getElementById('prevYearColHead');
-        if (colHead) colHead.textContent = '2025 同期';
         buildFilters(allRows);
         renderDashboard();
       } finally {
-        done();
+        if (btn) btn.classList.remove('spinning');
       }
     }
 
-    document.getElementById('yearFilter').addEventListener('change', (e) => {
-      applyYearData(e.target.value);
-    });
+    document.getElementById('yearFilter').addEventListener('change', (e) => applyYearData(e.target.value));
     document.getElementById('shopFilter').addEventListener('change', renderDashboard);
     document.getElementById('searchInput').addEventListener('input', renderDashboard);
-    document.getElementById('reloadBtn').addEventListener('click', () => loadData(true));
+
+    document.getElementById('openAddDrinkBtn').addEventListener('click', openAddDrinkModal);
+    document.getElementById('closeAddDrinkBtn').addEventListener('click', closeAddDrinkModal);
+    document.getElementById('cancelAddDrinkBtn').addEventListener('click', closeAddDrinkModal);
+    document.getElementById('addDrinkModal').addEventListener('click', (e) => { if (e.target.id === 'addDrinkModal') closeAddDrinkModal(); });
+
+    document.getElementById('openGhConfigBtn').addEventListener('click', openGhConfigModal);
+    document.getElementById('closeGhConfigBtn').addEventListener('click', closeGhConfigModal);
+    document.getElementById('ghConfigModal').addEventListener('click', (e) => { if (e.target.id === 'ghConfigModal') closeGhConfigModal(); });
+
+    document.getElementById('ghConfigForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      saveGhConfig({
+        owner: document.getElementById('ghOwner').value.trim() || 'cwei0703',
+        repo: document.getElementById('ghRepo').value.trim() || 'bubbletea.uncle',
+        branch: document.getElementById('ghBranch').value.trim() || 'main',
+        token: document.getElementById('ghToken').value.trim(),
+        pin: document.getElementById('ghPin').value
+      });
+      closeGhConfigModal();
+      showToast('已儲存 GitHub 寫入設定');
+    });
+    document.getElementById('clearGhConfigBtn').addEventListener('click', () => {
+      localStorage.removeItem(GH_CFG_KEY);
+      document.getElementById('ghToken').value = '';
+      document.getElementById('ghPin').value = '';
+      showToast('已清除本機寫入設定');
+    });
+
+    document.getElementById('addDrinkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (isSubmittingDrink) return;
+      const cfg = loadGhConfig();
+      const enteredPin = document.getElementById('drinkPin').value;
+      if (cfg.pin && enteredPin !== cfg.pin) {
+        showToast('通關 PIN 碼不正確');
+        return;
+      }
+      const dateVal = document.getElementById('drinkDate').value.trim() || getDefaultTodayText();
+      const md = parseMonthDay(dateVal);
+      const mdKey = md ? `${md.month}/${md.day}` : getTodayKey();
+      const newRecord = {
+        date: dateVal, mdKey,
+        shop: normShop(document.getElementById('drinkShop').value),
+        item: document.getElementById('drinkItem').value.trim(),
+        sugar: document.getElementById('drinkSugar').value,
+        ice: document.getElementById('drinkIce').value,
+        topping: document.getElementById('drinkTopping').value.trim(),
+        size: document.getElementById('drinkSize').value,
+        price: parsePrice(document.getElementById('drinkPrice').value),
+        note: document.getElementById('drinkNote').value.trim()
+      };
+      const submitBtn = document.getElementById('submitAddDrinkBtn');
+      isSubmittingDrink = true;
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        if (!dashboardPayload) dashboardPayload = { rowsByYear: { [selectedYear]: [] } };
+        if (!dashboardPayload.rowsByYear) dashboardPayload.rowsByYear = {};
+        if (!Array.isArray(dashboardPayload.rowsByYear[selectedYear])) dashboardPayload.rowsByYear[selectedYear] = [];
+        dashboardPayload.rowsByYear[selectedYear].unshift(newRecord);
+        saveLocalRowBackup(selectedYear, newRecord);
+        if (cfg.token) {
+          dashboardPayload = await appendDrinkToGithub(newRecord, selectedYear);
+          showToast('已同步寫入 GitHub data/dashboard.json！');
+        } else {
+          showToast('已新增到本機畫面（尚未設定 GitHub Token）');
+        }
+        applyYearData(selectedYear);
+        selectedDate = mdKey;
+        renderHeatmap(getFilteredRows());
+        renderCompare(selectedDate, true);
+        closeAddDrinkModal();
+        document.getElementById('drinkItem').value = '';
+        document.getElementById('drinkTopping').value = '';
+        document.getElementById('drinkPrice').value = '';
+        document.getElementById('drinkNote').value = '';
+      } catch (err) {
+        showToast('同步失敗，已保留在本機：' + (err && err.message ? err.message : String(err)));
+        applyYearData(selectedYear);
+      } finally {
+        isSubmittingDrink = false;
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    // 頂部下拉刷新
+    (function setupPullToRefresh() {
+      const indicator = document.getElementById('ptrIndicator');
+      if (!indicator) return;
+      let startY = 0, pulling = false, triggered = false;
+      window.addEventListener('touchstart', (e) => {
+        if (window.scrollY > 0 || isSubmittingDrink) return;
+        if (document.querySelector('.modal-backdrop.open')) return;
+        startY = e.touches[0].clientY;
+        pulling = true;
+        triggered = false;
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (!pulling || window.scrollY > 0) return;
+        const delta = e.touches[0].clientY - startY;
+        if (delta > 16) {
+          indicator.classList.add('visible');
+          if (delta >= 78) { triggered = true; indicator.textContent = '↻ 放開重新同步'; }
+          else { triggered = false; indicator.textContent = '↓ 下拉重新同步'; }
+        }
+      }, { passive: true });
+      const finishPull = () => {
+        if (!pulling) return;
+        pulling = false;
+        if (triggered) {
+          indicator.textContent = '↻ 同步中...';
+          loadData(true).finally(() => setTimeout(() => indicator.classList.remove('visible'), 450));
+        } else {
+          indicator.classList.remove('visible');
+        }
+      };
+      window.addEventListener('touchend', finishPull, { passive: true });
+      window.addEventListener('touchcancel', finishPull, { passive: true });
+    })();
+
     document.getElementById('todayDayBtn').addEventListener('click', () => {
       selectedDate = getTodayKey();
       const rows = getFilteredRows();
@@ -1221,12 +1441,11 @@
         renderDashboard();
       });
     });
+
     window.addEventListener('DOMContentLoaded', () => {
       renderReporterCard(false);
       loadData(false);
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
   </script>
 </body>
