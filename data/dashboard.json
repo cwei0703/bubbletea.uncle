@@ -14923,6 +14923,25 @@
         "y2025Topping": "",
         "y2025Size": "L",
         "y2025Price": "NT$45"
+      },
+      {
+        "date": "12月27日",
+        "mdKey": "12/27",
+        "shop": "清心福全",
+        "item": "",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "",
+        "price": "",
+        "note": "",
+        "y2025Shop": "巃蕪",
+        "y2025Item": "龍焙神奶",
+        "y2025Sugar": "一分糖",
+        "y2025Ice": "溫",
+        "y2025Topping": "",
+        "y2025Size": "L",
+        "y2025Price": "NT$90"
       }
     ],
     "2027": []
@@ -23996,6 +24015,18 @@
           "price": "NT$90",
           "note": ""
         }
+      ],
+      "12/27": [
+        {
+          "shop": "清心福全",
+          "item": "",
+          "sugar": "",
+          "ice": "",
+          "topping": "",
+          "size": "",
+          "price": "",
+          "note": ""
+        }
       ]
     },
     "2027": {}
@@ -31068,6 +31099,25 @@
       "y2025Topping": "",
       "y2025Size": "L",
       "y2025Price": "NT$45"
+    },
+    {
+      "date": "12月27日",
+      "mdKey": "12/27",
+      "shop": "清心福全",
+      "item": "",
+      "sugar": "",
+      "ice": "",
+      "topping": "",
+      "size": "",
+      "price": "",
+      "note": "",
+      "y2025Shop": "巃蕪",
+      "y2025Item": "龍焙神奶",
+      "y2025Sugar": "一分糖",
+      "y2025Ice": "溫",
+      "y2025Topping": "",
+      "y2025Size": "L",
+      "y2025Price": "NT$90"
     }
   ],
   "year2025ByDate": {
