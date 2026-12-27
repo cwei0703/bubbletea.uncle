@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="512" height="512" shape-rendering="crispEdges">
+  <!-- 暖色奶茶底色 -->
+  <rect x="0" y="0" width="16" height="16" fill="#fdf6f0" />
+  <!-- 吸管 -->
+  <rect x="9" y="1" width="2" height="4" fill="#c9865b" />
+  <rect x="10" y="1" width="1" height="4" fill="#46352c" />
+  <!-- 杯蓋 -->
+  <rect x="3" y="4" width="10" height="2" fill="#46352c" />
+  <rect x="4" y="4" width="8" height="1" fill="#f4a28c" />
+  <!-- 杯身外框與奶茶 -->
+  <rect x="4" y="6" width="8" height="8" fill="#46352c" />
+  <rect x="5" y="6" width="6" height="7" fill="#d8a47f" />
+  <!-- 奶蓋反光 -->
+  <rect x="5" y="6" width="6" height="2" fill="#fff8f2" />
+  <rect x="6" y="7" width="1" height="3" fill="#ffffff" />
+  <!-- 像素珍珠 -->
+  <rect x="5" y="11" width="2" height="2" fill="#46352c" />
+  <rect x="8" y="11" width="2" height="2" fill="#46352c" />
+  <rect x="6" y="10" width="2" height="1" fill="#46352c" />
+  <rect x="9" y="10" width="2" height="1" fill="#46352c" />
+  <!-- 珍珠高光 -->
+  <rect x="6" y="11" width="1" height="1" fill="#8d7668" />
+  <rect x="9" y="11" width="1" height="1" fill="#8d7668" />
+  <!-- 杯底 -->
+  <rect x="5" y="14" width="6" height="1" fill="#46352c" />
+</svg>
