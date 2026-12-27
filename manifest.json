@@ -1,0 +1,18 @@
+{
+"name": "手搖杯杯紀錄",
+"short_name": "杯杯紀錄",
+"description": "手搖杯杯紀錄 Pixel 儀表板",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"background_color": "#fdf6f0",
+"theme_color": "#d8a47f",
+"icons": [
+{
+"src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fdf6f0'/%3E%3Crect x='30' y='6' width='6' height='14' fill='%23c9865b'/%3E%3Crect x='14' y='18' width='36' height='8' fill='%2346352c'/%3E%3Crect x='18' y='26' width='28' height='30' fill='%23d8a47f' stroke='%2346352c' stroke-width='4'/%3E%3Ccircle cx='26' cy='46' r='4' fill='%2346352c'/%3E%3Ccircle cx='35' cy='49' r='4' fill='%2346352c'/%3E%3Ccircle cx='41' cy='43' r='3.5' fill='%2346352c'/%3E%3C/svg%3E",
+"sizes": "192x192",
+"type": "image/svg+xml",
+"purpose": "any maskable"
+}
+]
+}
