@@ -192,29 +192,6 @@
         3px 3px 0 var(--line);
       transition: transform 0.08s steps(2);
     }
-    .bubble::before {
-      content: "";
-      position: absolute;
-      top: 16%;
-      left: 20%;
-      width: 13px;
-      height: 8px;
-      border-radius: 0px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1.5px solid rgba(70, 53, 44, 0.35);
-      pointer-events: none;
-    }
-    .bubble::after {
-      content: "";
-      position: absolute;
-      top: 30%;
-      left: 14%;
-      width: 6px;
-      height: 6px;
-      border-radius: 0px;
-      background: rgba(255, 255, 255, 0.65);
-      pointer-events: none;
-    }
     .bubble:hover { transform: translate(-1px, -3px); z-index: 2; }
     .bubble:active { transform: translate(2px, 2px); }
     .bubble.active-shop { outline: 3px solid #d95d39; outline-offset: 2px; }
@@ -1155,7 +1132,14 @@
         dashboardPayload = payload;
         yearByDate = payload.yearByDate || {};
         year2025ByDate = payload.year2025ByDate || {};
-        newsItems = Array.isArray(payload.newsItems) ? payload.newsItems : [];
+        newsItems = Array.isArray(payload.newsItems) ? [...payload.newsItems] : [];
+        newsItems.sort((a, b) => {
+          const pA = parseMonthDay(a && a.date);
+          const pB = parseMonthDay(b && b.date);
+          const vA = pA ? pA.month * 100 + pA.day : 0;
+          const vB = pB ? pB.month * 100 + pB.day : 0;
+          return vB - vA;
+        });
         newsUpdatedAt = payload.newsUpdatedAt || '';
         reporterIdx = 0;
 
