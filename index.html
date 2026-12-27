@@ -201,7 +201,15 @@
     }
     .bubble:hover { transform: translate(-1px, -3px); z-index: 2; }
     .bubble:active { transform: translate(2px, 2px); }
-    .bubble.active-shop { outline: 3px solid #d95d39; outline-offset: 2px; }
+    .bubble.active-shop {
+      outline: 3px solid #46352c;
+      outline-offset: 2px;
+      box-shadow:
+        inset -6px -7px 0 rgba(58, 32, 16, 0.24),
+        inset 4px 4px 0 rgba(255, 255, 255, 0.45),
+        0 0 0 3px #f4a28c,
+        4px 4px 0 var(--line);
+    }
     .bubble .rank-tag {
       font-size: 10px; font-weight: 800; opacity: 0.9; line-height: 1; margin-bottom: 1px;
     }
