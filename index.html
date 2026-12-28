@@ -46,6 +46,17 @@
       color: var(--ink);
     }
     body { padding: 18px; line-height: 1.5; }
+    body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 999;
+  pointer-events: none;
+}
     .wrap { max-width: 1260px; width: 100%; margin: 0 auto; min-width: 0; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
