@@ -525,16 +525,16 @@
       .modal-backdrop { padding: 16px; }
       .modal {
         width: 100%;
-        max-width: 360px;
-        max-height: 76vh;
+        max-width: 380px;
+        max-height: 86vh;
         padding: 16px;
       }
       .form-grid {
         grid-template-columns: 1fr;
-        max-height: 360px;
+        max-height: 440px;
         overflow-y: auto;
         padding-right: 4px;
-        padding-bottom: 4px;
+        padding-bottom: 8px;
         -webkit-overflow-scrolling: touch;
       }
     }
@@ -741,7 +741,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="fPrice">金額</label>
+            <label for="fPrice">原價 (NT$)</label>
             <input id="fPrice" type="number" min="0" required />
           </div>
           <div class="field">
@@ -758,7 +758,7 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步 Google Sheet</div>
+  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步</div>
 
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
@@ -1549,7 +1549,7 @@
 
         closeAddModal();
         e.target.reset();
-        showToast('已送出，正在同步最新資料…');
+        showToast('胖！');
 
         setTimeout(() => {
           loadData(true);
