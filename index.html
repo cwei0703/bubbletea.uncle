@@ -1428,7 +1428,7 @@
         if (ptrBar) {
           setTimeout(() => {
             ptrBar.classList.remove('visible');
-            ptrBar.textContent = '↓ 下拉同步 Google Sheet';
+            ptrBar.textContent = '↓ 下拉同步';
           }, 500);
         }
       }
@@ -1521,7 +1521,7 @@
 
         closeAddModal();
         e.target.reset();
-        showToast('已送出至 Google Sheet，正在同步最新資料…');
+        showToast('已送出，正在同步最新資料…');
 
         setTimeout(() => {
           loadData(true);
