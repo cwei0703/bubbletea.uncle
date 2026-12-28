@@ -456,7 +456,7 @@
     }
     .toast.show { display: block; }
 
-    /* 下拉清除快取重新整理提示條 */
+    /* 下拉同步提示條 */
     .ptr-bar {
       position: fixed;
       top: calc(env(safe-area-inset-top, 0px) + 8px);
@@ -688,13 +688,13 @@
           <div class="field">
             <label for="fSugar">甜度</label>
             <select id="fSugar">
-              <option selected>無糖</option><option>1分糖</option><option>微糖</option><option>半糖</option><option>少糖</option><option>全糖</option><option>甜度固定</option>
+              <option>無糖</option><option>1分糖</option><option selected>微糖</option><option>少糖</option><option>全糖</option><option>甜度固定</option>
             </select>
           </div>
           <div class="field">
             <label for="fIce">冰塊</label>
             <select id="fIce">
-              <option>完全去冰</option><option selected>去冰</option><option>微冰</option><option>少冰</option><option>正常冰</option><option>冰塊固定</option><option>溫</option><option>熱</option>
+              <option>完全去冰</option><option selected>去冰</option><option>微冰</option><option>少冰</option><option>正常冰</option><option>溫</option><option>熱</option>
             </select>
           </div>
           <div class="field">
@@ -725,7 +725,7 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步</div>
+  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步 Google Sheet</div>
 
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
@@ -1360,14 +1360,12 @@
         };
 
         // 1. 一般開啟時先讀 ./data/dashboard.json 讓畫面秒出；強制同步（下拉/新增後）則優先等 GAS
-        let rendered = false;
         if (!forceRefresh) {
           try {
             const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
             if (res.ok) {
               const localJson = await res.json();
               applyPayload(localJson);
-              rendered = true;
             }
           } catch (_) {}
 
@@ -1390,8 +1388,6 @@
           payload = await res.json();
         }
         applyPayload(payload);
-        rendered = true;
-        void rendered;
       } catch (err) {
         const reason = err && err.name === 'AbortError' ? '連線逾時' : (err && err.message ? err.message : String(err));
         showError('讀取資料失敗（已顯示備援資料）：' + reason);
@@ -1415,20 +1411,19 @@
     async function clearAppCachesAndReload() {
       const ptrBar = document.getElementById('ptrBar');
       if (ptrBar) {
-        ptrBar.textContent = '↻ 正在同步 …';
+        ptrBar.textContent = '↻ 正在同步 Google Sheet…';
         ptrBar.classList.add('visible');
       }
       try {
-        // 只重新讀取 Google Sheet / 資料來源並更新畫面，不刪整包快取或重刷頁面，避免杯杯特報被清空
         await loadData(true);
-        showToast('已更新');
+        showToast('已更新 Google Sheet 資料');
       } catch (_) {
         showToast('同步失敗，請稍後再試');
       } finally {
         if (ptrBar) {
           setTimeout(() => {
             ptrBar.classList.remove('visible');
-            ptrBar.textContent = '↓ 下拉同步';
+            ptrBar.textContent = '↓ 下拉同步 Google Sheet';
           }, 500);
         }
       }
@@ -1456,7 +1451,7 @@
         const dy = e.touches[0].clientY - startY;
         if (window.scrollY <= 0 && dy > 24 && ptrBar) {
           ptrBar.classList.add('visible');
-          ptrBar.textContent = dy >= THRESHOLD ? '↑ 放開同步' : '↓ 繼續下拉同步';
+          ptrBar.textContent = dy >= THRESHOLD ? '↑ 放開同步 Google Sheet' : '↓ 繼續下拉同步';
         }
       }, { passive: true });
 
@@ -1470,21 +1465,7 @@
           clearAppCachesAndReload();
         } else if (ptrBar) {
           ptrBar.classList.remove('visible');
-          ptrBar.textContent = '↓ 下拉同步';
-        }
-      }, { passive: true });
-
-      window.addEventListener('touchend', (e) => {
-        if (!pulling) return;
-        pulling = false;
-        const endY = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : startY;
-        const dy = endY - startY;
-        if (window.scrollY <= 0 && dy >= THRESHOLD) {
-          triggered = true;
-          clearAppCachesAndReload();
-        } else if (ptrBar) {
-          ptrBar.classList.remove('visible');
-          ptrBar.textContent = '↓ 下拉清除快取並重新整理';
+          ptrBar.textContent = '↓ 下拉同步 Google Sheet';
         }
       }, { passive: true });
     })();
@@ -1535,7 +1516,7 @@
 
         closeAddModal();
         e.target.reset();
-        showToast('已送出，正在同步最新資料…');
+        showToast('已送出至 Google Sheet，正在同步最新資料…');
 
         setTimeout(() => {
           loadData(true);
