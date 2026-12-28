@@ -741,7 +741,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="fPrice">原價 (NT$)</label>
+            <label for="fPrice">金額</label>
             <input id="fPrice" type="number" min="0" required />
           </div>
           <div class="field">
@@ -1444,19 +1444,19 @@
     async function clearAppCachesAndReload() {
       const ptrBar = document.getElementById('ptrBar');
       if (ptrBar) {
-        ptrBar.textContent = '↻ 正在同步 Google Sheet…';
+        ptrBar.textContent = '↻ 正在同步 …';
         ptrBar.classList.add('visible');
       }
       try {
         await loadData(true);
-        showToast('已更新 Google Sheet 資料');
+        showToast('已更新');
       } catch (_) {
         showToast('同步失敗，請稍後再試');
       } finally {
         if (ptrBar) {
           setTimeout(() => {
             ptrBar.classList.remove('visible');
-            ptrBar.textContent = '↓ 下拉同步 Google Sheet';
+            ptrBar.textContent = '↓ 下拉同步';
           }, 500);
         }
       }
@@ -1484,7 +1484,7 @@
         const dy = e.touches[0].clientY - startY;
         if (window.scrollY <= 0 && dy > 24 && ptrBar) {
           ptrBar.classList.add('visible');
-          ptrBar.textContent = dy >= THRESHOLD ? '↑ 放開同步 Google Sheet' : '↓ 繼續下拉同步';
+          ptrBar.textContent = dy >= THRESHOLD ? '↑ 放開同步' : '↓ 繼續下拉同步';
         }
       }, { passive: true });
 
@@ -1498,7 +1498,7 @@
           clearAppCachesAndReload();
         } else if (ptrBar) {
           ptrBar.classList.remove('visible');
-          ptrBar.textContent = '↓ 下拉同步 Google Sheet';
+          ptrBar.textContent = '↓ 下拉同步';
         }
       }, { passive: true });
     })();
@@ -1549,7 +1549,7 @@
 
         closeAddModal();
         e.target.reset();
-        showToast('已送出至 Google Sheet，正在同步最新資料…');
+        showToast('已送出，正在同步最新資料…');
 
         setTimeout(() => {
           loadData(true);
