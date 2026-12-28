@@ -705,8 +705,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
-    const LOCAL_EXTRA_KEY = 'bubbletea_local_extra_rows_v1';
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/你的部署ID/exec';
 
     const FALLBACK_DATA = [
       { date: '1月2日', shop: '50嵐', item: '綠茶拿鐵', sugar: '微糖', ice: '熱', topping: '波霸', size: 'L', price: 75, note: '', y2025Shop: '得正', y2025Item: '輕烏龍鮮奶' }
@@ -794,26 +793,6 @@
       showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    function readLocalExtraMap() {
-      try {
-        const raw = localStorage.getItem(LOCAL_EXTRA_KEY);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === 'object' ? parsed : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    function saveLocalExtraRow(year, row) {
-      try {
-        const map = readLocalExtraMap();
-        const y = String(year || selectedYear || '2026');
-        if (!Array.isArray(map[y])) map[y] = [];
-        map[y].unshift(row);
-        localStorage.setItem(LOCAL_EXTRA_KEY, JSON.stringify(map));
-      } catch (_) {}
-    }
-
     function scrollToCompareOnMobile() {
       if (window.innerWidth <= 1024) {
         const target = document.getElementById('compareCard');
@@ -877,8 +856,6 @@
       selectedYear = String(year || '2026');
       const payload = dashboardPayload || {};
       const rowsByYear = payload.rowsByYear || {};
-      const localMap = readLocalExtraMap();
-      const extraRows = Array.isArray(localMap[selectedYear]) ? localMap[selectedYear] : [];
 
       let baseRows = [];
       if (rowsByYear && Object.prototype.hasOwnProperty.call(rowsByYear, selectedYear)) {
@@ -887,7 +864,7 @@
         baseRows = payload.rows || [];
       }
 
-      allRows = normalizeRows([...extraRows, ...baseRows]);
+      allRows = normalizeRows(baseRows);
 
       const prevYear = String(Number(selectedYear) - 1);
       const colHead = document.getElementById('prevYearColHead');
@@ -1332,9 +1309,7 @@
         availableYears = ['2026'];
         selectedYear = '2026';
         buildYearSelector();
-        const localMap = readLocalExtraMap();
-        const extraRows = Array.isArray(localMap[selectedYear]) ? localMap[selectedYear] : [];
-        allRows = normalizeRows([...extraRows, ...FALLBACK_DATA]);
+        allRows = normalizeRows(FALLBACK_DATA);
         yearByDate = {};
         year2025ByDate = {};
         newsItems = [];
@@ -1382,31 +1357,28 @@
 
       submitBtn.disabled = true;
       try {
-        saveLocalExtraRow(selectedYear, record);
-        const normalized = normalizeRows([record])[0];
-        if (normalized) {
-          allRows.unshift(normalized);
-          if (normalized.mdKey) selectedDate = normalized.mdKey;
-          buildFilters(allRows);
-          renderDashboard();
+        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('你的部署ID')) {
+          showToast('請先填入正確的 GAS_WEB_APP_URL');
+          return;
         }
 
-        if (GAS_WEB_APP_URL) {
-          await fetch(GAS_WEB_APP_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(record)
-          });
-          showToast('已送出並同步至試算表');
-        } else {
-          showToast('已新增至本機紀錄');
-        }
+        await fetch(GAS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(record)
+        });
 
         closeAddModal();
         e.target.reset();
+        showToast('已送出至 Google Sheet，正在同步最新資料…');
+
+        // 若你的 GAS/資料管線已更新 dashboard.json 或 doGet，重新抓取以反映雲端狀態
+        setTimeout(() => {
+          loadData(true);
+        }, 1200);
       } catch (err) {
-        showToast('已存本機，雲端寫入失敗');
+        showToast('送出失敗，請稍後再試');
       } finally {
         submitBtn.disabled = false;
       }
