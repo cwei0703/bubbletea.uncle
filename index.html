@@ -1352,7 +1352,11 @@
           .sort((a, b) => Number(b) - Number(a));
         if (!availableYears.length) availableYears = ['2026'];
 
-        selectedYear = String(payload.activeYear || availableYears[0] || '2026');
+        const currentYear = String(new Date().getFullYear());
+        const preferredYear = availableYears.includes(currentYear)
+          ? currentYear
+          : String(payload.activeYear || availableYears[0] || currentYear);
+        selectedYear = preferredYear;
         buildYearSelector();
         applyYearData(selectedYear);
       } catch (err) {
