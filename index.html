@@ -425,7 +425,47 @@
       width: 100%; max-width: 460px;
       background: var(--cream); border: 3px solid var(--line);
       box-shadow: 6px 6px 0px #46352c; padding: 18px 20px;
-      max-height: 92vh; overflow-y: auto;
+      max-height: 82vh; overflow-y: auto;
+      display: flex; flex-direction: column;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px dashed var(--soft-line); padding-bottom: 10px; margin-bottom: 14px;
+      flex: 0 0 auto;
+    }
+    .modal-head h3 { margin: 0; font-size: 18px; }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; color: var(--muted); }
+    .field input, .field select {
+      font-family: var(--font-zh); font-size: 14px; color: var(--ink);
+      background-color: #fff; border: 2.5px solid var(--line);
+      border-radius: 0px;
+      width: 100%; height: 42px; line-height: 1.2;
+      padding: 0 10px; outline: none;
+      box-shadow: var(--shadow-sm);
+      -webkit-appearance: none; appearance: none;
+      box-sizing: border-box;
+    }
+    .field select {
+      padding-right: 30px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #46352c 50%),
+        linear-gradient(135deg, #46352c 50%, transparent 50%);
+      background-position:
+        calc(100% - 14px) calc(50% - 2px),
+        calc(100% - 9px) calc(50% - 2px);
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    .field input:focus, .field select:focus { background-color: #fffaf2; }
+    .modal-actions {
+      display: flex; justify-content: flex-end; gap: 8px;
+      margin-top: 16px; padding-top: 12px; border-top: 2px dashed var(--soft-line);
+      flex: 0 0 auto;
     }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
@@ -503,323 +543,20 @@
       .card { padding: 14px; width: 100%; }
       .chart-box { height: 240px; }
       .heatmap-months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .form-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="title-group">
-        <button id="openAddDrinkBtn" type="button" class="title-icon" title="點擊新增一杯" aria-label="新增一杯">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 9h14l-1.5 11a2 2 0 0 1-2 1.8h-7a2 2 0 0 1-2-1.8L5 9z"/>
-            <path d="M4 9h16"/>
-            <path d="M10 9l3-6 3 2"/>
-            <circle cx="9.5" cy="17" r="1" fill="currentColor"/>
-            <circle cx="13" cy="18.5" r="1" fill="currentColor"/>
-            <circle cx="15" cy="15.5" r="1" fill="currentColor"/>
-          </svg>
-        </button>
-        <div>
-          <h1>手搖杯杯👨🏻‍🦳紀錄</h1>
-        </div>
-      </div>
-    </header>
-
-    <div id="errorBox" class="err"></div>
-
-    <div class="controls">
-      <select id="yearFilter" aria-label="選擇年份"><option value="2026">2026 年</option></select>
-      <div id="monthPills" class="pills"></div>
-      <select id="shopFilter"><option value="">全部店家</option></select>
-      <input id="searchInput" type="search" placeholder="搜尋品名、加料、備註..." />
-    </div>
-
-    <section class="kpis">
-      <div class="kpi"><div class="label">總杯數</div><div id="kpiCount" class="val">-</div></div>
-      <div class="kpi"><div class="label">總花費</div><div id="kpiSpend" class="val">-</div></div>
-      <div class="kpi"><div class="label">平均單價</div><div id="kpiAvg" class="val">-</div></div>
-      <div class="kpi"><div class="label">最常喝店家</div><div id="kpiTopShop" class="val">-</div></div>
-    </section>
-
-    <section class="grid-compare">
-      <div class="card">
-        <h2>
-          <span class="sec-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-          </span>
-          杯杯ㄉ足跡（點日期看喝什麼呢）
-        </h2>
-        <div id="heatmap" class="heatmap-months"></div>
-        <div class="legend">
-          <span>少</span>
-          <span class="cell" style="width:14px;height:14px;display:inline-block;"></span>
-          <span class="cell l1" style="width:14px;height:14px;display:inline-block;"></span>
-          <span class="cell l2" style="width:14px;height:14px;display:inline-block;"></span>
-          <span class="cell l3" style="width:14px;height:14px;display:inline-block;"></span>
-          <span>多</span>
-        </div>
-      </div>
-
-      <div class="right-stack">
-        <div id="compareCard" class="card">
-          <div class="card-head">
-            <h2>
-              <span class="sec-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 9h6l-1 10H5L4 9z"/>
-                  <path d="M14 9h6l-1 10h-4l-1-10z"/>
-                  <path d="M7 5v4M17 5v4"/>
-                </svg>
-              </span>
-              同一天喝什麼呢
-            </h2>
-            <div class="card-actions">
-              <button id="todayDayBtn" type="button" class="soft-btn">今天</button>
-              <button id="randomDayBtn" type="button" class="soft-btn">隨機抽一天</button>
-            </div>
-          </div>
-          <div id="compareBox" class="compare-stage">
-            <div class="drink-empty">居然沒喝！</div>
-          </div>
-        </div>
-
-        <div id="reporterCard" class="card grow">
-          <div class="card-head">
-            <h2>
-              <span class="sec-icon" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M10 6h8M10 10h8M10 14h5"/></svg>
-              </span>
-              杯杯特報
-            </h2>
-            <span id="reporterUpdated" class="reporter-updated">待同步</span>
-          </div>
-          <div id="reporterStage" class="reporter-stage">
-            <div class="reporter-masthead">
-              <span>BUBBLETEA DAILY</span>
-              <span id="reporterSource">自動採訪中</span>
-            </div>
-            <div id="reporterBody" class="reporter-paper">
-              <div class="drink-empty">正在整理最新新品快報…</div>
-            </div>
-            <div class="reporter-footer">
-              <button id="reporterPrev" type="button" class="soft-btn">‹ 上一則</button>
-              <span id="reporterIndex" class="reporter-index">0 / 0</span>
-              <button id="reporterNext" type="button" class="soft-btn">下一則 ›</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="grid-2">
-      <div class="card">
-        <h2>
-          <span class="sec-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9h12v5a6 6 0 0 1-12 0V9z"/><path d="M12 15v5M8 20h8"/></svg>
-          </span>
-          杯杯ㄉ手搖宇宙 Top 10
-        </h2>
-        <div id="shopBubbles" class="bubble-stage"></div>
-        <div class="bubble-hint">顏色深淺代表名次｜點珍珠可直接看該店每月杯數及花費</div>
-      </div>
-      <div class="card">
-        <h2>
-          <span class="sec-icon" aria-hidden="true">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 6-6"/></svg>
-          </span>
-          每月杯數與花費
-        </h2>
-        <div class="chart-box"><canvas id="monthChart"></canvas></div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>
-        <span class="sec-icon" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-        </span>
-        飲料明細
-      </h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th data-key="date">日期</th>
-              <th data-key="shop">店名</th>
-              <th data-key="item">品名</th>
-              <th data-key="sugar">甜度</th>
-              <th data-key="ice">冰塊</th>
-              <th data-key="topping">加料</th>
-              <th data-key="size">容量</th>
-              <th data-key="effectivePrice">價錢</th>
-              <th data-key="note">備註</th>
-              <th id="prevYearColHead">去年同期</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
-  <!-- 來一杯彈出視窗 -->
-  <div id="addDrinkBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="addDrinkTitle">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="addDrinkTitle">來一杯</h3>
-        <button id="closeAddDrinkBtn" type="button" class="soft-btn" style="padding:4px 10px;">✕</button>
-      </div>
-      <form id="addDrinkForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="fDate">日期</label>
-            <input id="fDate" type="text" required />
-          </div>
-          <div class="field">
-            <label for="fShop">店名</label>
-            <input id="fShop" type="text" required />
-          </div>
-          <div class="field full">
-            <label for="fItem">品名</label>
-            <input id="fItem" type="text" required />
-          </div>
-          <div class="field">
-            <label for="fSugar">甜度</label>
-            <select id="fSugar">
-              <option>無糖</option><option>1分糖</option><option selected>微糖</option><option>少糖</option><option>全糖</option><option>甜度固定</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fIce">冰塊</label>
-            <select id="fIce">
-              <option>完全去冰</option><option selected>去冰</option><option>微冰</option><option>少冰</option><option>正常冰</option><option>溫</option><option>熱</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fTopping">加料</label>
-            <input id="fTopping" type="text" />
-          </div>
-          <div class="field">
-            <label for="fSize">容量</label>
-            <select id="fSize">
-              <option selected>L</option><option>M</option><option>S</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="fPrice">原價 (NT$)</label>
-            <input id="fPrice" type="number" min="0" required />
-          </div>
-          <div class="field">
-            <label for="fNote">備註</label>
-            <input id="fNote" type="text" />
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button id="cancelAddDrinkBtn" type="button" class="soft-btn">取消</button>
-          <button id="submitAddDrinkBtn" type="submit">送出</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="toast" class="toast"></div>
-  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步 Google Sheet</div>
-
-  <script>
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
-
-    const FALLBACK_DATA = [
-      { date: '1月2日', shop: '50嵐', item: '綠茶拿鐵', sugar: '微糖', ice: '熱', topping: '波霸', size: 'L', price: 75, note: '', y2025Shop: '得正', y2025Item: '輕烏龍鮮奶' }
-    ];
-
-    const RANK_COLORS = [
-      { bg: 'radial-gradient(circle at 35% 30%, #a5613a 0%, #6f3719 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #bc754a 0%, #8c4b28 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #cf895e 0%, #a35e37 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #db9d73 0%, #b87449 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #e4b18b 0%, #c88961 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #ecc2a2 0%, #d49f7b 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f2d1b6 0%, #dfb292 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f6dec8 0%, #e6c2a6 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f9e8d8 0%, #edd0ba 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #fcf1e6 0%, #f2dccb 100%)', fg: '#46352c' }
-    ];
-
-    let dashboardPayload = null;
-    let availableYears = ['2026'];
-    let selectedYear = '2026';
-    let allRows = [];
-    let yearByDate = {};
-    let year2025ByDate = {};
-    let newsItems = [];
-    let newsUpdatedAt = '';
-    let reporterIdx = 0;
-    let activeMonth = '';
-    let selectedDate = '';
-    let sortKey = 'date';
-    let sortAsc = false;
-    const charts = {};
-
-    const normShop = (s) => {
-      const t = (s || '').trim();
-      if (t.toLowerCase() === 'comebuy') return 'comebuy';
-      return t || '未填寫';
-    };
-    const normTopping = (s) => {
-      const t = (s || '').trim();
-      if (!t) return '無加料';
-      if (t === '波霸珍珠') return '波霸';
-      return t;
-    };
-    const parseMonthDay = (d) => {
-      const s = String(d || '').trim();
-      let m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
-      m = s.match(/(?:\d{4}[\/\-])?(\d{1,2})[\/\-](\d{1,2})/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
-      return null;
-    };
-    const parseMonth = (d) => {
-      const p = parseMonthDay(d);
-      return p ? `${p.month}月` : '其他';
-    };
-    const parsePrice = (p) => {
-      if (typeof p === 'number') return Number.isFinite(p) ? p : 0;
-      const n = Number(String(p || '').replace(/[^0-9.-]/g, ''));
-      return Number.isFinite(n) ? n : 0;
-    };
-    function calcEffectivePrice(price, note) {
-      const base = parsePrice(price);
-      const text = String(note || '');
-      if (text.includes('請客')) return { amount: 0, reason: '請客 0 元' };
-      if (text.includes('環保杯')) return { amount: Math.max(0, base - 5), reason: '環保杯 -5 元' };
-      return { amount: base, reason: '' };
-    }
-    const getTodayKey = () => {
-      const now = new Date();
-      return `${now.getMonth() + 1}/${now.getDate()}`;
-    };
-    const getTodayLabel = () => {
-      const now = new Date();
-      return `${now.getMonth() + 1}月${now.getDate()}日`;
-    };
-    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function scrollToCompareOnMobile() {
-      if (window.innerWidth <= 1024) {
-        const target = document.getElementById('compareCard');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      .modal-backdrop { padding: 16px; }
+      .modal {
+        width: 100%;
+        max-width: 360px;
+        max-height: 76vh;
+        padding: 16px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+        max-height: 360px;
+        overflow-y: auto;
+        padding-right: 4px;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
       }
     }
 
@@ -973,11 +710,11 @@
         const isActive = currentShop === shop ? 'active-shop' : '';
         return `
           <div class="bubble ${isActive}" data-shop="${esc(shop)}"
-               title="#${idx + 1} ${esc(shop)}：${count} 杯（點擊篩選）"
-               style="width:${size}px;height:${size}px;background:${palette.bg};color:${palette.fg};">
-            <span class="rank-tag">#${idx + 1}</span>
-            <strong>${esc(shop)}</strong>
-            <span class="cups">${count} 杯</span>
+          <div class="field">
+            <label for="fIce">冰塊</label>
+            <select id="fIce">
+              <option>完全去冰</option><option selected>去冰</option><option>微冰</option><option>少冰</option><option>正常冰</option><option>溫</option><option>熱</option>
+            </select>
           </div>
         `;
       };
