@@ -725,7 +725,7 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉清除快取並重新整理</div>
+  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步</div>
 
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
@@ -1415,7 +1415,7 @@
     async function clearAppCachesAndReload() {
       const ptrBar = document.getElementById('ptrBar');
       if (ptrBar) {
-        ptrBar.textContent = '↻ 正在同步';
+        ptrBar.textContent = '↻ 正在同步 …';
         ptrBar.classList.add('visible');
       }
       try {
@@ -1456,7 +1456,21 @@
         const dy = e.touches[0].clientY - startY;
         if (window.scrollY <= 0 && dy > 24 && ptrBar) {
           ptrBar.classList.add('visible');
-          ptrBar.textContent = dy >= THRESHOLD ? '↑ 放開清除快取並重新整理' : '↓ 繼續下拉重新整理';
+          ptrBar.textContent = dy >= THRESHOLD ? '↑ 放開同步' : '↓ 繼續下拉同步';
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', (e) => {
+        if (!pulling) return;
+        pulling = false;
+        const endY = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : startY;
+        const dy = endY - startY;
+        if (window.scrollY <= 0 && dy >= THRESHOLD) {
+          triggered = true;
+          clearAppCachesAndReload();
+        } else if (ptrBar) {
+          ptrBar.classList.remove('visible');
+          ptrBar.textContent = '↓ 下拉同步';
         }
       }, { passive: true });
 
