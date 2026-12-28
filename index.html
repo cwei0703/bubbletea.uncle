@@ -1305,68 +1305,93 @@
 
       try {
         const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
-        let payload = null;
 
-        if (hasGasUrl) {
+        // 把 payload 套用到畫面與狀態（保留既有杯杯特報）
+        const applyPayload = (payload) => {
+          dashboardPayload = payload;
+          yearByDate = payload.yearByDate || {};
+          year2025ByDate = payload.year2025ByDate || {};
+
+          if (Array.isArray(payload.newsItems)) {
+            newsItems = [...payload.newsItems];
+            newsItems.sort((a, b) => {
+              const pA = parseMonthDay(a && a.date);
+              const pB = parseMonthDay(b && b.date);
+              const vA = pA ? pA.month * 100 + pA.day : 0;
+              const vB = pB ? pB.month * 100 + pB.day : 0;
+              return vB - vA;
+            });
+            reporterIdx = 0;
+          }
+          if (typeof payload.newsUpdatedAt === 'string' && payload.newsUpdatedAt) {
+            newsUpdatedAt = payload.newsUpdatedAt;
+          } else if (typeof payload.updatedAt === 'string' && payload.updatedAt && !newsUpdatedAt) {
+            newsUpdatedAt = payload.updatedAt;
+          }
+
+          const rowsByYear = payload.rowsByYear || {};
+          const fromPayloadYears = Array.isArray(payload.years) ? payload.years.map(String) : [];
+          const fromMapYears = Object.keys(rowsByYear);
+          availableYears = [...new Set([...fromPayloadYears, ...fromMapYears])]
+            .filter((y) => /^\d{4}$/.test(y))
+            .sort((a, b) => Number(b) - Number(a));
+          if (!availableYears.length) availableYears = ['2026'];
+
+          const currentYear = String(new Date().getFullYear());
+          const preferredYear = availableYears.includes(currentYear)
+            ? currentYear
+            : String(payload.activeYear || availableYears[0] || currentYear);
+          selectedYear = preferredYear;
+          buildYearSelector();
+          applyYearData(selectedYear);
+        };
+
+        const fetchGasPayload = async () => {
+          if (!hasGasUrl) return null;
+          const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
+          const gasUrl = `${GAS_WEB_APP_URL}${sep}action=dashboard&t=${Date.now()}`;
+          const gasRes = await fetchWithTimeout(gasUrl, { cache: 'no-store' }, 8000);
+          if (!gasRes.ok) return null;
+          const gasJson = await gasRes.json();
+          if (gasJson && (gasJson.rowsByYear || Array.isArray(gasJson.rows))) {
+            return gasJson;
+          }
+          return null;
+        };
+
+        // 1. 一般開啟時先讀 ./data/dashboard.json 讓畫面秒出；強制同步（下拉/新增後）則優先等 GAS
+        let rendered = false;
+        if (!forceRefresh) {
           try {
-            const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
-            const gasUrl = `${GAS_WEB_APP_URL}${sep}action=dashboard&t=${Date.now()}`;
-            const gasRes = await fetchWithTimeout(gasUrl, { cache: 'no-store' }, 6000);
-            if (gasRes.ok) {
-              const gasJson = await gasRes.json();
-              if (gasJson && (gasJson.rowsByYear || Array.isArray(gasJson.rows))) {
-                payload = gasJson;
-              }
+            const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
+            if (res.ok) {
+              const localJson = await res.json();
+              applyPayload(localJson);
+              rendered = true;
             }
           } catch (_) {}
+
+          // 背景同步 GAS 最新資料，回來後再刷新試算表區塊
+          if (hasGasUrl) {
+            fetchGasPayload()
+              .then((gasPayload) => {
+                if (gasPayload) applyPayload(gasPayload);
+              })
+              .catch(() => {});
+          }
+          return;
         }
 
+        // 2. 強制同步（下拉／新增後）：優先抓 GAS，失敗再退回 ./data/dashboard.json
+        let payload = await fetchGasPayload().catch(() => null);
         if (!payload) {
-          const url = forceRefresh
-            ? `./data/dashboard.json?t=${Date.now()}`
-            : './data/dashboard.json';
-          const res = await fetchWithTimeout(url, { cache: forceRefresh ? 'no-store' : 'default' }, 6000);
+          const res = await fetchWithTimeout(`./data/dashboard.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           payload = await res.json();
         }
-
-        dashboardPayload = payload;
-        yearByDate = payload.yearByDate || {};
-        year2025ByDate = payload.year2025ByDate || {};
-
-        // 保留既有「杯杯特報」：若 GAS doGet 未回傳 newsItems，不清空原本的新品快報
-        if (Array.isArray(payload.newsItems)) {
-          newsItems = [...payload.newsItems];
-          newsItems.sort((a, b) => {
-            const pA = parseMonthDay(a && a.date);
-            const pB = parseMonthDay(b && b.date);
-            const vA = pA ? pA.month * 100 + pA.day : 0;
-            const vB = pB ? pB.month * 100 + pB.day : 0;
-            return vB - vA;
-          });
-          reporterIdx = 0;
-        }
-        if (typeof payload.newsUpdatedAt === 'string' && payload.newsUpdatedAt) {
-          newsUpdatedAt = payload.newsUpdatedAt;
-        } else if (typeof payload.updatedAt === 'string' && payload.updatedAt && !newsUpdatedAt) {
-          newsUpdatedAt = payload.updatedAt;
-        }
-
-        const rowsByYear = payload.rowsByYear || {};
-        const fromPayloadYears = Array.isArray(payload.years) ? payload.years.map(String) : [];
-        const fromMapYears = Object.keys(rowsByYear);
-        availableYears = [...new Set([...fromPayloadYears, ...fromMapYears])]
-          .filter((y) => /^\d{4}$/.test(y))
-          .sort((a, b) => Number(b) - Number(a));
-        if (!availableYears.length) availableYears = ['2026'];
-
-        const currentYear = String(new Date().getFullYear());
-        const preferredYear = availableYears.includes(currentYear)
-          ? currentYear
-          : String(payload.activeYear || availableYears[0] || currentYear);
-        selectedYear = preferredYear;
-        buildYearSelector();
-        applyYearData(selectedYear);
+        applyPayload(payload);
+        rendered = true;
+        void rendered;
       } catch (err) {
         const reason = err && err.name === 'AbortError' ? '連線逾時' : (err && err.message ? err.message : String(err));
         showError('讀取資料失敗（已顯示備援資料）：' + reason);
@@ -1390,13 +1415,13 @@
     async function clearAppCachesAndReload() {
       const ptrBar = document.getElementById('ptrBar');
       if (ptrBar) {
-        ptrBar.textContent = '↻ 正在同步 Google Sheet…';
+        ptrBar.textContent = '↻ 正在同步';
         ptrBar.classList.add('visible');
       }
       try {
         // 只重新讀取 Google Sheet / 資料來源並更新畫面，不刪整包快取或重刷頁面，避免杯杯特報被清空
         await loadData(true);
-        showToast('已更新 Google Sheet 資料');
+        showToast('已更新');
       } catch (_) {
         showToast('同步失敗，請稍後再試');
       } finally {
