@@ -456,6 +456,28 @@
     }
     .toast.show { display: block; }
 
+    /* 下拉清除快取重新整理提示條 */
+    .ptr-bar {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      left: 50%;
+      transform: translate(-50%, -160%);
+      background: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 1250;
+      transition: transform 0.14s steps(4);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .ptr-bar.visible {
+      transform: translate(-50%, 0);
+    }
+
     @media (max-width: 1024px) {
       .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .grid-compare { grid-template-columns: 1fr; }
@@ -666,13 +688,13 @@
           <div class="field">
             <label for="fSugar">甜度</label>
             <select id="fSugar">
-              <option selected>無糖</option><option>1分糖</option><option>微糖</option><option>半糖</option><option>少糖</option><option>全糖</option><option>甜度固定</option>
+              <option>無糖</option><option>1分糖</option><option selected>微糖</option><option>少糖</option><option>全糖</option><option>甜度固定</option>
             </select>
           </div>
           <div class="field">
             <label for="fIce">冰塊</label>
             <select id="fIce">
-              <option>完全去冰</option><option selected>去冰</option><option>微冰</option><option>少冰</option><option>正常冰</option><option>冰塊固定</option><option>溫</option><option>熱</option>
+              <option>完全去冰</option><option selected>去冰</option><option>微冰</option><option>少冰</option><option>正常冰</option><option>溫</option><option>熱</option>
             </select>
           </div>
           <div class="field">
@@ -703,740 +725,81 @@
   </div>
 
   <div id="toast" class="toast"></div>
+  <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉清除快取並重新整理</div>
 
   <script>
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/你的部署ID/exec';
-
-    const FALLBACK_DATA = [
-      { date: '1月2日', shop: '50嵐', item: '綠茶拿鐵', sugar: '微糖', ice: '熱', topping: '波霸', size: 'L', price: 75, note: '', y2025Shop: '得正', y2025Item: '輕烏龍鮮奶' }
-    ];
-
-    const RANK_COLORS = [
-      { bg: 'radial-gradient(circle at 35% 30%, #a5613a 0%, #6f3719 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #bc754a 0%, #8c4b28 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #cf895e 0%, #a35e37 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #db9d73 0%, #b87449 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #e4b18b 0%, #c88961 100%)', fg: '#ffffff' },
-      { bg: 'radial-gradient(circle at 35% 30%, #ecc2a2 0%, #d49f7b 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f2d1b6 0%, #dfb292 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f6dec8 0%, #e6c2a6 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #f9e8d8 0%, #edd0ba 100%)', fg: '#46352c' },
-      { bg: 'radial-gradient(circle at 35% 30%, #fcf1e6 0%, #f2dccb 100%)', fg: '#46352c' }
-    ];
-
-    let dashboardPayload = null;
-    let availableYears = ['2026'];
-    let selectedYear = '2026';
-    let allRows = [];
-    let yearByDate = {};
-    let year2025ByDate = {};
-    let newsItems = [];
-    let newsUpdatedAt = '';
-    let reporterIdx = 0;
-    let activeMonth = '';
-    let selectedDate = '';
-    let sortKey = 'date';
-    let sortAsc = false;
-    const charts = {};
-
-    const normShop = (s) => {
-      const t = (s || '').trim();
-      if (t.toLowerCase() === 'comebuy') return 'comebuy';
-      return t || '未填寫';
-    };
-    const normTopping = (s) => {
-      const t = (s || '').trim();
-      if (!t) return '無加料';
-      if (t === '波霸珍珠') return '波霸';
-      return t;
-    };
-    const parseMonthDay = (d) => {
-      const s = String(d || '').trim();
-      let m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
-      m = s.match(/(?:\d{4}[\/\-])?(\d{1,2})[\/\-](\d{1,2})/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
-      return null;
-    };
-    const parseMonth = (d) => {
-      const p = parseMonthDay(d);
-      return p ? `${p.month}月` : '其他';
-    };
-    const parsePrice = (p) => {
-      if (typeof p === 'number') return Number.isFinite(p) ? p : 0;
-      const n = Number(String(p || '').replace(/[^0-9.-]/g, ''));
-      return Number.isFinite(n) ? n : 0;
-    };
-    function calcEffectivePrice(price, note) {
-      const base = parsePrice(price);
-      const text = String(note || '');
-      if (text.includes('請客')) return { amount: 0, reason: '請客 0 元' };
-      if (text.includes('環保杯')) return { amount: Math.max(0, base - 5), reason: '環保杯 -5 元' };
-      return { amount: base, reason: '' };
-    }
-    const getTodayKey = () => {
-      const now = new Date();
-      return `${now.getMonth() + 1}/${now.getDate()}`;
-    };
-    const getTodayLabel = () => {
-      const now = new Date();
-      return `${now.getMonth() + 1}月${now.getDate()}日`;
-    };
-    const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function scrollToCompareOnMobile() {
-      if (window.innerWidth <= 1024) {
-        const target = document.getElementById('compareCard');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+// ... existing code ... -->
+    async function clearAppCachesAndReload() {
+      const ptrBar = document.getElementById('ptrBar');
+      if (ptrBar) {
+        ptrBar.textContent = '↻ 清除快取並同步中…';
+        ptrBar.classList.add('visible');
       }
-    }
-
-    function showError(msg) {
-      const el = document.getElementById('errorBox');
-      el.textContent = msg;
-      el.style.display = 'block';
-    }
-    function clearError() {
-      const el = document.getElementById('errorBox');
-      el.textContent = '';
-      el.style.display = 'none';
-    }
-
-    function normalizeRows(raw) {
-      return (Array.isArray(raw) ? raw : []).map((r) => {
-        const md = parseMonthDay(r.date);
-        const mdKey = r.mdKey || (md ? `${md.month}/${md.day}` : '');
-        const rawPrice = parsePrice(r.price);
-        const note = String(r.note || '').trim();
-        const eff = calcEffectivePrice(rawPrice, note);
-        return {
-          date: String(r.date || '').trim(),
-          mdKey,
-          month: parseMonth(r.date),
-          shop: normShop(r.shop),
-          item: String(r.item || '').trim(),
-          sugar: String(r.sugar || '').trim() || '未填寫',
-          ice: String(r.ice || '').trim() || '未填寫',
-          topping: normTopping(r.topping),
-          size: String(r.size || '').trim(),
-          price: rawPrice,
-          effectivePrice: eff.amount,
-          priceReason: eff.reason,
-          note,
-          y2025Shop: String(r.y2025Shop || '').trim(),
-          y2025Item: String(r.y2025Item || '').trim(),
-          y2025Sugar: String(r.y2025Sugar || '').trim(),
-          y2025Ice: String(r.y2025Ice || '').trim(),
-          y2025Topping: String(r.y2025Topping || '').trim(),
-          y2025Size: String(r.y2025Size || '').trim(),
-          y2025Price: String(r.y2025Price || '').trim()
-        };
-      }).filter((r) => r.date || r.shop || r.item);
-    }
-
-    function buildYearSelector() {
-      const sel = document.getElementById('yearFilter');
-      if (!sel) return;
-      const years = availableYears.length ? availableYears : [selectedYear];
-      sel.innerHTML = years.map((y) => `<option value="${esc(y)}">${esc(y)} 年</option>`).join('');
-      sel.value = years.includes(selectedYear) ? selectedYear : years[0];
-      selectedYear = sel.value;
-    }
-
-    function applyYearData(year) {
-      selectedYear = String(year || '2026');
-      const payload = dashboardPayload || {};
-      const rowsByYear = payload.rowsByYear || {};
-
-      let baseRows = [];
-      if (rowsByYear && Object.prototype.hasOwnProperty.call(rowsByYear, selectedYear)) {
-        baseRows = rowsByYear[selectedYear] || [];
-      } else {
-        baseRows = payload.rows || [];
-      }
-
-      allRows = normalizeRows(baseRows);
-
-      const prevYear = String(Number(selectedYear) - 1);
-      const colHead = document.getElementById('prevYearColHead');
-      if (colHead) colHead.textContent = `${prevYear} 同期`;
-
-      activeMonth = '';
-      buildFilters(allRows);
-      renderDashboard();
-    }
-
-    function buildFilters(rows) {
-      const months = [...new Set(rows.map((r) => r.month).filter((m) => m !== '其他'))]
-        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-      const pills = document.getElementById('monthPills');
-      pills.innerHTML = `<button type="button" class="pill ${activeMonth === '' ? 'active' : ''}" data-m="">全部月份</button>` +
-        months.map((m) => `<button type="button" class="pill ${activeMonth === m ? 'active' : ''}" data-m="${m}">${m}</button>`).join('');
-      pills.querySelectorAll('.pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeMonth = btn.dataset.m;
-          buildFilters(allRows);
-          renderDashboard();
-        });
-      });
-
-      const shopSel = document.getElementById('shopFilter');
-      const prev = shopSel.value;
-      const shops = [...new Set(rows.map((r) => r.shop))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
-      shopSel.innerHTML = '<option value="">全部店家</option>' + shops.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-      if (shops.includes(prev)) shopSel.value = prev;
-    }
-
-    function getFilteredRows() {
-      const shop = document.getElementById('shopFilter').value;
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      let rows = allRows.filter((r) => {
-        if (activeMonth && r.month !== activeMonth) return false;
-        if (shop && r.shop !== shop) return false;
-        if (q && !`${r.shop} ${r.item} ${r.topping} ${r.note}`.toLowerCase().includes(q)) return false;
-        return true;
-      });
-      if (sortKey) {
-        rows = [...rows].sort((a, b) => {
-          let cmp = 0;
-          if (sortKey === 'date') {
-            const pA = parseMonthDay(a.date);
-            const pB = parseMonthDay(b.date);
-            cmp = (pA ? pA.month * 100 + pA.day : 0) - (pB ? pB.month * 100 + pB.day : 0);
-          } else if (typeof a[sortKey] === 'number' && typeof b[sortKey] === 'number') {
-            cmp = a[sortKey] - b[sortKey];
-          } else {
-            cmp = String(a[sortKey]).localeCompare(String(b[sortKey]), 'zh-Hant');
-          }
-          return sortAsc ? cmp : -cmp;
-        });
-      }
-      return rows;
-    }
-
-    function countBy(rows, fn) {
-      const map = new Map();
-      rows.forEach((r) => {
-        const k = fn(r);
-        map.set(k, (map.get(k) || 0) + 1);
-      });
-      return [...map.entries()].sort((a, b) => b[1] - a[1]);
-    }
-
-    function renderShopBubbles(topShops) {
-      const box = document.getElementById('shopBubbles');
-      if (!box) return;
-      const top10 = topShops.slice(0, 10);
-      if (!top10.length) {
-        box.innerHTML = `<div class="drink-empty">${esc(selectedYear)} 年目前還沒有紀錄</div>`;
-        return;
-      }
-
-      const maxCount = top10[0][1];
-      const currentShop = document.getElementById('shopFilter').value;
-
-      const makeBubble = ([shop, count], idx) => {
-        const size = Math.round(62 + (count / maxCount) * 48);
-        const palette = RANK_COLORS[idx] || RANK_COLORS[RANK_COLORS.length - 1];
-        const isActive = currentShop === shop ? 'active-shop' : '';
-        return `
-          <div class="bubble ${isActive}" data-shop="${esc(shop)}"
-               title="#${idx + 1} ${esc(shop)}：${count} 杯（點擊篩選）"
-               style="width:${size}px;height:${size}px;background:${palette.bg};color:${palette.fg};">
-            <span class="rank-tag">#${idx + 1}</span>
-            <strong>${esc(shop)}</strong>
-            <span class="cups">${count} 杯</span>
-          </div>
-        `;
-      };
-
-      if (top10.length > 5) {
-        const row1 = top10.slice(0, 4).map((item, i) => makeBubble(item, i)).join('');
-        const row2 = top10.slice(4).map((item, i) => makeBubble(item, i + 4)).join('');
-        box.innerHTML = `<div class="bubble-row">${row1}</div><div class="bubble-row">${row2}</div>`;
-      } else {
-        box.innerHTML = `<div class="bubble-row">${top10.map((item, i) => makeBubble(item, i)).join('')}</div>`;
-      }
-
-      box.querySelectorAll('.bubble').forEach((el) => {
-        el.addEventListener('click', () => {
-          const shopSel = document.getElementById('shopFilter');
-          const picked = el.dataset.shop;
-          shopSel.value = shopSel.value === picked ? '' : picked;
-          renderDashboard();
-        });
-      });
-    }
-
-    function renderChart(id, type, labels, datasets, options = {}) {
-      if (charts[id]) charts[id].destroy();
-      charts[id] = new Chart(document.getElementById(id).getContext('2d'), {
-        type,
-        data: { labels, datasets },
-        options: { responsive: true, maintainAspectRatio: false, ...options }
-      });
-    }
-
-    function getPrevYearList(key, targetYear) {
-      const prevYear = String(Number(targetYear || selectedYear) - 1);
-      if (yearByDate && yearByDate[prevYear] && Array.isArray(yearByDate[prevYear][key]) && yearByDate[prevYear][key].length) {
-        return yearByDate[prevYear][key];
-      }
-      if (prevYear === '2025' && year2025ByDate && Array.isArray(year2025ByDate[key]) && year2025ByDate[key].length) {
-        return year2025ByDate[key];
-      }
-      if (prevYear === '2025') {
-        const fallback = allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item));
-        return fallback.map((r) => ({
-          shop: r.y2025Shop,
-          item: r.y2025Item,
-          sugar: r.y2025Sugar,
-          ice: r.y2025Ice,
-          topping: r.y2025Topping,
-          size: r.y2025Size,
-          price: r.y2025Price
-        }));
-      }
-      return [];
-    }
-
-    function renderReporterCard(animate = false) {
-      const stage = document.getElementById('reporterStage');
-      const body = document.getElementById('reporterBody');
-      const updated = document.getElementById('reporterUpdated');
-      const source = document.getElementById('reporterSource');
-      const idxEl = document.getElementById('reporterIndex');
-      if (!stage || !body) return;
-
-      updated.textContent = newsUpdatedAt ? `更新 ${newsUpdatedAt}` : '待同步';
-
-      if (!Array.isArray(newsItems) || !newsItems.length) {
-        body.innerHTML = '<div class="drink-empty">目前還沒有自動抓到的新品快報，跑完 NewsSync 的 testSyncNews 就會出現囉！</div>';
-        source.textContent = 'BUBBLETEA DAILY';
-        idxEl.textContent = '0 / 0';
-        return;
-      }
-
-      if (reporterIdx >= newsItems.length) reporterIdx = 0;
-      const item = newsItems[reporterIdx];
-      const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
-      const rawDate = String(item.date || '').trim();
-      const metaLabel = rawDate ? `${rawDate} 報導` : (item.brand || '');
-
-      source.textContent = item.source || '手搖情報';
-      body.innerHTML = `
-        <div class="reporter-meta">
-          ${metaLabel ? `<span class="reporter-brand">${esc(metaLabel)}</span>` : ''}
-        </div>
-        <div class="reporter-headline">
-          <a href="${esc(safeLink)}" target="_blank" rel="noopener noreferrer">${esc(item.title || '新品快報')}</a>
-        </div>
-        <div class="reporter-bubble">💬 小記者筆記：${esc(item.note || '點擊標題看完整報導。')}</div>
-      `;
-      idxEl.textContent = `${reporterIdx + 1} / ${newsItems.length}`;
-
-      if (animate) {
-        stage.classList.remove('pop');
-        void stage.offsetWidth;
-        stage.classList.add('pop');
-      }
-    }
-
-    function renderCompare(mdKey, animate = false) {
-      const box = document.getElementById('compareBox');
-      const key = mdKey || getTodayKey();
-      const [m, d] = key.split('/');
-      const currYear = selectedYear;
-      const prevYear = String(Number(currYear) - 1);
-
-      const rCurr = allRows.filter((r) => r.mdKey === key);
-      const rPrev = getPrevYearList(key, currYear);
-
-      const sameShop = rCurr.some((x) => rPrev.some((y) => y.shop && normShop(y.shop) === x.shop));
-      let vibe = '換新口味';
-      if (!rCurr.length) vibe = '這天沒喝';
-      else if (!rPrev.length) vibe = `${prevYear}放假沒喝`;
-      else if (sameShop) vibe = '跨年真愛同店';
-
-      const cCurr = rCurr.length
-        ? rCurr.map((r) => `
-            <div class="drink-line">
-              <div>
-                <div class="drink-main">${esc(r.shop)} ・ ${esc(r.item)}</div>
-                <div class="drink-sub">${esc([r.sugar, r.ice, r.topping, r.size].filter(Boolean).join(' / '))}</div>
-              </div>
-              <span class="drink-price" title="${esc(r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`)}">NT$${r.effectivePrice}</span>
-            </div>
-          `).join('')
-        : '<div class="drink-empty">居然沒喝！</div>';
-
-      const cPrev = rPrev.length
-        ? rPrev.map((y) => {
-            const metaPrev = [y.sugar, y.ice, y.topping, y.size].filter(Boolean).join(' / ');
-            const priceText = y.price ? (String(y.price).startsWith('NT') ? y.price : `NT$${y.price}`) : '';
-            return `
-              <div class="drink-line">
-                <div>
-                  <div class="drink-main">${esc(y.shop || '未記店名')} ・ ${esc(y.item || '未記品名')}</div>
-                  ${metaPrev ? `<div class="drink-sub">${esc(metaPrev)}</div>` : ''}
-                </div>
-                ${priceText ? `<span class="drink-price">${esc(priceText)}</span>` : ''}
-              </div>
-            `;
-          }).join('')
-        : `<div class="drink-empty">${esc(prevYear)}年同一天沒喝</div>`;
-
-      box.innerHTML = `
-        <div class="compare-top">
-          <span class="date-pill">${esc(m)}月${esc(d)}日</span>
-          <span class="vibe-badge">${vibe}</span>
-        </div>
-        <div class="ticket-card y-curr">
-          <span class="compare-tag tag-curr">${esc(currYear)}年</span>
-          ${cCurr}
-        </div>
-        <div class="vs-divider">VS</div>
-        <div class="ticket-card y-prev">
-          <span class="compare-tag tag-prev">${esc(prevYear)}年</span>
-          ${cPrev}
-        </div>
-      `;
-
-      if (animate) {
-        box.classList.remove('pop');
-        void box.offsetWidth;
-        box.classList.add('pop');
-      }
-    }
-
-    function pickRandomDay(rows) {
-      const keys = [...new Set(rows.map((r) => r.mdKey).filter(Boolean))];
-      const pool = keys.length ? keys : [...new Set(allRows.map((r) => r.mdKey).filter(Boolean))];
-      if (!pool.length) return;
-      const candidates = pool.filter((k) => k !== selectedDate);
-      const list = candidates.length ? candidates : pool;
-      selectedDate = list[Math.floor(Math.random() * list.length)];
-      renderHeatmap(rows);
-      renderCompare(selectedDate, true);
-    }
-
-    function renderHeatmap(rows) {
-      const countMap = new Map();
-      const monthSet = new Set();
-
-      rows.forEach((r) => {
-        if (!r.mdKey) return;
-        countMap.set(r.mdKey, (countMap.get(r.mdKey) || 0) + 1);
-        monthSet.add(Number(r.mdKey.split('/')[0]));
-      });
-
-      if (!selectedDate) selectedDate = getTodayKey();
-
-      const calYear = Number(selectedYear) || new Date().getFullYear();
-      const months = [...monthSet].sort((a, b) => a - b);
-      const hm = document.getElementById('heatmap');
-      const weekdays = ['日','一','二','三','四','五','六'];
-
-      if (!months.length) {
-        hm.innerHTML = `<div style="color:var(--muted);font-size:13px;">${esc(selectedYear)} 年目前沒有日期資料</div>`;
-      } else {
-        hm.innerHTML = months.map((m) => {
-          const daysInMonth = new Date(calYear, m, 0).getDate();
-          const firstWeekday = new Date(calYear, m - 1, 1).getDay();
-          let monthCups = 0;
-          let cells = '';
-          for (let i = 0; i < firstWeekday; i++) cells += '<div class="cell empty"></div>';
-          for (let d = 1; d <= daysInMonth; d++) {
-            const key = `${m}/${d}`;
-            const n = countMap.get(key) || 0;
-            monthCups += n;
-            const lv = n >= 3 ? 'l3' : n === 2 ? 'l2' : n === 1 ? 'l1' : '';
-            const sel = selectedDate === key ? 'selected' : '';
-            cells += `<div class="cell ${lv} ${sel}" title="${calYear}年${m}月${d}日：${n} 杯" data-k="${key}"></div>`;
-          }
-          return `
-            <div class="month-box">
-              <div class="month-title">${m}月<span>${monthCups} 杯</span></div>
-              <div class="weekday-row">${weekdays.map((w) => `<div>${w}</div>`).join('')}</div>
-              <div class="month-grid">${cells}</div>
-            </div>
-          `;
-        }).join('');
-
-        hm.querySelectorAll('.cell:not(.empty)').forEach((cell) => {
-          cell.addEventListener('click', () => {
-            selectedDate = cell.dataset.k;
-            renderHeatmap(rows);
-            renderCompare(selectedDate, true);
-            scrollToCompareOnMobile();
-          });
-        });
-      }
-
-      renderCompare(selectedDate, false);
-    }
-
-    function renderDashboard() {
-      const rows = getFilteredRows();
-      const totalSpend = rows.reduce((s, r) => s + r.effectivePrice, 0);
-      const topShops = countBy(rows, (r) => r.shop);
-
-      document.getElementById('kpiCount').textContent = `${rows.length} 杯`;
-      document.getElementById('kpiSpend').textContent = `NT$${totalSpend.toLocaleString()}`;
-      document.getElementById('kpiAvg').textContent = `NT$${rows.length ? Math.round(totalSpend / rows.length) : 0}`;
-      document.getElementById('kpiTopShop').textContent = topShops[0] ? `${topShops[0][0]} (${topShops[0][1]}次)` : '-';
-
-      renderHeatmap(rows);
-      renderShopBubbles(topShops);
-      renderReporterCard(false);
-
-      const months = [...new Set(allRows.map((r) => r.month).filter((m) => m !== '其他'))]
-        .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-      renderChart('monthChart', 'bar', months, [
-        {
-          label: '花費 (NT$)',
-          type: 'line',
-          data: months.map((m) => rows.filter((r) => r.month === m).reduce((s, r) => s + r.effectivePrice, 0)),
-          borderColor: '#8ab17d',
-          backgroundColor: '#8ab17d',
-          borderWidth: 2.5,
-          pointRadius: 4,
-          pointBackgroundColor: '#8ab17d',
-          pointBorderColor: '#46352c',
-          pointBorderWidth: 2,
-          tension: 0,
-          yAxisID: 'y1',
-          order: 0
-        },
-        {
-          label: '杯數',
-          data: months.map((m) => rows.filter((r) => r.month === m).length),
-          backgroundColor: '#f4a28c',
-          borderColor: '#46352c',
-          borderWidth: 2,
-          yAxisID: 'y',
-          borderRadius: 0,
-          order: 1
-        }
-      ], {
-        scales: {
-          x: { ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' }, grid: { color: '#ead8c9' } },
-          y: { beginAtZero: true, ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' }, grid: { color: '#ead8c9' } },
-          y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' } }
-        }
-      });
-
-      const frag = document.createDocumentFragment();
-      rows.forEach((r) => {
-        const tr = document.createElement('tr');
-        const listPrev = getPrevYearList(r.mdKey, selectedYear);
-        const yPrev = listPrev.length
-          ? listPrev.map((y) => [y.shop, y.item].filter(Boolean).join(' / ')).filter(Boolean).join('；')
-          : (selectedYear === '2026' ? [r.y2025Shop, r.y2025Item].filter(Boolean).join(' / ') : '');
-
-        const priceTitle = r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`;
-
-        tr.innerHTML = `
-          <td>${esc(r.date)}</td>
-          <td><span class="badge">${esc(r.shop)}</span></td>
-          <td>${esc(r.item)}</td>
-          <td>${esc(r.sugar)}</td>
-          <td>${esc(r.ice)}</td>
-          <td>${esc(r.topping)}</td>
-          <td>${esc(r.size)}</td>
-          <td title="${esc(priceTitle)}">NT$${r.effectivePrice}</td>
-          <td>${esc(r.note)}</td>
-          <td class="td-prev">${esc(yPrev)}</td>
-        `;
-        frag.appendChild(tr);
-      });
-      const tbody = document.getElementById('tableBody');
-      tbody.innerHTML = '';
-      tbody.appendChild(frag);
-    }
-
-    async function loadData(forceRefresh = false) {
-      clearError();
-      const btn = document.getElementById('openAddDrinkBtn');
-      if (forceRefresh && btn) btn.classList.add('spinning');
-      const done = () => { if (btn) btn.classList.remove('spinning'); };
-
       try {
-        const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
-        let payload = null;
-
-        // 1. 優先向 GAS doGet 要最新試算表資料（避免只讀靜態 dashboard.json 造成重開看不到）
-        if (hasGasUrl) {
-          try {
-            const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
-            const gasUrl = `${GAS_WEB_APP_URL}${sep}action=dashboard&t=${Date.now()}`;
-            const gasRes = await fetch(gasUrl, { cache: 'no-store' });
-            if (gasRes.ok) {
-              const gasJson = await gasRes.json();
-              if (gasJson && (gasJson.rowsByYear || Array.isArray(gasJson.rows))) {
-                payload = gasJson;
-              }
-            }
-          } catch (_) {
-            // 跨域、未實作 doGet 或網路異常時，退回讀取靜態 dashboard.json
-          }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
         }
-
-        // 2. 退回讀取 GitHub Pages 的靜態 dashboard.json
-        if (!payload) {
-          const url = forceRefresh
-            ? `./data/dashboard.json?t=${Date.now()}`
-            : './data/dashboard.json';
-          const res = await fetch(url, { cache: forceRefresh ? 'no-store' : 'default' });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          payload = await res.json();
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.update().catch(() => {})));
         }
-
-        dashboardPayload = payload;
-        yearByDate = payload.yearByDate || {};
-        year2025ByDate = payload.year2025ByDate || {};
-        newsItems = Array.isArray(payload.newsItems) ? [...payload.newsItems] : [];
-        newsItems.sort((a, b) => {
-          const pA = parseMonthDay(a && a.date);
-          const pB = parseMonthDay(b && b.date);
-          const vA = pA ? pA.month * 100 + pA.day : 0;
-          const vB = pB ? pB.month * 100 + pB.day : 0;
-          return vB - vA;
-        });
-        newsUpdatedAt = payload.newsUpdatedAt || '';
-        reporterIdx = 0;
-
-        const rowsByYear = payload.rowsByYear || {};
-        const fromPayloadYears = Array.isArray(payload.years) ? payload.years.map(String) : [];
-        const fromMapYears = Object.keys(rowsByYear);
-        availableYears = [...new Set([...fromPayloadYears, ...fromMapYears])]
-          .filter((y) => /^\d{4}$/.test(y))
-          .sort((a, b) => Number(b) - Number(a));
-        if (!availableYears.length) availableYears = ['2026'];
-
-        selectedYear = String(payload.activeYear || availableYears[0] || '2026');
-        buildYearSelector();
-        applyYearData(selectedYear);
-      } catch (err) {
-        showError('讀取資料失敗：' + (err && err.message ? err.message : String(err)));
-        dashboardPayload = null;
-        availableYears = ['2026'];
-        selectedYear = '2026';
-        buildYearSelector();
-        allRows = normalizeRows(FALLBACK_DATA);
-        yearByDate = {};
-        year2025ByDate = {};
-        newsItems = [];
-        newsUpdatedAt = '';
-        reporterIdx = 0;
-        const colHead = document.getElementById('prevYearColHead');
-        if (colHead) colHead.textContent = '2025 同期';
-        buildFilters(allRows);
-        renderDashboard();
+        await loadData(true);
+        showToast('已清除快取並重新整理');
+      } catch (_) {
+        showToast('重新整理失敗，請稍後再試');
       } finally {
-        done();
+        if (ptrBar) {
+          setTimeout(() => {
+            ptrBar.classList.remove('visible');
+            ptrBar.textContent = '↓ 下拉清除快取並重新整理';
+          }, 500);
+        }
       }
     }
 
-    // 來一杯彈出視窗控制
-    const addBackdrop = document.getElementById('addDrinkBackdrop');
-    const openAddModal = () => {
-      document.getElementById('fDate').value = getTodayLabel();
-      addBackdrop.classList.add('open');
-    };
-    const closeAddModal = () => addBackdrop.classList.remove('open');
+    (function initPullToRefresh() {
+      const ptrBar = document.getElementById('ptrBar');
+      const addBackdrop = document.getElementById('addDrinkBackdrop');
+      let startY = 0;
+      let pulling = false;
+      let triggered = false;
+      const THRESHOLD = 85;
 
-    document.getElementById('openAddDrinkBtn').addEventListener('click', openAddModal);
-    document.getElementById('closeAddDrinkBtn').addEventListener('click', closeAddModal);
-    document.getElementById('cancelAddDrinkBtn').addEventListener('click', closeAddModal);
-    addBackdrop.addEventListener('click', (e) => {
-      if (e.target === addBackdrop) closeAddModal();
-    });
-
-    document.getElementById('addDrinkForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const submitBtn = document.getElementById('submitAddDrinkBtn');
-      const record = {
-        year: selectedYear,
-        date: document.getElementById('fDate').value.trim(),
-        shop: document.getElementById('fShop').value.trim(),
-        item: document.getElementById('fItem').value.trim(),
-        sugar: document.getElementById('fSugar').value,
-        ice: document.getElementById('fIce').value,
-        topping: document.getElementById('fTopping').value.trim(),
-        size: document.getElementById('fSize').value,
-        price: parsePrice(document.getElementById('fPrice').value),
-        note: document.getElementById('fNote').value.trim()
-      };
-
-      submitBtn.disabled = true;
-      try {
-        if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('你的部署ID')) {
-          showToast('請先填入正確的 GAS_WEB_APP_URL');
-          return;
+      window.addEventListener('touchstart', (e) => {
+        if (addBackdrop && addBackdrop.classList.contains('open')) return;
+        if (window.scrollY <= 0 && e.touches.length === 1) {
+          startY = e.touches[0].clientY;
+          pulling = true;
+          triggered = false;
         }
+      }, { passive: true });
 
-        await fetch(GAS_WEB_APP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(record)
-        });
+      window.addEventListener('touchmove', (e) => {
+        if (!pulling || triggered) return;
+        const dy = e.touches[0].clientY - startY;
+        if (window.scrollY <= 0 && dy > 24 && ptrBar) {
+          ptrBar.classList.add('visible');
+          ptrBar.textContent = dy >= THRESHOLD ? '↑ 放開清除快取並重新整理' : '↓ 繼續下拉重新整理';
+        }
+      }, { passive: true });
 
-        closeAddModal();
-        e.target.reset();
-        showToast('已送出至 Google Sheet，正在同步最新資料…');
+      window.addEventListener('touchend', (e) => {
+        if (!pulling) return;
+        pulling = false;
+        const endY = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : startY;
+        const dy = endY - startY;
+        if (window.scrollY <= 0 && dy >= THRESHOLD) {
+          triggered = true;
+          clearAppCachesAndReload();
+        } else if (ptrBar) {
+          ptrBar.classList.remove('visible');
+          ptrBar.textContent = '↓ 下拉清除快取並重新整理';
+        }
+      }, { passive: true });
+    })();
 
-        // 若你的 GAS/資料管線已更新 dashboard.json 或 doGet，重新抓取以反映雲端狀態
-        setTimeout(() => {
-          loadData(true);
-        }, 1200);
-      } catch (err) {
-        showToast('送出失敗，請稍後再試');
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-
-    document.getElementById('yearFilter').addEventListener('change', (e) => {
-      applyYearData(e.target.value);
-    });
-    document.getElementById('shopFilter').addEventListener('change', renderDashboard);
-    document.getElementById('searchInput').addEventListener('input', renderDashboard);
-    document.getElementById('todayDayBtn').addEventListener('click', () => {
-      selectedDate = getTodayKey();
-      const rows = getFilteredRows();
-      renderHeatmap(rows);
-      renderCompare(selectedDate, true);
-    });
-    document.getElementById('randomDayBtn').addEventListener('click', () => pickRandomDay(getFilteredRows()));
-    document.getElementById('reporterPrev').addEventListener('click', () => {
-      if (!newsItems.length) return;
-      reporterIdx = (reporterIdx - 1 + newsItems.length) % newsItems.length;
-      renderReporterCard(true);
-    });
-    document.getElementById('reporterNext').addEventListener('click', () => {
-      if (!newsItems.length) return;
-      reporterIdx = (reporterIdx + 1) % newsItems.length;
-      renderReporterCard(true);
-    });
-    document.querySelectorAll('th[data-key]').forEach((th) => {
-      th.addEventListener('click', () => {
-        const k = th.dataset.key;
-        sortAsc = sortKey === k ? !sortAsc : true;
-        sortKey = k;
-        renderDashboard();
-      });
-    });
     window.addEventListener('DOMContentLoaded', () => {
       renderReporterCard(false);
       loadData(false);
