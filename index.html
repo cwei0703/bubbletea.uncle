@@ -45,17 +45,12 @@
       background-size: 16px 16px;
       color: var(--ink);
     }
-    body { padding: 18px; line-height: 1.5; }
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: env(safe-area-inset-top, 0px);
-      background: var(--bg);
-      z-index: 999;
-      pointer-events: none;
+    body {
+      padding:
+        calc(18px + env(safe-area-inset-top, 0px))
+        18px
+        calc(18px + env(safe-area-inset-bottom, 0px));
+      line-height: 1.5;
     }
     .wrap { max-width: 1260px; width: 100%; margin: 0 auto; min-width: 0; }
     header {
@@ -505,7 +500,13 @@
       .grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      body { padding: 12px; -webkit-text-size-adjust: 100%; }
+      body {
+        padding:
+          calc(12px + env(safe-area-inset-top, 0px))
+          12px
+          calc(12px + env(safe-area-inset-bottom, 0px));
+        -webkit-text-size-adjust: 100%;
+      }
       header { padding: 14px 16px; width: 100%; }
       h1 { font-size: 19px; }
       .controls { flex-direction: column; align-items: stretch; width: 100%; }
@@ -1339,7 +1340,6 @@
       try {
         const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
 
-        // 把 payload 套用到畫面與狀態（保留既有杯杯特報）
         const applyPayload = (payload) => {
           dashboardPayload = payload;
           yearByDate = payload.yearByDate || {};
@@ -1392,7 +1392,6 @@
           return null;
         };
 
-        // 1. 一般開啟時先讀 ./data/dashboard.json 讓畫面秒出；強制同步（下拉/新增後）則優先等 GAS
         if (!forceRefresh) {
           try {
             const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
@@ -1402,7 +1401,6 @@
             }
           } catch (_) {}
 
-          // 背景同步 GAS 最新資料，回來後再刷新試算表區塊
           if (hasGasUrl) {
             fetchGasPayload()
               .then((gasPayload) => {
@@ -1413,7 +1411,6 @@
           return;
         }
 
-        // 2. 強制同步（下拉／新增後）：優先抓 GAS，失敗再退回 ./data/dashboard.json
         let payload = await fetchGasPayload().catch(() => null);
         if (!payload) {
           const res = await fetchWithTimeout(`./data/dashboard.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
