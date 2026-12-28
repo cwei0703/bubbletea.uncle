@@ -1271,12 +1271,35 @@
       const done = () => { if (btn) btn.classList.remove('spinning'); };
 
       try {
-        const url = forceRefresh
-          ? `./data/dashboard.json?t=${Date.now()}`
-          : './data/dashboard.json';
-        const res = await fetch(url, { cache: forceRefresh ? 'no-store' : 'default' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const payload = await res.json();
+        const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
+        let payload = null;
+
+        // 1. 優先向 GAS doGet 要最新試算表資料（避免只讀靜態 dashboard.json 造成重開看不到）
+        if (hasGasUrl) {
+          try {
+            const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
+            const gasUrl = `${GAS_WEB_APP_URL}${sep}action=dashboard&t=${Date.now()}`;
+            const gasRes = await fetch(gasUrl, { cache: 'no-store' });
+            if (gasRes.ok) {
+              const gasJson = await gasRes.json();
+              if (gasJson && (gasJson.rowsByYear || Array.isArray(gasJson.rows))) {
+                payload = gasJson;
+              }
+            }
+          } catch (_) {
+            // 跨域、未實作 doGet 或網路異常時，退回讀取靜態 dashboard.json
+          }
+        }
+
+        // 2. 退回讀取 GitHub Pages 的靜態 dashboard.json
+        if (!payload) {
+          const url = forceRefresh
+            ? `./data/dashboard.json?t=${Date.now()}`
+            : './data/dashboard.json';
+          const res = await fetch(url, { cache: forceRefresh ? 'no-store' : 'default' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          payload = await res.json();
+        }
 
         dashboardPayload = payload;
         yearByDate = payload.yearByDate || {};
