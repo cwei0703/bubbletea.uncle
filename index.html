@@ -1333,16 +1333,24 @@
         dashboardPayload = payload;
         yearByDate = payload.yearByDate || {};
         year2025ByDate = payload.year2025ByDate || {};
-        newsItems = Array.isArray(payload.newsItems) ? [...payload.newsItems] : [];
-        newsItems.sort((a, b) => {
-          const pA = parseMonthDay(a && a.date);
-          const pB = parseMonthDay(b && b.date);
-          const vA = pA ? pA.month * 100 + pA.day : 0;
-          const vB = pB ? pB.month * 100 + pB.day : 0;
-          return vB - vA;
-        });
-        newsUpdatedAt = payload.newsUpdatedAt || '';
-        reporterIdx = 0;
+
+        // 保留既有「杯杯特報」：若 GAS doGet 未回傳 newsItems，不清空原本的新品快報
+        if (Array.isArray(payload.newsItems)) {
+          newsItems = [...payload.newsItems];
+          newsItems.sort((a, b) => {
+            const pA = parseMonthDay(a && a.date);
+            const pB = parseMonthDay(b && b.date);
+            const vA = pA ? pA.month * 100 + pA.day : 0;
+            const vB = pB ? pB.month * 100 + pB.day : 0;
+            return vB - vA;
+          });
+          reporterIdx = 0;
+        }
+        if (typeof payload.newsUpdatedAt === 'string' && payload.newsUpdatedAt) {
+          newsUpdatedAt = payload.newsUpdatedAt;
+        } else if (typeof payload.updatedAt === 'string' && payload.updatedAt && !newsUpdatedAt) {
+          newsUpdatedAt = payload.updatedAt;
+        }
 
         const rowsByYear = payload.rowsByYear || {};
         const fromPayloadYears = Array.isArray(payload.years) ? payload.years.map(String) : [];
@@ -1382,27 +1390,20 @@
     async function clearAppCachesAndReload() {
       const ptrBar = document.getElementById('ptrBar');
       if (ptrBar) {
-        ptrBar.textContent = '↻ 清除快取並同步中…';
+        ptrBar.textContent = '↻ 正在同步 Google Sheet…';
         ptrBar.classList.add('visible');
       }
       try {
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map((k) => caches.delete(k)));
-        }
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map((r) => r.update().catch(() => {})));
-        }
+        // 只重新讀取 Google Sheet / 資料來源並更新畫面，不刪整包快取或重刷頁面，避免杯杯特報被清空
         await loadData(true);
-        showToast('已清除快取並重新整理');
+        showToast('已更新 Google Sheet 資料');
       } catch (_) {
-        showToast('重新整理失敗，請稍後再試');
+        showToast('同步失敗，請稍後再試');
       } finally {
         if (ptrBar) {
           setTimeout(() => {
             ptrBar.classList.remove('visible');
-            ptrBar.textContent = '↓ 下拉清除快取並重新整理';
+            ptrBar.textContent = '↓ 下拉同步 Google Sheet';
           }, 500);
         }
       }
