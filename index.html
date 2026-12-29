@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+html_content = r'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#d8a47f" />
+  <meta name="theme-color" content="#fff8f2" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="杯杯紀錄" />
@@ -45,15 +45,19 @@
       background-size: 16px 16px;
       color: var(--ink);
     }
-    body { padding: 18px; line-height: 1.5; }
+    body {
+      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 18px;
+      line-height: 1.5;
+    }
     body::before {
       content: "";
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: env(safe-area-inset-top, 0px);
-      background: var(--bg);
+      height: calc(env(safe-area-inset-top, 0px) + 6px);
+      background: var(--cream);
+      border-bottom: 2px solid var(--line);
       z-index: 999;
       pointer-events: none;
     }
@@ -430,12 +434,6 @@
       max-height: 82vh;
       display: flex; flex-direction: column;
     }
-    .modal form {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 0;
-    }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 2px dashed var(--soft-line); padding-bottom: 10px; margin-bottom: 14px;
@@ -444,12 +442,6 @@
     .modal-head h3 { margin: 0; font-size: 18px; }
     .form-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      padding-right: 4px;
-      padding-bottom: 8px;
-      -webkit-overflow-scrolling: touch;
     }
     .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .field.full { grid-column: 1 / -1; }
@@ -492,7 +484,7 @@
     /* 下拉同步提示條 */
     .ptr-bar {
       position: fixed;
-      top: calc(env(safe-area-inset-top, 0px) + 8px);
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
       left: 50%;
       transform: translate(-50%, -160%);
       background: var(--cream);
@@ -519,7 +511,10 @@
       .grid-2 { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      body { padding: 12px; -webkit-text-size-adjust: 100%; }
+      body {
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px;
+        -webkit-text-size-adjust: 100%;
+      }
       header { padding: 14px 16px; width: 100%; }
       h1 { font-size: 19px; }
       .controls { flex-direction: column; align-items: stretch; width: 100%; }
@@ -540,12 +535,20 @@
       .modal {
         width: 100%;
         max-width: 380px;
-        max-height: 88dvh;
+        max-height: 86vh;
         padding: 16px;
       }
       .form-grid {
         grid-template-columns: 1fr;
-        max-height: none;
+        max-height: 440px;
+        overflow-y: auto;
+        padding-right: 4px;
+        padding-bottom: 12px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .field input,
+      .field select {
+        font-size: 16px;
       }
     }
   </style>
@@ -805,7 +808,6 @@
     let sortKey = 'date';
     let sortAsc = false;
     let syncSeq = 0;
-    let lastFocusedEl = null;
     const charts = {};
 
     const normShop = (s) => {
@@ -1375,6 +1377,7 @@
       try {
         const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
 
+        // 把 payload 套用到畫面與狀態（保留既有杯杯特報）
         const applyPayload = (payload) => {
           dashboardPayload = payload;
           yearByDate = payload.yearByDate || {};
@@ -1427,6 +1430,7 @@
           return null;
         };
 
+        // 1. 一般開啟時先讀 ./data/dashboard.json 讓畫面秒出；強制同步（下拉/新增後）則優先等 GAS
         if (!forceRefresh) {
           try {
             const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
@@ -1436,6 +1440,7 @@
             }
           } catch (_) {}
 
+          // 背景同步 GAS 最新資料，回來後再刷新試算表區塊
           if (hasGasUrl) {
             fetchGasPayload()
               .then((gasPayload) => {
@@ -1446,6 +1451,7 @@
           return;
         }
 
+        // 2. 強制同步（下拉／新增後）：優先抓 GAS，失敗再退回 ./data/dashboard.json
         let payload = await fetchGasPayload().catch(() => null);
         if (!payload) {
           const res = await fetchWithTimeout(`./data/dashboard.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
@@ -1558,16 +1564,11 @@
 
     const addBackdrop = document.getElementById('addDrinkBackdrop');
     const openAddModal = () => {
-      lastFocusedEl = document.activeElement;
       document.getElementById('fDate').value = getTodayLabel();
       addBackdrop.classList.add('open');
-      document.getElementById('fShop').focus();
     };
     const closeAddModal = () => {
       addBackdrop.classList.remove('open');
-      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-        lastFocusedEl.focus();
-      }
     };
 
     document.getElementById('openAddDrinkBtn').addEventListener('click', openAddModal);
