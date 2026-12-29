@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_content = r'''<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
@@ -212,6 +212,7 @@
     }
     .bubble:hover { transform: translate(-1px, -3px); z-index: 2; }
     .bubble:active { transform: translate(2px, 2px); }
+    .bubble:focus-visible { outline: 3px solid #f4a28c; outline-offset: 2px; }
     .bubble.active-shop {
       outline: 3px solid #46352c;
       outline-offset: 2px;
@@ -267,6 +268,7 @@
     }
     .cell.empty { background: transparent; border-color: transparent; cursor: default; }
     .cell:not(.empty):hover { border-color: var(--line); transform: scale(1.12); z-index: 2; }
+    .cell:not(.empty):focus-visible { outline: 2.5px solid #f4a28c; outline-offset: 0px; z-index: 3; }
     .cell.l1 { background: #f4d5be; border-color: #9e6c4a; }
     .cell.l2 { background: #e5b28e; border-color: #7d4e2f; }
     .cell.l3 { background: #b87449; border-color: var(--line); }
@@ -428,6 +430,12 @@
       max-height: 82vh;
       display: flex; flex-direction: column;
     }
+    .modal form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
     .modal-head {
       display: flex; justify-content: space-between; align-items: center;
       border-bottom: 2px dashed var(--soft-line); padding-bottom: 10px; margin-bottom: 14px;
@@ -436,6 +444,12 @@
     .modal-head h3 { margin: 0; font-size: 18px; }
     .form-grid {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 4px;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
     }
     .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .field.full { grid-column: 1 / -1; }
@@ -526,16 +540,12 @@
       .modal {
         width: 100%;
         max-width: 380px;
-        max-height: 86vh;
+        max-height: 88dvh;
         padding: 16px;
       }
       .form-grid {
         grid-template-columns: 1fr;
-        max-height: 440px;
-        overflow-y: auto;
-        padding-right: 4px;
-        padding-bottom: 8px;
-        -webkit-overflow-scrolling: touch;
+        max-height: none;
       }
     }
   </style>
@@ -702,7 +712,7 @@
     <div class="modal">
       <div class="modal-head">
         <h3 id="addDrinkTitle">來一杯</h3>
-        <button id="closeAddDrinkBtn" type="button" class="soft-btn" style="padding:4px 10px;">✕</button>
+        <button id="closeAddDrinkBtn" type="button" class="soft-btn" style="padding:4px 10px;" aria-label="關閉視窗">✕</button>
       </div>
       <form id="addDrinkForm">
         <div class="form-grid">
@@ -757,10 +767,11 @@
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步</div>
 
   <script>
+    const APP_VERSION = 'v3';
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
 
     const FALLBACK_DATA = [
@@ -793,6 +804,8 @@
     let selectedDate = '';
     let sortKey = 'date';
     let sortAsc = false;
+    let syncSeq = 0;
+    let lastFocusedEl = null;
     const charts = {};
 
     const normShop = (s) => {
@@ -800,6 +813,12 @@
       if (t.toLowerCase() === 'comebuy') return 'comebuy';
       return t || '未填寫';
     };
+    const canonShop = (s) =>
+      normShop(s)
+        .normalize('NFKC')
+        .toLowerCase()
+        .replace(/\s+/g, '');
+
     const normTopping = (s) => {
       const t = (s || '').trim();
       if (!t) return '無加料';
@@ -1005,7 +1024,7 @@
         const palette = RANK_COLORS[idx] || RANK_COLORS[RANK_COLORS.length - 1];
         const isActive = currentShop === shop ? 'active-shop' : '';
         return `
-          <div class="bubble ${isActive}" data-shop="${esc(shop)}"
+          <div class="bubble ${isActive}" role="button" tabindex="0" aria-pressed="${currentShop === shop}" data-shop="${esc(shop)}"
                title="#${idx + 1} ${esc(shop)}：${count} 杯（點擊篩選）"
                style="width:${size}px;height:${size}px;background:${palette.bg};color:${palette.fg};">
             <span class="rank-tag">#${idx + 1}</span>
@@ -1030,6 +1049,12 @@
           shopSel.value = shopSel.value === picked ? '' : picked;
           renderDashboard();
         });
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.click();
+          }
+        });
       });
     }
 
@@ -1044,25 +1069,33 @@
 
     function getPrevYearList(key, targetYear) {
       const prevYear = String(Number(targetYear || selectedYear) - 1);
-      if (yearByDate && yearByDate[prevYear] && Array.isArray(yearByDate[prevYear][key]) && yearByDate[prevYear][key].length) {
+      if (yearByDate?.[prevYear]?.[key]?.length) {
         return yearByDate[prevYear][key];
       }
-      if (prevYear === '2025' && year2025ByDate && Array.isArray(year2025ByDate[key]) && year2025ByDate[key].length) {
+      if (prevYear === '2025' && year2025ByDate?.[key]?.length) {
         return year2025ByDate[key];
       }
-      if (prevYear === '2025') {
-        const fallback = allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item));
-        return fallback.map((r) => ({
-          shop: r.y2025Shop,
-          item: r.y2025Item,
-          sugar: r.y2025Sugar,
-          ice: r.y2025Ice,
-          topping: r.y2025Topping,
-          size: r.y2025Size,
-          price: r.y2025Price
-        }));
+      const fallback = allRows.filter((r) => r.mdKey === key && (r.y2025Shop || r.y2025Item));
+      return fallback.map((r) => ({
+        shop: r.y2025Shop,
+        item: r.y2025Item,
+        sugar: r.y2025Sugar,
+        ice: r.y2025Ice,
+        topping: r.y2025Topping,
+        size: r.y2025Size,
+        price: r.y2025Price
+      }));
+    }
+
+    function getPrevYearSummaryText(row, targetYear) {
+      const listPrev = getPrevYearList(row.mdKey, targetYear);
+      if (listPrev.length) {
+        return listPrev
+          .map((y) => [y.shop, y.item].filter(Boolean).join(' / '))
+          .filter(Boolean)
+          .join('；');
       }
-      return [];
+      return [row.y2025Shop, row.y2025Item].filter(Boolean).join(' / ');
     }
 
     function renderReporterCard(animate = false) {
@@ -1117,7 +1150,8 @@
       const rCurr = allRows.filter((r) => r.mdKey === key);
       const rPrev = getPrevYearList(key, currYear);
 
-      const sameShop = rCurr.some((x) => rPrev.some((y) => y.shop && normShop(y.shop) === x.shop));
+      const prevShopSet = new Set(rPrev.map((y) => canonShop(y.shop)).filter(Boolean));
+      const sameShop = rCurr.some((x) => prevShopSet.has(canonShop(x.shop)));
       let vibe = '換新口味';
       if (!rCurr.length) vibe = '這天沒喝';
       else if (!rPrev.length) vibe = `${prevYear}放假沒喝`;
@@ -1217,7 +1251,7 @@
             monthCups += n;
             const lv = n >= 3 ? 'l3' : n === 2 ? 'l2' : n === 1 ? 'l1' : '';
             const sel = selectedDate === key ? 'selected' : '';
-            cells += `<div class="cell ${lv} ${sel}" title="${calYear}年${m}月${d}日：${n} 杯" data-k="${key}"></div>`;
+            cells += `<div class="cell ${lv} ${sel}" role="button" tabindex="0" aria-label="${calYear}年${m}月${d}日：${n} 杯" title="${calYear}年${m}月${d}日：${n} 杯" data-k="${key}"></div>`;
           }
           return `
             <div class="month-box">
@@ -1234,6 +1268,12 @@
             renderHeatmap(rows);
             renderCompare(selectedDate, true);
             scrollToCompareOnMobile();
+          });
+          cell.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              cell.click();
+            }
           });
         });
       }
@@ -1294,11 +1334,7 @@
       const frag = document.createDocumentFragment();
       rows.forEach((r) => {
         const tr = document.createElement('tr');
-        const listPrev = getPrevYearList(r.mdKey, selectedYear);
-        const yPrev = listPrev.length
-          ? listPrev.map((y) => [y.shop, y.item].filter(Boolean).join(' / ')).filter(Boolean).join('；')
-          : (selectedYear === '2026' ? [r.y2025Shop, r.y2025Item].filter(Boolean).join(' / ') : '');
-
+        const yPrev = getPrevYearSummaryText(r, selectedYear);
         const priceTitle = r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`;
 
         tr.innerHTML = `
@@ -1339,7 +1375,6 @@
       try {
         const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
 
-        // 把 payload 套用到畫面與狀態（保留既有杯杯特報）
         const applyPayload = (payload) => {
           dashboardPayload = payload;
           yearByDate = payload.yearByDate || {};
@@ -1392,7 +1427,6 @@
           return null;
         };
 
-        // 1. 一般開啟時先讀 ./data/dashboard.json 讓畫面秒出；強制同步（下拉/新增後）則優先等 GAS
         if (!forceRefresh) {
           try {
             const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
@@ -1402,7 +1436,6 @@
             }
           } catch (_) {}
 
-          // 背景同步 GAS 最新資料，回來後再刷新試算表區塊
           if (hasGasUrl) {
             fetchGasPayload()
               .then((gasPayload) => {
@@ -1413,7 +1446,6 @@
           return;
         }
 
-        // 2. 強制同步（下拉／新增後）：優先抓 GAS，失敗再退回 ./data/dashboard.json
         let payload = await fetchGasPayload().catch(() => null);
         if (!payload) {
           const res = await fetchWithTimeout(`./data/dashboard.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
@@ -1441,6 +1473,23 @@
       }
     }
 
+    async function syncAfterAdd(prevCount) {
+      const seq = ++syncSeq;
+      showToast('已送出，同步中…');
+
+      await new Promise((r) => setTimeout(r, 1200));
+      if (seq !== syncSeq) return;
+      await loadData(true);
+
+      const currentYearRows = dashboardPayload?.rowsByYear?.[selectedYear] || allRows;
+      if (currentYearRows.length <= prevCount) {
+        await new Promise((r) => setTimeout(r, 2500));
+        if (seq !== syncSeq) return;
+        await loadData(true);
+      }
+      showToast('胖！（已同步）');
+    }
+
     async function clearAppCachesAndReload() {
       const ptrBar = document.getElementById('ptrBar');
       if (ptrBar) {
@@ -1448,6 +1497,10 @@
         ptrBar.classList.add('visible');
       }
       try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.filter((k) => !k.includes(APP_VERSION)).map((k) => caches.delete(k)));
+        }
         await loadData(true);
         showToast('已更新');
       } catch (_) {
@@ -1505,16 +1558,28 @@
 
     const addBackdrop = document.getElementById('addDrinkBackdrop');
     const openAddModal = () => {
+      lastFocusedEl = document.activeElement;
       document.getElementById('fDate').value = getTodayLabel();
       addBackdrop.classList.add('open');
+      document.getElementById('fShop').focus();
     };
-    const closeAddModal = () => addBackdrop.classList.remove('open');
+    const closeAddModal = () => {
+      addBackdrop.classList.remove('open');
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    };
 
     document.getElementById('openAddDrinkBtn').addEventListener('click', openAddModal);
     document.getElementById('closeAddDrinkBtn').addEventListener('click', closeAddModal);
     document.getElementById('cancelAddDrinkBtn').addEventListener('click', closeAddModal);
     addBackdrop.addEventListener('click', (e) => {
       if (e.target === addBackdrop) closeAddModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && addBackdrop.classList.contains('open')) {
+        closeAddModal();
+      }
     });
 
     document.getElementById('addDrinkForm').addEventListener('submit', async (e) => {
@@ -1547,13 +1612,10 @@
           body: JSON.stringify(record)
         });
 
+        const prevCount = (dashboardPayload?.rowsByYear?.[selectedYear] || allRows).length;
         closeAddModal();
         e.target.reset();
-        showToast('胖！');
-
-        setTimeout(() => {
-          loadData(true);
-        }, 1200);
+        syncAfterAdd(prevCount);
       } catch (err) {
         showToast('送出失敗，請稍後再試');
       } finally {
@@ -1595,9 +1657,17 @@
       renderReporterCard(false);
       loadData(false);
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register(`./sw.js?v=${APP_VERSION}`).then((reg) => {
+          if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }).catch(() => {});
       }
     });
   </script>
 </body>
 </html>
+'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Successfully generated index.html")
