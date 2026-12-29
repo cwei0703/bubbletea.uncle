@@ -230,8 +230,11 @@
       font-size: 10px; font-weight: 800; opacity: 0.9; line-height: 1; margin-bottom: 1px;
     }
     .bubble strong {
-      font-size: 11.5px; line-height: 1.15; word-break: keep-all;
-      overflow-wrap: break-word; max-width: 90%;
+      font-size: 11.5px; line-height: 1.15; white-space: nowrap;
+      max-width: 94%; letter-spacing: -0.2px;
+    }
+    .bubble.shop-long strong {
+      font-size: 9.8px; letter-spacing: -0.5px;
     }
     .bubble span.cups {
       font-size: 10.5px; opacity: 0.92; margin-top: 2px; font-weight: 600;
@@ -1035,11 +1038,12 @@
       const currentShop = document.getElementById('shopFilter').value;
 
       const makeBubble = ([shop, count], idx) => {
-        const size = Math.round(62 + (count / maxCount) * 48);
+        const isLongShop = String(shop || '').replace(/\s+/g, '').length >= 4;
+        const size = Math.round(66 + (count / maxCount) * 48);
         const palette = RANK_COLORS[idx] || RANK_COLORS[RANK_COLORS.length - 1];
         const isActive = currentShop === shop ? 'active-shop' : '';
         return `
-          <div class="bubble ${isActive}" role="button" tabindex="0" aria-pressed="${currentShop === shop}" data-shop="${esc(shop)}"
+          <div class="bubble ${isActive} ${isLongShop ? 'shop-long' : ''}" role="button" tabindex="0" aria-pressed="${currentShop === shop}" data-shop="${esc(shop)}"
                title="#${idx + 1} ${esc(shop)}：${count} 杯（點擊篩選）"
                style="width:${size}px;height:${size}px;background:${palette.bg};color:${palette.fg};">
             <span class="rank-tag">#${idx + 1}</span>
@@ -1312,7 +1316,9 @@
 
       const months = [...new Set(allRows.map((r) => r.month).filter((m) => m !== '其他'))]
         .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
-      renderChart('monthChart', 'bar', months, [
+      const isNarrow = window.innerWidth <= 600;
+      const chartLabels = months.map((m) => isNarrow ? String(parseInt(m, 10)) : m);
+      renderChart('monthChart', 'bar', chartLabels, [
         {
           label: '花費 (NT$)',
           type: 'line',
@@ -1320,7 +1326,8 @@
           borderColor: '#8ab17d',
           backgroundColor: '#8ab17d',
           borderWidth: 2.5,
-          pointRadius: 4,
+          pointRadius: isNarrow ? 3 : 4,
+          pointHitRadius: 16,
           pointBackgroundColor: '#8ab17d',
           pointBorderColor: '#46352c',
           pointBorderWidth: 2,
@@ -1339,8 +1346,29 @@
           order: 1
         }
       ], {
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          tooltip: {
+            callbacks: {
+              title: (items) => {
+                if (!items.length) return '';
+                const lbl = items[0].label;
+                return isNarrow ? `${lbl}月` : lbl;
+              }
+            }
+          }
+        },
         scales: {
-          x: { ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' }, grid: { color: '#ead8c9' } },
+          x: {
+            ticks: {
+              font: { family: 'Fusion Pixel 12px Proportional zh_hant', size: isNarrow ? 10 : 12 },
+              color: '#46352c',
+              maxRotation: 0,
+              minRotation: 0,
+              autoSkip: false
+            },
+            grid: { color: '#ead8c9' }
+          },
           y: { beginAtZero: true, ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' }, grid: { color: '#ead8c9' } },
           y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' } }
         }
@@ -1397,7 +1425,6 @@
       try {
         const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
 
-        // 把 payload 套用到畫面與狀態（保留既有篩選與特報索引，並擋掉過期背景回應）
         const applyPayload = (payload, isBackground = false) => {
           if (reqSeq !== loadSeq) return;
           const prevYearBeforeSync = selectedYear;
@@ -1463,7 +1490,6 @@
           return null;
         };
 
-        // 1. 一般開啟時先讀 ./data/dashboard.json 讓畫面秒出；強制同步（下拉/新增後）則優先等 GAS
         if (!forceRefresh) {
           try {
             const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
@@ -1473,7 +1499,6 @@
             }
           } catch (_) {}
 
-          // 背景同步 GAS 最新資料，回來後再刷新試算表區塊（若已有更新的操作則不覆蓋）
           if (hasGasUrl) {
             fetchGasPayload()
               .then((gasPayload) => {
@@ -1484,7 +1509,6 @@
           return;
         }
 
-        // 2. 強制同步（下拉／新增後）：優先抓 GAS，失敗再退回 ./data/dashboard.json
         let payload = await fetchGasPayload().catch(() => null);
         if (!payload) {
           const res = await fetchWithTimeout(`./data/dashboard.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
