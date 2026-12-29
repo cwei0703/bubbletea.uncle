@@ -46,20 +46,20 @@
       color: var(--ink);
     }
     body {
-      padding: calc(18px + env(safe-area-inset-top, 0px)) 18px 18px;
+      padding: calc(26px + env(safe-area-inset-top, 0px)) 18px 18px;
       line-height: 1.5;
     }
-    body::before {
-      content: "";
+    .top-safe-bar {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
-      height: calc(env(safe-area-inset-top, 0px) + 6px);
+      height: calc(env(safe-area-inset-top, 0px) + 12px);
       background: var(--cream);
       border-bottom: 2px solid var(--line);
       z-index: 999;
       pointer-events: none;
+      transform: translateZ(0);
     }
     .wrap { max-width: 1260px; width: 100%; margin: 0 auto; min-width: 0; }
     header {
@@ -484,7 +484,7 @@
     /* 下拉同步提示條 */
     .ptr-bar {
       position: fixed;
-      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      top: calc(env(safe-area-inset-top, 0px) + 18px);
       left: 50%;
       transform: translate(-50%, -160%);
       background: var(--cream);
@@ -512,7 +512,7 @@
     }
     @media (max-width: 600px) {
       body {
-        padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px;
+        padding: calc(20px + env(safe-area-inset-top, 0px)) 12px 12px;
         -webkit-text-size-adjust: 100%;
       }
       header { padding: 14px 16px; width: 100%; }
@@ -554,6 +554,7 @@
   </style>
 </head>
 <body>
+  <div class="top-safe-bar" aria-hidden="true"></div>
   <div class="wrap">
     <header>
       <div class="title-group">
@@ -774,7 +775,7 @@
   <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步</div>
 
   <script>
-    const APP_VERSION = 'v3';
+    const APP_VERSION = 'v4';
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
 
     const FALLBACK_DATA = [
