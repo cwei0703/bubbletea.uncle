@@ -809,6 +809,8 @@
     let sortKey = 'date';
     let sortAsc = false;
     let syncSeq = 0;
+    let loadSeq = 0;
+    let swReg = null;
     const charts = {};
 
     const normShop = (s) => {
@@ -828,13 +830,19 @@
       if (t === '波霸珍珠') return '波霸';
       return t;
     };
-    const parseMonthDay = (d) => {
+    const parseFullDate = (d, fallbackYear) => {
       const s = String(d || '').trim();
-      let m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
-      m = s.match(/(?:\d{4}[\/\-])?(\d{1,2})[\/\-](\d{1,2})/);
-      if (m) return { month: Number(m[1]), day: Number(m[2]) };
+      let m = s.match(/(\d{4})[\/\-年](\d{1,2})[\/\-月](\d{1,2})/);
+      if (m) return { year: Number(m[1]), month: Number(m[2]), day: Number(m[3]) };
+      m = s.match(/(\d{1,2})\s*月\s*(\d{1,2})\s*日?/);
+      if (m) return { year: Number(fallbackYear) || 0, month: Number(m[1]), day: Number(m[2]) };
+      m = s.match(/(\d{1,2})[\/\-](\d{1,2})/);
+      if (m) return { year: Number(fallbackYear) || 0, month: Number(m[1]), day: Number(m[2]) };
       return null;
+    };
+    const parseMonthDay = (d) => {
+      const p = parseFullDate(d, 0);
+      return p ? { month: p.month, day: p.day } : null;
     };
     const parseMonth = (d) => {
       const p = parseMonthDay(d);
@@ -930,7 +938,8 @@
       selectedYear = sel.value;
     }
 
-    function applyYearData(year) {
+    function applyYearData(year, keepMonth = false) {
+      const prevMonth = keepMonth ? activeMonth : '';
       selectedYear = String(year || '2026');
       const payload = dashboardPayload || {};
       const rowsByYear = payload.rowsByYear || {};
@@ -948,7 +957,8 @@
       const colHead = document.getElementById('prevYearColHead');
       if (colHead) colHead.textContent = `${prevYear} 同期`;
 
-      activeMonth = '';
+      const validMonths = new Set(allRows.map((r) => r.month).filter((m) => m !== '其他'));
+      activeMonth = prevMonth && validMonths.has(prevMonth) ? prevMonth : '';
       buildFilters(allRows);
       renderDashboard();
     }
@@ -987,9 +997,11 @@
         rows = [...rows].sort((a, b) => {
           let cmp = 0;
           if (sortKey === 'date') {
-            const pA = parseMonthDay(a.date);
-            const pB = parseMonthDay(b.date);
-            cmp = (pA ? pA.month * 100 + pA.day : 0) - (pB ? pB.month * 100 + pB.day : 0);
+            const pA = parseFullDate(a.date, selectedYear);
+            const pB = parseFullDate(b.date, selectedYear);
+            const vA = pA ? (pA.year || Number(selectedYear) || 0) * 10000 + pA.month * 100 + pA.day : 0;
+            const vB = pB ? (pB.year || Number(selectedYear) || 0) * 10000 + pB.month * 100 + pB.day : 0;
+            cmp = vA - vB;
           } else if (typeof a[sortKey] === 'number' && typeof b[sortKey] === 'number') {
             cmp = a[sortKey] - b[sortKey];
           } else {
@@ -1359,7 +1371,14 @@
       tbody.appendChild(frag);
     }
 
+    function getRowsSignature(rows) {
+      const list = Array.isArray(rows) ? rows : [];
+      const tail = list[list.length - 1];
+      return `${list.length}|${tail ? `${tail.date || ''}:${tail.shop || ''}:${tail.item || ''}:${tail.price || ''}` : ''}`;
+    }
+
     async function loadData(forceRefresh = false) {
+      const reqSeq = ++loadSeq;
       clearError();
       const btn = document.getElementById('openAddDrinkBtn');
       if (forceRefresh && btn) btn.classList.add('spinning');
@@ -1378,8 +1397,13 @@
       try {
         const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
 
-        // 把 payload 套用到畫面與狀態（保留既有杯杯特報）
-        const applyPayload = (payload) => {
+        // 把 payload 套用到畫面與狀態（保留既有篩選與特報索引，並擋掉過期背景回應）
+        const applyPayload = (payload, isBackground = false) => {
+          if (reqSeq !== loadSeq) return;
+          const prevYearBeforeSync = selectedYear;
+          const prevReporterIdx = reporterIdx;
+          const prevNewsLen = newsItems.length;
+
           dashboardPayload = payload;
           yearByDate = payload.yearByDate || {};
           year2025ByDate = payload.year2025ByDate || {};
@@ -1387,13 +1411,19 @@
           if (Array.isArray(payload.newsItems)) {
             newsItems = [...payload.newsItems];
             newsItems.sort((a, b) => {
-              const pA = parseMonthDay(a && a.date);
-              const pB = parseMonthDay(b && b.date);
-              const vA = pA ? pA.month * 100 + pA.day : 0;
-              const vB = pB ? pB.month * 100 + pB.day : 0;
+              const pA = parseFullDate(a && a.date, new Date().getFullYear());
+              const pB = parseFullDate(b && b.date, new Date().getFullYear());
+              const vA = pA ? (pA.year || 0) * 10000 + pA.month * 100 + pA.day : 0;
+              const vB = pB ? (pB.year || 0) * 10000 + pB.month * 100 + pB.day : 0;
               return vB - vA;
             });
-            reporterIdx = 0;
+            if (!newsItems.length) {
+              reporterIdx = 0;
+            } else if (isBackground && prevNewsLen === newsItems.length) {
+              reporterIdx = Math.min(prevReporterIdx, newsItems.length - 1);
+            } else {
+              reporterIdx = 0;
+            }
           }
           if (typeof payload.newsUpdatedAt === 'string' && payload.newsUpdatedAt) {
             newsUpdatedAt = payload.newsUpdatedAt;
@@ -1413,9 +1443,11 @@
           const preferredYear = availableYears.includes(currentYear)
             ? currentYear
             : String(payload.activeYear || availableYears[0] || currentYear);
-          selectedYear = preferredYear;
+          selectedYear = (isBackground && availableYears.includes(prevYearBeforeSync))
+            ? prevYearBeforeSync
+            : preferredYear;
           buildYearSelector();
-          applyYearData(selectedYear);
+          applyYearData(selectedYear, true);
         };
 
         const fetchGasPayload = async () => {
@@ -1437,15 +1469,15 @@
             const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
             if (res.ok) {
               const localJson = await res.json();
-              applyPayload(localJson);
+              applyPayload(localJson, false);
             }
           } catch (_) {}
 
-          // 背景同步 GAS 最新資料，回來後再刷新試算表區塊
+          // 背景同步 GAS 最新資料，回來後再刷新試算表區塊（若已有更新的操作則不覆蓋）
           if (hasGasUrl) {
             fetchGasPayload()
               .then((gasPayload) => {
-                if (gasPayload) applyPayload(gasPayload);
+                if (gasPayload && reqSeq === loadSeq) applyPayload(gasPayload, true);
               })
               .catch(() => {});
           }
@@ -1459,8 +1491,9 @@
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           payload = await res.json();
         }
-        applyPayload(payload);
+        applyPayload(payload, false);
       } catch (err) {
+        if (reqSeq !== loadSeq) return;
         const reason = err && err.name === 'AbortError' ? '連線逾時' : (err && err.message ? err.message : String(err));
         showError('讀取資料失敗（已顯示備援資料）：' + reason);
         dashboardPayload = { rowsByYear: { '2026': FALLBACK_DATA } };
@@ -1474,27 +1507,30 @@
         reporterIdx = 0;
         const colHead = document.getElementById('prevYearColHead');
         if (colHead) colHead.textContent = '2025 同期';
-        applyYearData('2026');
+        applyYearData('2026', false);
       } finally {
         done();
       }
     }
 
-    async function syncAfterAdd(prevCount) {
+    async function syncAfterAdd(prevSig) {
       const seq = ++syncSeq;
       showToast('已送出，同步中…');
 
-      await new Promise((r) => setTimeout(r, 1200));
-      if (seq !== syncSeq) return;
-      await loadData(true);
-
-      const currentYearRows = dashboardPayload?.rowsByYear?.[selectedYear] || allRows;
-      if (currentYearRows.length <= prevCount) {
-        await new Promise((r) => setTimeout(r, 2500));
+      const delays = [1200, 2500, 4000];
+      let synced = false;
+      for (const waitMs of delays) {
+        await new Promise((r) => setTimeout(r, waitMs));
         if (seq !== syncSeq) return;
         await loadData(true);
+        if (seq !== syncSeq) return;
+        const currentYearRows = dashboardPayload?.rowsByYear?.[selectedYear] || allRows;
+        if (getRowsSignature(currentYearRows) !== prevSig) {
+          synced = true;
+          break;
+        }
       }
-      showToast('胖！（已同步）');
+      showToast(synced ? '胖！（已同步）' : '已送出，若未即時顯示請再下拉同步');
     }
 
     async function clearAppCachesAndReload() {
@@ -1507,6 +1543,9 @@
         if ('caches' in window) {
           const keys = await caches.keys();
           await Promise.all(keys.filter((k) => !k.includes(APP_VERSION)).map((k) => caches.delete(k)));
+        }
+        if (swReg && typeof swReg.update === 'function') {
+          await swReg.update().catch(() => {});
         }
         await loadData(true);
         showToast('已更新');
@@ -1607,6 +1646,9 @@
           return;
         }
 
+        const prevRows = dashboardPayload?.rowsByYear?.[selectedYear] || allRows;
+        const prevSig = getRowsSignature(prevRows);
+
         await fetch(GAS_WEB_APP_URL, {
           method: 'POST',
           mode: 'no-cors',
@@ -1614,10 +1656,9 @@
           body: JSON.stringify(record)
         });
 
-        const prevCount = (dashboardPayload?.rowsByYear?.[selectedYear] || allRows).length;
         closeAddModal();
         e.target.reset();
-        syncAfterAdd(prevCount);
+        syncAfterAdd(prevSig);
       } catch (err) {
         showToast('送出失敗，請稍後再試');
       } finally {
@@ -1626,7 +1667,8 @@
     });
 
     document.getElementById('yearFilter').addEventListener('change', (e) => {
-      applyYearData(e.target.value);
+      loadSeq++;
+      applyYearData(e.target.value, false);
     });
     document.getElementById('shopFilter').addEventListener('change', renderDashboard);
     document.getElementById('searchInput').addEventListener('input', renderDashboard);
@@ -1659,8 +1701,24 @@
       renderReporterCard(false);
       loadData(false);
       if ('serviceWorker' in navigator) {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          loadData(true);
+        });
         navigator.serviceWorker.register(`./sw.js?v=${APP_VERSION}`).then((reg) => {
+          swReg = reg;
           if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+          reg.addEventListener('updatefound', () => {
+            const worker = reg.installing;
+            if (!worker) return;
+            worker.addEventListener('statechange', () => {
+              if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                worker.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
+          });
         }).catch(() => {});
       }
     });
