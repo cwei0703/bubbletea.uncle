@@ -764,7 +764,7 @@
           <div class="field">
             <label for="fSize">容量</label>
             <select id="fSize">
-              <option selected>L</option><option>M</option><option>S</option>
+              <option selected>L</option><option>M</option>
             </select>
           </div>
           <div class="field">
@@ -1567,7 +1567,7 @@
           break;
         }
       }
-      showToast(synced ? '胖！（已同步）' : '已送出，若未即時顯示請再下拉同步');
+      showToast(synced ? '胖！' : '已送出，若未即時顯示請再下拉同步');
     }
 
     async function clearAppCachesAndReload() {
