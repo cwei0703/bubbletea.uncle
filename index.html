@@ -13,18 +13,10 @@
   <title>手搖杯杯👨🏻‍🦳紀錄</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/boutique-bitmap-9x9@1.0.2/css/boutique-bitmap-9x9.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/fusion-pixel-font@2025.03.10/css/fusion-pixel-12px-proportional-zh_hant.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
-    /* 若有把 Cubic 11 字型檔放進 GitHub 專案，可取消下方註解：
-    @font-face {
-      font-family: "Cubic 11";
-      src: url("./fonts/Cubic_11.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    */
     :root {
       --bg: #fdf6f0;
       --card: #ffffff;
@@ -39,8 +31,8 @@
       --peach: #f4a28c;
       --shadow: 4px 4px 0px #46352c;
       --shadow-sm: 2px 2px 0px #46352c;
-      --font-zh: "Cubic 11", "Fusion Pixel 12px Proportional zh_hant", "Microsoft JhengHei", monospace, sans-serif;
-      --chart-font: "Cubic 11", "Fusion Pixel 12px Proportional zh_hant", "Microsoft JhengHei", monospace, sans-serif;
+      --font-zh: "BoutiqueBitmap9x9", "Fusion Pixel 12px Proportional zh_hant", "Microsoft JhengHei", monospace, sans-serif;
+      --chart-font: "BoutiqueBitmap9x9", "Fusion Pixel 12px Proportional zh_hant", "Microsoft JhengHei", monospace, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -1333,7 +1325,7 @@
       const chartLabels = months.map((m) => isNarrow ? String(parseInt(m, 10)) : m);
       const chartFontFamily = getComputedStyle(document.documentElement)
         .getPropertyValue('--chart-font')
-        .trim() || 'Fusion Pixel 12px Proportional zh_hant, Microsoft JhengHei, monospace, sans-serif';
+        .trim() || 'BoutiqueBitmap9x9, Fusion Pixel 12px Proportional zh_hant, Microsoft JhengHei, monospace, sans-serif';
       renderChart('monthChart', 'bar', chartLabels, [
         {
           label: '花費 (NT$)',
