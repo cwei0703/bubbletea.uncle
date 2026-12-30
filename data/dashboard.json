@@ -14961,6 +14961,25 @@
         "y2025Topping": "",
         "y2025Size": "L",
         "y2025Price": "NT$110"
+      },
+      {
+        "date": "12月30日",
+        "mdKey": "12/30",
+        "shop": "50嵐",
+        "item": "綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "M",
+        "price": "65",
+        "note": "環保杯",
+        "y2025Shop": "谷得好好",
+        "y2025Item": "珍珠茶那提",
+        "y2025Sugar": "一分糖",
+        "y2025Ice": "去冰",
+        "y2025Topping": "",
+        "y2025Size": "M",
+        "y2025Price": "NT$60"
       }
     ],
     "2027": []
@@ -31180,6 +31199,25 @@
       "y2025Topping": "",
       "y2025Size": "L",
       "y2025Price": "NT$110"
+    },
+    {
+      "date": "12月30日",
+      "mdKey": "12/30",
+      "shop": "50嵐",
+      "item": "綠茶拿鐵",
+      "sugar": "無糖",
+      "ice": "去冰",
+      "topping": "波霸",
+      "size": "M",
+      "price": "65",
+      "note": "環保杯",
+      "y2025Shop": "谷得好好",
+      "y2025Item": "珍珠茶那提",
+      "y2025Sugar": "一分糖",
+      "y2025Ice": "去冰",
+      "y2025Topping": "",
+      "y2025Size": "M",
+      "y2025Price": "NT$60"
     }
   ],
   "year2025ByDate": {
