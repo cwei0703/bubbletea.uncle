@@ -16,6 +16,15 @@
   <link href="https://cdn.jsdelivr.net/npm/fusion-pixel-font@2025.03.10/css/fusion-pixel-12px-proportional-zh_hant.css" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
+    /* 若有把 Cubic 11 字型檔放進 GitHub 專案，可取消下方註解：
+    @font-face {
+      font-family: "Cubic 11";
+      src: url("./fonts/Cubic_11.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    */
     :root {
       --bg: #fdf6f0;
       --card: #ffffff;
@@ -30,7 +39,8 @@
       --peach: #f4a28c;
       --shadow: 4px 4px 0px #46352c;
       --shadow-sm: 2px 2px 0px #46352c;
-      --font-zh: "Fusion Pixel 12px Proportional zh_hant", "Microsoft JhengHei", monospace, sans-serif;
+      --font-zh: "Cubic 11", "Fusion Pixel 12px Proportional zh_hant", "Microsoft JhengHei", monospace, sans-serif;
+      --chart-font: "Cubic 11", "Fusion Pixel 12px Proportional zh_hant", "Microsoft JhengHei", monospace, sans-serif;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -38,6 +48,9 @@
       max-width: 100%;
       overflow-x: clip;
       font-family: var(--font-zh);
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      font-smooth: never;
       background-color: var(--bg);
       background-image:
         linear-gradient(to right, rgba(70, 53, 44, 0.05) 1px, transparent 1px),
@@ -1318,6 +1331,9 @@
         .sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
       const isNarrow = window.innerWidth <= 600;
       const chartLabels = months.map((m) => isNarrow ? String(parseInt(m, 10)) : m);
+      const chartFontFamily = getComputedStyle(document.documentElement)
+        .getPropertyValue('--chart-font')
+        .trim() || 'Fusion Pixel 12px Proportional zh_hant, Microsoft JhengHei, monospace, sans-serif';
       renderChart('monthChart', 'bar', chartLabels, [
         {
           label: '花費 (NT$)',
@@ -1361,7 +1377,7 @@
         scales: {
           x: {
             ticks: {
-              font: { family: 'Fusion Pixel 12px Proportional zh_hant', size: isNarrow ? 10 : 12 },
+              font: { family: chartFontFamily, size: isNarrow ? 10 : 12 },
               color: '#46352c',
               maxRotation: 0,
               minRotation: 0,
@@ -1369,8 +1385,8 @@
             },
             grid: { color: '#ead8c9' }
           },
-          y: { beginAtZero: true, ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' }, grid: { color: '#ead8c9' } },
-          y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { family: 'Fusion Pixel 12px Proportional zh_hant' }, color: '#46352c' } }
+          y: { beginAtZero: true, ticks: { font: { family: chartFontFamily }, color: '#46352c' }, grid: { color: '#ead8c9' } },
+          y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { font: { family: chartFontFamily }, color: '#46352c' } }
         }
       });
 
