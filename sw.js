@@ -1,6 +1,6 @@
 // 手搖杯杯紀錄 Service Worker
 // 導覽頁 (index.html) 與 ./data/dashboard.json 採網路優先，避免舊版殘留
-const CACHE_NAME = 'bubbletea-uncle-v5';
+const CACHE_NAME = 'bubbletea-uncle-v6';
 const STATIC_ASSETS = [
   './',
   './index.html',
