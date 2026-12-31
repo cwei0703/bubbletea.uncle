@@ -768,7 +768,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="fPrice">原價 (NT$)</label>
+            <label for="fPrice">原價</label>
             <input id="fPrice" type="number" min="0" required />
           </div>
           <div class="field">
@@ -1241,7 +1241,7 @@
                 <div class="drink-main">${esc(r.shop)} ・ ${esc(r.item)}</div>
                 <div class="drink-sub">${esc([r.sugar, r.ice, r.topping, r.size].filter(Boolean).join(' / '))}</div>
               </div>
-              <span class="drink-price" title="${esc(r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`)}">NT$${r.effectivePrice}</span>
+              <span class="drink-price" title="${esc(r.priceReason ? `原價 ${r.price}（${r.priceReason}）` : `${r.price}`)}">${r.effectivePrice}</span>
             </div>
           `).join('')
         : '<div class="drink-empty">居然沒喝！</div>';
@@ -1249,7 +1249,7 @@
       const cPrev = rPrev.length
         ? rPrev.map((y) => {
             const metaPrev = [y.sugar, y.ice, y.topping, y.size].filter(Boolean).join(' / ');
-            const priceText = y.price ? (String(y.price).startsWith('NT') ? y.price : `NT$${y.price}`) : '';
+            const priceText = y.price ? String(y.price).replace(/^NT\$?\s*/i, '') : '';
             return `
               <div class="drink-line">
                 <div>
@@ -1364,8 +1364,8 @@
       const topShops = countBy(rows, (r) => r.shop);
 
       document.getElementById('kpiCount').textContent = `${rows.length} 杯`;
-      document.getElementById('kpiSpend').textContent = `NT$${totalSpend.toLocaleString()}`;
-      document.getElementById('kpiAvg').textContent = `NT$${rows.length ? Math.round(totalSpend / rows.length) : 0}`;
+      document.getElementById('kpiSpend').textContent = `${totalSpend.toLocaleString()}`;
+      document.getElementById('kpiAvg').textContent = `${rows.length ? Math.round(totalSpend / rows.length) : 0}`;
       document.getElementById('kpiTopShop').textContent = topShops[0] ? `${topShops[0][0]} (${topShops[0][1]}次)` : '-';
 
       renderHeatmap(rows);
@@ -1381,7 +1381,7 @@
         .trim() || 'LocalPixelFont, Microsoft JhengHei, monospace, sans-serif';
       renderChart('monthChart', 'bar', chartLabels, [
         {
-          label: '花費 (NT$)',
+          label: '花費',
           type: 'line',
           data: months.map((m) => rows.filter((r) => r.month === m).reduce((s, r) => s + r.effectivePrice, 0)),
           borderColor: '#8ab17d',
@@ -1389,8 +1389,8 @@
           borderWidth: 2.5,
           pointRadius: isNarrow ? 3 : 4,
           pointHitRadius: 16,
-          pointBackgroundColor: '#8ab17d',
-          pointBorderColor: '#46352c',
+          pointBackgroundColor: '#ffffff',
+          pointBorderColor: '#8ab17d',
           pointBorderWidth: 2,
           tension: 0,
           yAxisID: 'y1',
@@ -1439,7 +1439,7 @@
       rows.forEach((r) => {
         const tr = document.createElement('tr');
         const yPrev = getPrevYearSummaryText(r, selectedYear);
-        const priceTitle = r.priceReason ? `原價 NT$${r.price}（${r.priceReason}）` : `NT$${r.price}`;
+        const priceTitle = r.priceReason ? `原價 ${r.price}（${r.priceReason}）` : `${r.price}`;
 
         tr.innerHTML = `
           <td>${esc(r.date)}</td>
@@ -1449,7 +1449,7 @@
           <td>${esc(r.ice)}</td>
           <td>${esc(r.topping)}</td>
           <td>${esc(r.size)}</td>
-          <td title="${esc(priceTitle)}">NT$${r.effectivePrice}</td>
+          <td title="${esc(priceTitle)}">${r.effectivePrice}</td>
           <td>${esc(r.note)}</td>
           <td class="td-prev">${esc(yPrev)}</td>
         `;
