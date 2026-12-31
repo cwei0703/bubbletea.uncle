@@ -788,9 +788,10 @@
   <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步</div>
 
   <script>
-    const APP_VERSION = 'v5';
+    const APP_VERSION = 'v6';
     const CACHE_KEY = 'bubbletea_dashboard_cache_v1';
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
+    const AUTO_SYNC_INTERVAL_MS = 30000;
 
     const FALLBACK_DATA = [
       { date: '1月2日', shop: '50嵐', item: '綠茶拿鐵', sugar: '微糖', ice: '熱', topping: '波霸', size: 'L', price: 75, note: '', y2025Shop: '得正', y2025Item: '輕烏龍鮮奶' }
@@ -824,6 +825,8 @@
     let sortAsc = false;
     let syncSeq = 0;
     let loadSeq = 0;
+    let lastGasSyncAt = 0;
+    let gasSyncInFlight = null;
     let swReg = null;
     const charts = {};
 
@@ -1436,6 +1439,93 @@
       return `${list.length}|${tail ? `${tail.date || ''}:${tail.shop || ''}:${tail.item || ''}:${tail.price || ''}` : ''}`;
     }
 
+    async function fetchGasPayloadWithDedupe(force = false) {
+      const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
+      if (!hasGasUrl) return null;
+      if (!force && gasSyncInFlight) return gasSyncInFlight;
+
+      const task = (async () => {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 9000);
+        try {
+          const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
+          const gasUrl = `${GAS_WEB_APP_URL}${sep}action=dashboard&t=${Date.now()}`;
+          const gasRes = await fetch(gasUrl, { cache: 'no-store', signal: ctrl.signal });
+          if (!gasRes.ok) return null;
+          const gasJson = await gasRes.json();
+          if (gasJson && (gasJson.rowsByYear || Array.isArray(gasJson.rows))) {
+            lastGasSyncAt = Date.now();
+            return gasJson;
+          }
+          return null;
+        } catch (_) {
+          return null;
+        } finally {
+          clearTimeout(timer);
+        }
+      })();
+
+      gasSyncInFlight = task;
+      try {
+        return await task;
+      } finally {
+        if (gasSyncInFlight === task) gasSyncInFlight = null;
+      }
+    }
+
+    function applyPayloadToState(payload, reqSeq, isBackground = false, shouldCache = false) {
+      if (reqSeq !== loadSeq) return;
+      const prevYearBeforeSync = selectedYear;
+      const prevReporterIdx = reporterIdx;
+      const prevNewsLen = newsItems.length;
+
+      dashboardPayload = payload;
+      if (shouldCache) saveDashboardCache(payload);
+      yearByDate = payload.yearByDate || {};
+      year2025ByDate = payload.year2025ByDate || {};
+
+      if (Array.isArray(payload.newsItems)) {
+        newsItems = [...payload.newsItems];
+        newsItems.sort((a, b) => {
+          const pA = parseFullDate(a && a.date, new Date().getFullYear());
+          const pB = parseFullDate(b && b.date, new Date().getFullYear());
+          const vA = pA ? (pA.year || 0) * 10000 + pA.month * 100 + pA.day : 0;
+          const vB = pB ? (pB.year || 0) * 10000 + pB.month * 100 + pB.day : 0;
+          return vB - vA;
+        });
+        if (!newsItems.length) {
+          reporterIdx = 0;
+        } else if (isBackground && prevNewsLen === newsItems.length) {
+          reporterIdx = Math.min(prevReporterIdx, newsItems.length - 1);
+        } else {
+          reporterIdx = 0;
+        }
+      }
+      if (typeof payload.newsUpdatedAt === 'string' && payload.newsUpdatedAt) {
+        newsUpdatedAt = payload.newsUpdatedAt;
+      } else if (typeof payload.updatedAt === 'string' && payload.updatedAt && !newsUpdatedAt) {
+        newsUpdatedAt = payload.updatedAt;
+      }
+
+      const rowsByYear = payload.rowsByYear || {};
+      const fromPayloadYears = Array.isArray(payload.years) ? payload.years.map(String) : [];
+      const fromMapYears = Object.keys(rowsByYear);
+      availableYears = [...new Set([...fromPayloadYears, ...fromMapYears])]
+        .filter((y) => /^\d{4}$/.test(y))
+        .sort((a, b) => Number(b) - Number(a));
+      if (!availableYears.length) availableYears = ['2026'];
+
+      const currentYear = String(new Date().getFullYear());
+      const preferredYear = availableYears.includes(currentYear)
+        ? currentYear
+        : String(payload.activeYear || availableYears[0] || currentYear);
+      selectedYear = (isBackground && availableYears.includes(prevYearBeforeSync))
+        ? prevYearBeforeSync
+        : preferredYear;
+      buildYearSelector();
+      applyYearData(selectedYear, true);
+    }
+
     async function loadData(forceRefresh = false) {
       const reqSeq = ++loadSeq;
       clearError();
@@ -1454,106 +1544,38 @@
       };
 
       try {
-        const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
-
-        const applyPayload = (payload, isBackground = false, shouldCache = false) => {
-          if (reqSeq !== loadSeq) return;
-          const prevYearBeforeSync = selectedYear;
-          const prevReporterIdx = reporterIdx;
-          const prevNewsLen = newsItems.length;
-
-          dashboardPayload = payload;
-          if (shouldCache) saveDashboardCache(payload);
-          yearByDate = payload.yearByDate || {};
-          year2025ByDate = payload.year2025ByDate || {};
-
-          if (Array.isArray(payload.newsItems)) {
-            newsItems = [...payload.newsItems];
-            newsItems.sort((a, b) => {
-              const pA = parseFullDate(a && a.date, new Date().getFullYear());
-              const pB = parseFullDate(b && b.date, new Date().getFullYear());
-              const vA = pA ? (pA.year || 0) * 10000 + pA.month * 100 + pA.day : 0;
-              const vB = pB ? (pB.year || 0) * 10000 + pB.month * 100 + pB.day : 0;
-              return vB - vA;
-            });
-            if (!newsItems.length) {
-              reporterIdx = 0;
-            } else if (isBackground && prevNewsLen === newsItems.length) {
-              reporterIdx = Math.min(prevReporterIdx, newsItems.length - 1);
-            } else {
-              reporterIdx = 0;
-            }
-          }
-          if (typeof payload.newsUpdatedAt === 'string' && payload.newsUpdatedAt) {
-            newsUpdatedAt = payload.newsUpdatedAt;
-          } else if (typeof payload.updatedAt === 'string' && payload.updatedAt && !newsUpdatedAt) {
-            newsUpdatedAt = payload.updatedAt;
-          }
-
-          const rowsByYear = payload.rowsByYear || {};
-          const fromPayloadYears = Array.isArray(payload.years) ? payload.years.map(String) : [];
-          const fromMapYears = Object.keys(rowsByYear);
-          availableYears = [...new Set([...fromPayloadYears, ...fromMapYears])]
-            .filter((y) => /^\d{4}$/.test(y))
-            .sort((a, b) => Number(b) - Number(a));
-          if (!availableYears.length) availableYears = ['2026'];
-
-          const currentYear = String(new Date().getFullYear());
-          const preferredYear = availableYears.includes(currentYear)
-            ? currentYear
-            : String(payload.activeYear || availableYears[0] || currentYear);
-          selectedYear = (isBackground && availableYears.includes(prevYearBeforeSync))
-            ? prevYearBeforeSync
-            : preferredYear;
-          buildYearSelector();
-          applyYearData(selectedYear, true);
-        };
-
-        const fetchGasPayload = async () => {
-          if (!hasGasUrl) return null;
-          const sep = GAS_WEB_APP_URL.includes('?') ? '&' : '?';
-          const gasUrl = `${GAS_WEB_APP_URL}${sep}action=dashboard&t=${Date.now()}`;
-          const gasRes = await fetchWithTimeout(gasUrl, { cache: 'no-store' }, 8000);
-          if (!gasRes.ok) return null;
-          const gasJson = await gasRes.json();
-          if (gasJson && (gasJson.rowsByYear || Array.isArray(gasJson.rows))) {
-            return gasJson;
-          }
-          return null;
-        };
-
         if (!forceRefresh) {
           const cachedPayload = loadDashboardCache();
           if (cachedPayload && (cachedPayload.rowsByYear || Array.isArray(cachedPayload.rows))) {
-            applyPayload(cachedPayload, false, false);
+            applyPayloadToState(cachedPayload, reqSeq, false, false);
           } else {
             try {
               const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
               if (res.ok) {
                 const localJson = await res.json();
-                applyPayload(localJson, false, false);
+                applyPayloadToState(localJson, reqSeq, false, false);
               }
             } catch (_) {}
           }
 
-          if (hasGasUrl) {
-            fetchGasPayload()
-              .then((gasPayload) => {
-                if (gasPayload && reqSeq === loadSeq) applyPayload(gasPayload, true, true);
-              })
-              .catch(() => {});
-          }
+          fetchGasPayloadWithDedupe(false)
+            .then((gasPayload) => {
+              if (gasPayload && reqSeq === loadSeq) {
+                applyPayloadToState(gasPayload, reqSeq, true, true);
+              }
+            })
+            .catch(() => {});
           return;
         }
 
-        let payload = await fetchGasPayload().catch(() => null);
+        let payload = await fetchGasPayloadWithDedupe(true);
         let fromGas = Boolean(payload);
         if (!payload) {
           const res = await fetchWithTimeout(`./data/dashboard.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           payload = await res.json();
         }
-        applyPayload(payload, false, fromGas);
+        applyPayloadToState(payload, reqSeq, false, fromGas);
       } catch (err) {
         if (reqSeq !== loadSeq) return;
         const reason = err && err.name === 'AbortError' ? '連線逾時' : (err && err.message ? err.message : String(err));
@@ -1575,24 +1597,58 @@
       }
     }
 
+    function applyOptimisticRecord(record) {
+      const targetYear = String(record.year || selectedYear || new Date().getFullYear());
+      if (!dashboardPayload) dashboardPayload = { rowsByYear: {} };
+      if (!dashboardPayload.rowsByYear) dashboardPayload.rowsByYear = {};
+      if (!Array.isArray(dashboardPayload.rowsByYear[targetYear])) {
+        dashboardPayload.rowsByYear[targetYear] = [];
+      }
+
+      const md = parseMonthDay(record.date);
+      const optimisticRow = {
+        date: record.date,
+        mdKey: md ? `${md.month}/${md.day}` : '',
+        shop: record.shop,
+        item: record.item,
+        sugar: record.sugar,
+        ice: record.ice,
+        topping: record.topping,
+        size: record.size,
+        price: record.price,
+        note: record.note
+      };
+
+      dashboardPayload.rowsByYear[targetYear].push(optimisticRow);
+      if (!Array.isArray(dashboardPayload.years)) dashboardPayload.years = [];
+      if (!dashboardPayload.years.includes(targetYear)) {
+        dashboardPayload.years = [targetYear, ...dashboardPayload.years];
+      }
+      saveDashboardCache(dashboardPayload);
+      selectedYear = targetYear;
+      buildYearSelector();
+      applyYearData(selectedYear, true);
+    }
+
     async function syncAfterAdd(prevSig) {
       const seq = ++syncSeq;
-      showToast('已送出，同步中…');
+      showToast('已加入畫面，背景同步中…');
 
-      const delays = [1200, 2500, 4000];
-      let synced = false;
+      const delays = [2000, 4000, 8000, 15000, 25000];
       for (const waitMs of delays) {
         await new Promise((r) => setTimeout(r, waitMs));
         if (seq !== syncSeq) return;
-        await loadData(true);
+        const gasPayload = await fetchGasPayloadWithDedupe(true);
         if (seq !== syncSeq) return;
-        const currentYearRows = dashboardPayload?.rowsByYear?.[selectedYear] || allRows;
-        if (getRowsSignature(currentYearRows) !== prevSig) {
-          synced = true;
-          break;
+        if (gasPayload) {
+          applyPayloadToState(gasPayload, loadSeq, true, true);
+          const currentYearRows = dashboardPayload?.rowsByYear?.[selectedYear] || allRows;
+          if (getRowsSignature(currentYearRows) !== prevSig) {
+            showToast('胖！已與試算表對齊');
+            return;
+          }
         }
       }
-      showToast(synced ? '胖！' : '已送出，若未即時顯示請再下拉同步');
     }
 
     async function clearAppCachesAndReload() {
@@ -1718,6 +1774,7 @@
           body: JSON.stringify(record)
         });
 
+        applyOptimisticRecord(record);
         closeAddModal();
         e.target.reset();
         syncAfterAdd(prevSig);
@@ -1759,6 +1816,20 @@
         renderDashboard();
       });
     });
+
+    const triggerBackgroundSyncIfStale = () => {
+      if (document.visibilityState !== 'visible') return;
+      if (Date.now() - lastGasSyncAt < AUTO_SYNC_INTERVAL_MS) return;
+      fetchGasPayloadWithDedupe(false)
+        .then((gasPayload) => {
+          if (gasPayload) applyPayloadToState(gasPayload, loadSeq, true, true);
+        })
+        .catch(() => {});
+    };
+
+    document.addEventListener('visibilitychange', triggerBackgroundSyncIfStale);
+    window.addEventListener('focus', triggerBackgroundSyncIfStale);
+
     window.addEventListener('DOMContentLoaded', () => {
       renderReporterCard(false);
       loadData(false);
