@@ -826,7 +826,9 @@
     let syncSeq = 0;
     let loadSeq = 0;
     let lastGasSyncAt = 0;
+    let lastPayloadSig = '';
     let gasSyncInFlight = null;
+    let isSubmittingDrink = false;
     let swReg = null;
     const charts = {};
 
@@ -887,6 +889,30 @@
     };
     const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 
+    function makeDrinkKey(r) {
+      return [
+        String(r?.date || '').trim(),
+        normShop(r?.shop),
+        String(r?.item || '').trim(),
+        String(parsePrice(r?.price))
+      ].join('|');
+    }
+
+    function getRowsSignature(rows) {
+      const list = Array.isArray(rows) ? rows : [];
+      const tail = list[list.length - 1];
+      return `${list.length}|${tail ? makeDrinkKey(tail) : ''}`;
+    }
+
+    function getPayloadSignature(payload) {
+      const rowsByYear = payload?.rowsByYear || {};
+      const years = Object.keys(rowsByYear).sort();
+      const yearPart = years.map((y) => `${y}:${getRowsSignature(rowsByYear[y])}`).join(';');
+      const newsLen = Array.isArray(payload?.newsItems) ? payload.newsItems.length : 0;
+      const updated = String(payload?.newsUpdatedAt || payload?.updatedAt || '');
+      return `${yearPart}|news:${newsLen}|upd:${updated}`;
+    }
+
     function saveDashboardCache(payload) {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload }));
@@ -910,7 +936,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
     }
 
     function scrollToCompareOnMobile() {
@@ -1167,7 +1193,8 @@
 
       if (reporterIdx >= newsItems.length) reporterIdx = 0;
       const item = newsItems[reporterIdx];
-      const safeLink = /^https?:\/\//i.test(item.link || '') ? item.link : '#';
+      const rawLink = String(item.link || '').trim();
+      const safeLink = /^https?:\/\//i.test(rawLink) ? rawLink : '#';
       const rawDate = String(item.date || '').trim();
       const metaLabel = rawDate ? `${rawDate} 報導` : (item.brand || '');
 
@@ -1433,12 +1460,6 @@
       tbody.appendChild(frag);
     }
 
-    function getRowsSignature(rows) {
-      const list = Array.isArray(rows) ? rows : [];
-      const tail = list[list.length - 1];
-      return `${list.length}|${tail ? `${tail.date || ''}:${tail.shop || ''}:${tail.item || ''}:${tail.price || ''}` : ''}`;
-    }
-
     async function fetchGasPayloadWithDedupe(force = false) {
       const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
       if (!hasGasUrl) return null;
@@ -1475,11 +1496,15 @@
 
     function applyPayloadToState(payload, reqSeq, isBackground = false, shouldCache = false) {
       if (reqSeq !== loadSeq) return;
+      const nextSig = getPayloadSignature(payload);
+      if (isBackground && nextSig === lastPayloadSig) return;
+
       const prevYearBeforeSync = selectedYear;
       const prevReporterIdx = reporterIdx;
       const prevNewsLen = newsItems.length;
 
       dashboardPayload = payload;
+      lastPayloadSig = nextSig;
       if (shouldCache) saveDashboardCache(payload);
       yearByDate = payload.yearByDate || {};
       year2025ByDate = payload.year2025ByDate || {};
@@ -1581,6 +1606,7 @@
         const reason = err && err.name === 'AbortError' ? '連線逾時' : (err && err.message ? err.message : String(err));
         showError('讀取資料失敗（已顯示備援資料）：' + reason);
         dashboardPayload = { rowsByYear: { '2026': FALLBACK_DATA } };
+        lastPayloadSig = '';
         availableYears = ['2026'];
         selectedYear = '2026';
         buildYearSelector();
@@ -1630,25 +1656,35 @@
       applyYearData(selectedYear, true);
     }
 
-    async function syncAfterAdd(prevSig) {
+    async function syncAfterAdd(prevSig, record = null) {
       const seq = ++syncSeq;
       showToast('已加入畫面，背景同步中…');
 
-      const delays = [2000, 4000, 8000, 15000, 25000];
+      const targetKey = record ? makeDrinkKey(record) : '';
+      const targetYear = String(record?.year || selectedYear);
+      const delays = [2000, 3000, 5000, 8000, 12000];
+
       for (const waitMs of delays) {
         await new Promise((r) => setTimeout(r, waitMs));
         if (seq !== syncSeq) return;
+
         const gasPayload = await fetchGasPayloadWithDedupe(true);
         if (seq !== syncSeq) return;
+
         if (gasPayload) {
           applyPayloadToState(gasPayload, loadSeq, true, true);
-          const currentYearRows = dashboardPayload?.rowsByYear?.[selectedYear] || allRows;
-          if (getRowsSignature(currentYearRows) !== prevSig) {
+          const yearRows = gasPayload?.rowsByYear?.[targetYear] || [];
+          const foundByKey = targetKey && yearRows.some((r) => makeDrinkKey(r) === targetKey);
+          const sigChanged = getRowsSignature(yearRows) !== prevSig;
+
+          if (foundByKey || sigChanged) {
             showToast('胖！已與試算表對齊');
             return;
           }
         }
       }
+
+      showToast('已暫存畫面，尚未確認寫入試算表，請稍後下拉同步');
     }
 
     async function clearAppCachesAndReload() {
@@ -1743,6 +1779,7 @@
 
     document.getElementById('addDrinkForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (isSubmittingDrink) return;
       const submitBtn = document.getElementById('submitAddDrinkBtn');
       const record = {
         year: selectedYear,
@@ -1757,6 +1794,7 @@
         note: document.getElementById('fNote').value.trim()
       };
 
+      isSubmittingDrink = true;
       submitBtn.disabled = true;
       try {
         if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes('你的部署ID')) {
@@ -1777,10 +1815,11 @@
         applyOptimisticRecord(record);
         closeAddModal();
         e.target.reset();
-        syncAfterAdd(prevSig);
+        syncAfterAdd(prevSig, record);
       } catch (err) {
         showToast('送出失敗，請稍後再試');
       } finally {
+        isSubmittingDrink = false;
         submitBtn.disabled = false;
       }
     });
