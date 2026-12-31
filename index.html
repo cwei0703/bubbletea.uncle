@@ -788,7 +788,8 @@
   <div id="ptrBar" class="ptr-bar" aria-live="polite">↓ 下拉同步</div>
 
   <script>
-    const APP_VERSION = 'v4';
+    const APP_VERSION = 'v5';
+    const CACHE_KEY = 'bubbletea_dashboard_cache_v1';
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzgCpdyzUBOfZeqvCiZMJc0P_kPqszL3kJ5RjFLRf9Mjyk4v8c6HHfXj_0IDtOATP1U/exec';
 
     const FALLBACK_DATA = [
@@ -882,6 +883,23 @@
       return `${now.getMonth() + 1}月${now.getDate()}日`;
     };
     const esc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function saveDashboardCache(payload) {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ savedAt: Date.now(), payload }));
+      } catch (_) {}
+    }
+
+    function loadDashboardCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && parsed.payload ? parsed.payload : null;
+      } catch (_) {
+        return null;
+      }
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -1438,13 +1456,14 @@
       try {
         const hasGasUrl = Boolean(GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('你的部署ID'));
 
-        const applyPayload = (payload, isBackground = false) => {
+        const applyPayload = (payload, isBackground = false, shouldCache = false) => {
           if (reqSeq !== loadSeq) return;
           const prevYearBeforeSync = selectedYear;
           const prevReporterIdx = reporterIdx;
           const prevNewsLen = newsItems.length;
 
           dashboardPayload = payload;
+          if (shouldCache) saveDashboardCache(payload);
           yearByDate = payload.yearByDate || {};
           year2025ByDate = payload.year2025ByDate || {};
 
@@ -1504,18 +1523,23 @@
         };
 
         if (!forceRefresh) {
-          try {
-            const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
-            if (res.ok) {
-              const localJson = await res.json();
-              applyPayload(localJson, false);
-            }
-          } catch (_) {}
+          const cachedPayload = loadDashboardCache();
+          if (cachedPayload && (cachedPayload.rowsByYear || Array.isArray(cachedPayload.rows))) {
+            applyPayload(cachedPayload, false, false);
+          } else {
+            try {
+              const res = await fetchWithTimeout('./data/dashboard.json', { cache: 'default' }, 3000);
+              if (res.ok) {
+                const localJson = await res.json();
+                applyPayload(localJson, false, false);
+              }
+            } catch (_) {}
+          }
 
           if (hasGasUrl) {
             fetchGasPayload()
               .then((gasPayload) => {
-                if (gasPayload && reqSeq === loadSeq) applyPayload(gasPayload, true);
+                if (gasPayload && reqSeq === loadSeq) applyPayload(gasPayload, true, true);
               })
               .catch(() => {});
           }
@@ -1523,12 +1547,13 @@
         }
 
         let payload = await fetchGasPayload().catch(() => null);
+        let fromGas = Boolean(payload);
         if (!payload) {
           const res = await fetchWithTimeout(`./data/dashboard.json?t=${Date.now()}`, { cache: 'no-store' }, 5000);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           payload = await res.json();
         }
-        applyPayload(payload, false);
+        applyPayload(payload, false, fromGas);
       } catch (err) {
         if (reqSeq !== loadSeq) return;
         const reason = err && err.name === 'AbortError' ? '連線逾時' : (err && err.message ? err.message : String(err));
