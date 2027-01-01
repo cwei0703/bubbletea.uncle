@@ -1240,7 +1240,7 @@
                 <div class="drink-main">${esc(r.shop)} ・ ${esc(r.item)}</div>
                 <div class="drink-sub">${esc([r.sugar, r.ice, r.topping, r.size].filter(Boolean).join(' / '))}</div>
               </div>
-              <span class="drink-price" title="${esc(r.priceReason ? `原價 ${r.price}（${r.priceReason}）` : `${r.price}`)}">${r.effectivePrice}</span>
+              <span class="drink-price" title="${esc(r.priceReason ? `原價 ${r.price} 元（${r.priceReason}）` : `${r.price} 元`)}">${r.effectivePrice} 元</span>
             </div>
           `).join('')
         : '<div class="drink-empty">居然沒喝！</div>';
@@ -1248,14 +1248,14 @@
       const cPrev = rPrev.length
         ? rPrev.map((y) => {
             const metaPrev = [y.sugar, y.ice, y.topping, y.size].filter(Boolean).join(' / ');
-            const priceText = y.price ? String(y.price).replace(/^NT\$?\s*/i, '') : '';
+            const priceText = y.price ? String(y.price).replace(/^NT\$?\s*/i, '').replace(/\s*元$/, '') : '';
             return `
               <div class="drink-line">
                 <div>
                   <div class="drink-main">${esc(y.shop || '未記店名')} ・ ${esc(y.item || '未記品名')}</div>
                   ${metaPrev ? `<div class="drink-sub">${esc(metaPrev)}</div>` : ''}
                 </div>
-                ${priceText ? `<span class="drink-price">${esc(priceText)}</span>` : ''}
+                ${priceText ? `<span class="drink-price">${esc(priceText)} 元</span>` : ''}
               </div>
             `;
           }).join('')
@@ -1357,8 +1357,8 @@
       const topShops = countBy(rows, (r) => r.shop);
 
       document.getElementById('kpiCount').textContent = `${rows.length} 杯`;
-      document.getElementById('kpiSpend').textContent = `${totalSpend.toLocaleString()}`;
-      document.getElementById('kpiAvg').textContent = `${rows.length ? Math.round(totalSpend / rows.length) : 0}`;
+      document.getElementById('kpiSpend').textContent = `${totalSpend.toLocaleString()} 元`;
+      document.getElementById('kpiAvg').textContent = `${rows.length ? Math.round(totalSpend / rows.length) : 0} 元`;
       document.getElementById('kpiTopShop').textContent = topShops[0] ? `${topShops[0][0]} (${topShops[0][1]}次)` : '-';
 
       renderHeatmap(rows);
@@ -1431,7 +1431,7 @@
       rows.forEach((r) => {
         const tr = document.createElement('tr');
         const yPrev = getPrevYearSummaryText(r, selectedYear);
-        const priceTitle = r.priceReason ? `原價 ${r.price}（${r.priceReason}）` : `${r.price}`;
+        const priceTitle = r.priceReason ? `原價 ${r.price} 元（${r.priceReason}）` : `${r.price} 元`;
 
         tr.innerHTML = `
           <td>${esc(r.date)}</td>
@@ -1441,7 +1441,7 @@
           <td>${esc(r.ice)}</td>
           <td>${esc(r.topping)}</td>
           <td>${esc(r.size)}</td>
-          <td title="${esc(priceTitle)}">${r.effectivePrice}</td>
+          <td title="${esc(priceTitle)}">${r.effectivePrice} 元</td>
           <td>${esc(r.note)}</td>
           <td class="td-prev">${esc(yPrev)}</td>
         `;
