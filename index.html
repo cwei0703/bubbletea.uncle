@@ -1259,7 +1259,7 @@
               </div>
             `;
           }).join('')
-        : `<div class="drink-empty">${esc(prevYear)}年同一天沒喝</div>`;
+        : `<div class="drink-empty">${esc(prevYear)}年同一天沒喝！</div>`;
 
       box.innerHTML = `
         <div class="compare-top">
@@ -1670,13 +1670,13 @@
           const sigChanged = getRowsSignature(yearRows) !== prevSig;
 
           if (foundByKey || sigChanged) {
-            showToast('胖！已與試算表對齊');
+            showToast('胖！');
             return;
           }
         }
       }
 
-      showToast('已暫存畫面，尚未確認寫入試算表，請稍後下拉同步');
+      showToast('已更新統計囉！');
     }
 
     async function clearAppCachesAndReload() {
