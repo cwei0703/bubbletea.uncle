@@ -1,4 +1,151 @@
-); margin-top: 4px; }
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff8f2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="杯杯紀錄" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
+  <link rel="manifest" href="./manifest.json?v=3" />
+  <title>手搖杯杯👨🏻‍🦳紀錄</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "LocalPixelFont";
+      src:
+        url("./fonts/BoutiqueBitmap9x9.woff2") format("woff2"),
+        url("./fonts/FusionPixel12px.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #fdf6f0;
+      --card: #ffffff;
+      --ink: #46352c;
+      --muted: #8d7668;
+      --line: #46352c;
+      --soft-line: #e7cbb6;
+      --cream: #fff8f2;
+      --milk-tea: #d8a47f;
+      --taro: #b892b8;
+      --matcha: #8ab17d;
+      --peach: #f4a28c;
+      --shadow: 4px 4px 0px #46352c;
+      --shadow-sm: 2px 2px 0px #46352c;
+      --font-zh: "LocalPixelFont", "Microsoft JhengHei", monospace, sans-serif;
+      --chart-font: "LocalPixelFont", "Microsoft JhengHei", monospace, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
+      font-family: var(--font-zh);
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      font-smooth: never;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, rgba(70, 53, 44, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(70, 53, 44, 0.05) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--ink);
+    }
+    body {
+      padding: calc(26px + env(safe-area-inset-top, 0px)) 18px 18px;
+      line-height: 1.5;
+    }
+    .top-safe-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(env(safe-area-inset-top, 0px) + 12px);
+      background: var(--cream);
+      border-bottom: 2px solid var(--line);
+      z-index: 999;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+    .wrap { max-width: 1260px; width: 100%; margin: 0 auto; min-width: 0; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 16px;
+      background: var(--cream); border: 3px solid var(--line); border-radius: 0px;
+      padding: 16px 20px; box-shadow: var(--shadow); min-width: 0; max-width: 100%;
+    }
+    .title-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .title-icon {
+      width: 48px; height: 48px; flex: 0 0 48px;
+      border-radius: 0px; background: #ffe8d6; border: 3px solid var(--line);
+      display: grid; place-items: center; color: #8c4a27;
+      padding: 0; cursor: pointer; box-shadow: var(--shadow-sm);
+      transition: transform 0.08s steps(2), background 0.12s ease;
+    }
+    .title-icon:hover { background: #ffd8bc; }
+    .title-icon:active { transform: translate(2px, 2px); box-shadow: none; }
+    .title-icon.spinning svg { animation: spinSync 0.8s steps(8) infinite; }
+    @keyframes spinSync {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: 0.5px; text-shadow: 2px 2px 0px #edd8c5; }
+    button {
+      font-family: var(--font-zh);
+      padding: 9px 15px; border-radius: 0px; border: 2.5px solid var(--line);
+      background: #d8a47f; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.08s steps(2);
+    }
+    button:hover { background: #c58d66; }
+    button:active { transform: translate(2px, 2px); box-shadow: none; }
+    button.soft-btn {
+      padding: 6px 12px; font-size: 12px;
+      background: #fff2e8; color: #8c4a27; border: 2px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    button.soft-btn:hover { background: #ffe5d2; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      margin-bottom: 16px; min-width: 0; max-width: 100%;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; max-width: 100%; }
+    .pill {
+      padding: 7px 13px; border-radius: 0px; border: 2.5px solid var(--line);
+      background: var(--card); color: var(--ink); font-size: 13px; cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+    .pill.active {
+      background: var(--milk-tea); color: #fff; border-color: var(--line);
+      text-shadow: 1px 1px 0px var(--line);
+    }
+    select, input[type="search"] {
+      font-family: var(--font-zh);
+      padding: 8px 13px; border-radius: 0px; border: 2.5px solid var(--line);
+      background: var(--card); color: var(--ink); font-size: 14px; outline: none;
+      box-shadow: var(--shadow-sm); min-width: 0; max-width: 100%;
+    }
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px; margin-bottom: 16px; width: 100%;
+    }
+    .kpi {
+      background: var(--card); border: 3px solid var(--line); border-radius: 0px;
+      padding: 15px 18px; box-shadow: var(--shadow); min-width: 0; max-width: 100%;
+      position: relative;
+    }
+    .kpi::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: var(--milk-tea); border-bottom: 2px solid var(--line);
+    }
+    .kpi:nth-child(2)::before { background: var(--matcha); }
+    .kpi:nth-child(3)::before { background: var(--peach); }
+    .kpi:nth-child(4)::before { background: var(--taro); }
+    .kpi .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .kpi .val { font-size: 24px; font-weight: 800; margin-top: 6px; word-break: break-word; }
     .grid-2 {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
