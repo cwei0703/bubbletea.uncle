@@ -147,6 +147,9 @@
     .kpi:nth-child(4)::before { background: var(--taro); }
     .kpi .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .kpi .val { font-size: 24px; font-weight: 800; margin-top: 6px; word-break: break-word; }
+    .kpi-shop-val { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+    .kpi-shop-name { font-size: 18px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .kpi-shop-count { font-size: 13px; color: var(--muted); font-weight: 700; line-height: 1.2; }
     .grid-2 {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px; margin-bottom: 16px; width: 100%;
@@ -541,6 +544,7 @@
       select, input[type="search"] { width: 100%; max-width: 100%; min-width: 0; }
       .kpis { gap: 10px; width: 100%; }
       .kpi .val { font-size: 20px; }
+      .kpi-shop-name { font-size: 15px; }
       .card { padding: 14px; width: 100%; }
       .chart-box { height: 240px; }
       .heatmap-months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1259,7 +1263,7 @@
               </div>
             `;
           }).join('')
-        : `<div class="drink-empty">${esc(prevYear)}年同一天沒喝！</div>`;
+        : `<div class="drink-empty">${esc(prevYear)}年同一天沒喝</div>`;
 
       box.innerHTML = `
         <div class="compare-top">
@@ -1359,7 +1363,15 @@
       document.getElementById('kpiCount').textContent = `${rows.length} 杯`;
       document.getElementById('kpiSpend').textContent = `${totalSpend.toLocaleString()} 元`;
       document.getElementById('kpiAvg').textContent = `${rows.length ? Math.round(totalSpend / rows.length) : 0} 元`;
-      document.getElementById('kpiTopShop').textContent = topShops[0] ? `${topShops[0][0]} (${topShops[0][1]}次)` : '-';
+      const topShopEl = document.getElementById('kpiTopShop');
+      if (topShops[0]) {
+        const [shopName, shopCount] = topShops[0];
+        topShopEl.title = `${shopName}（${shopCount}次）`;
+        topShopEl.innerHTML = `<span class="kpi-shop-val"><span class="kpi-shop-name">${esc(shopName)}</span><span class="kpi-shop-count">${shopCount} 次</span></span>`;
+      } else {
+        topShopEl.title = '';
+        topShopEl.textContent = '-';
+      }
 
       renderHeatmap(rows);
       renderShopBubbles(topShops);
@@ -1670,13 +1682,13 @@
           const sigChanged = getRowsSignature(yearRows) !== prevSig;
 
           if (foundByKey || sigChanged) {
-            showToast('胖！');
+            showToast('胖！已與試算表對齊');
             return;
           }
         }
       }
 
-      showToast('已更新統計囉！');
+      showToast('已暫存畫面，尚未確認寫入試算表，請稍後下拉同步');
     }
 
     async function clearAppCachesAndReload() {
