@@ -1,4 +1,4762 @@
 {
+  "rows": [
+    {
+      "date": "1月1日",
+      "mdKey": "1/1",
+      "shop": "林三茶研所",
+      "item": "黃金烏龍拿鐵",
+      "sugar": "無糖",
+      "ice": "去冰",
+      "topping": "雙料",
+      "size": "L",
+      "price": "85",
+      "note": "",
+      "y2025Shop": "",
+      "y2025Item": "",
+      "y2025Sugar": "",
+      "y2025Ice": "",
+      "y2025Topping": "",
+      "y2025Size": "",
+      "y2025Price": ""
+    }
+  ],
+  "year2025ByDate": {
+    "1/1": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "1/2": [
+      {
+        "shop": "得正",
+        "item": "輕烏龍鮮奶",
+        "sugar": "微微糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "1/3": [
+      {
+        "shop": "老賴茶棧",
+        "item": "四季春茶",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "1/4": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥拿鐵",
+        "sugar": "微微糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "1/5": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥拿鐵",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "麻粿",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "1/6": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "1/7": [
+      {
+        "shop": "樺達奶茶",
+        "item": "樺達奶茶",
+        "sugar": "三分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "1/8": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "參杯",
+        "item": "金萱烏龍鮮奶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "1/9": [
+      {
+        "shop": "天仁茗茶",
+        "item": "913珍珠拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$110",
+        "note": ""
+      }
+    ],
+    "1/10": [
+      {
+        "shop": "大茗",
+        "item": "油切蕎麥",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "1/12": [
+      {
+        "shop": "清原",
+        "item": "鮮奶綠",
+        "sugar": "二分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "1/14": [
+      {
+        "shop": "林三茶研所",
+        "item": "四季青拿鐵",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "珍珠/粉角",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "茶詠春",
+        "item": "烏龍鮮奶",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "1/15": [
+      {
+        "shop": "林三茶研所",
+        "item": "大麥拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "粉角",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$100",
+        "note": ""
+      }
+    ],
+    "1/16": [
+      {
+        "shop": "天仁茗茶",
+        "item": "香橙綠茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "1/17": [
+      {
+        "shop": "50嵐",
+        "item": "波霸紅茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "1/18": [
+      {
+        "shop": "清心福全",
+        "item": "隱藏版",
+        "sugar": "半蜜",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "1/20": [
+      {
+        "shop": "茶聚",
+        "item": "沐蘭鮮奶紅",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "1/21": [
+      {
+        "shop": "上宇林",
+        "item": "紅龍鮮奶茶",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "太極",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "1/22": [
+      {
+        "shop": "茶詠春",
+        "item": "蕎茶大麥",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "1/24": [
+      {
+        "shop": "麻古茶坊",
+        "item": "百香雙Q果",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "十盛",
+        "item": "極濃鍋煮",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "琥珀珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "1/25": [
+      {
+        "shop": "萬波",
+        "item": "麥仔冬瓜露",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "1/26": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "1/30": [
+      {
+        "shop": "DING TEA",
+        "item": "Bubble Milk Tea",
+        "sugar": "1/2 DUONG",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "85000 越南盾",
+        "note": "越南盾"
+      }
+    ],
+    "1/31": [
+      {
+        "shop": "先喝道",
+        "item": "金杯烏瓦拿鐵",
+        "sugar": "微微糖",
+        "ice": "溫",
+        "topping": "蜜香珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "2/2": [
+      {
+        "shop": "萬波",
+        "item": "麥仔那提",
+        "sugar": "微微糖",
+        "ice": "溫",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "2/3": [
+      {
+        "shop": "得正",
+        "item": "烘吉奶茶",
+        "sugar": "微微糖",
+        "ice": "溫",
+        "topping": "黃金珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "2/4": [
+      {
+        "shop": "參杯",
+        "item": "33烏龍鮮奶",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "赤丸珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "2/5": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥茶",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "蜜香珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "蘋果玉露青",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$69",
+        "note": ""
+      }
+    ],
+    "2/7": [
+      {
+        "shop": "参杯",
+        "item": "麥",
+        "sugar": "一分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "2/8": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "2/10": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "2/11": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "2/12": [
+      {
+        "shop": "林三茶研所",
+        "item": "大麥拿鐵",
+        "sugar": "一分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "2/13": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "2/14": [
+      {
+        "shop": "大茗",
+        "item": "蘋果玉露青",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$69",
+        "note": ""
+      }
+    ],
+    "2/15": [
+      {
+        "shop": "先喝道",
+        "item": "金杯烏瓦拿鐵",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "珍珠+麻粿",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "2/16": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸青茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$30",
+        "note": ""
+      }
+    ],
+    "2/17": [
+      {
+        "shop": "大茗",
+        "item": "百香翡翠青",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "2/19": [
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "2/20": [
+      {
+        "shop": "参杯",
+        "item": "香橙綠茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "赤丸",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "七奈竹",
+        "item": "古早豆漿奶茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "2/21": [
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "蘋果玉露青",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$69",
+        "note": ""
+      }
+    ],
+    "2/24": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "2/25": [
+      {
+        "shop": "林三茶研所",
+        "item": "烏龍拿鐵",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "2/26": [
+      {
+        "shop": "林三茶研所",
+        "item": "四季春茶",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      },
+      {
+        "shop": "得正",
+        "item": "香橙春烏龍",
+        "sugar": "微微糖",
+        "ice": "常溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "2/27": [
+      {
+        "shop": "COMEBUY",
+        "item": "海神",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "2/28": [
+      {
+        "shop": "三分春色",
+        "item": "焙茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "常溫",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "3/3": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/5": [
+      {
+        "shop": "有飲",
+        "item": "宇治濃抹茶拿鐵",
+        "sugar": "微糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "3/6": [
+      {
+        "shop": "UG",
+        "item": "三窨十五茉/UG奶茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "茶凍",
+        "size": "L",
+        "price": "NT$108",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "檸檬桂花青",
+        "sugar": "微糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "3/7": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙榖麥拿鐵",
+        "sugar": "微糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/8": [
+      {
+        "shop": "萬波",
+        "item": "麥仔冬瓜露",
+        "sugar": "固定甜度",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "3/9": [
+      {
+        "shop": "我家休閒站",
+        "item": "綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "3/10": [
+      {
+        "shop": "參杯",
+        "item": "柳橙綠茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/11": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "得正",
+        "item": "香橙春烏龍",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "3/12": [
+      {
+        "shop": "珍煮丹",
+        "item": "百香雙響",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸紅茶拿鐵",
+        "sugar": "微糖",
+        "ice": "微冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "3/14": [
+      {
+        "shop": "天仁茗茶",
+        "item": "鮮奶綠",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "3/17": [
+      {
+        "shop": "上宇林",
+        "item": "美人鮮奶茶",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "3/18": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥茶",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "蜜香珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/19": [
+      {
+        "shop": "UG",
+        "item": "三窨十五茉/UG奶茶",
+        "sugar": "微微糖",
+        "ice": "熱",
+        "topping": "燕麥",
+        "size": "L",
+        "price": "NT$108",
+        "note": ""
+      }
+    ],
+    "3/20": [
+      {
+        "shop": "UG",
+        "item": "三窨十五茉",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$58",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "3/21": [
+      {
+        "shop": "龜記",
+        "item": "極品鮮乳茶",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/22": [
+      {
+        "shop": "春水堂",
+        "item": "蕎麥四季春",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "八曜和茶",
+        "item": "柚香覺醒307",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$77",
+        "note": ""
+      }
+    ],
+    "3/23": [
+      {
+        "shop": "小雅",
+        "item": "芋頭西米露牛奶",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "3/24": [
+      {
+        "shop": "特好喝",
+        "item": "茶王歐提",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/25": [
+      {
+        "shop": "林三茶研所",
+        "item": "四季青拿鐵",
+        "sugar": "1分糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "ug",
+        "item": "青檸桂蜜",
+        "sugar": "微糖",
+        "ice": "微冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/26": [
+      {
+        "shop": "迷客夏",
+        "item": "香柚綠茶",
+        "sugar": "1分糖",
+        "ice": "去冰",
+        "topping": "珍珠/脆波波球",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "3/30": [
+      {
+        "shop": "先喝道",
+        "item": "莊園紅茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "3/31": [
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "4/1": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "4/2": [
+      {
+        "shop": "龜記",
+        "item": "豆漿紅茶",
+        "sugar": "1分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      }
+    ],
+    "4/3": [
+      {
+        "shop": "鮮芋仙",
+        "item": "小葉拿鐵",
+        "sugar": "半糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "4/4": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "4/5": [
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "4/7": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$100",
+        "note": ""
+      }
+    ],
+    "4/8": [
+      {
+        "shop": "瀚漟",
+        "item": "抹茶開心果奶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "4/9": [
+      {
+        "shop": "得正",
+        "item": "香橙春烏龍",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "4/10": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠+麻粿",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "可不可熟成紅茶",
+        "item": "胭脂拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$79",
+        "note": ""
+      }
+    ],
+    "4/11": [
+      {
+        "shop": "得正",
+        "item": "白毫烏龍",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      }
+    ],
+    "4/12": [
+      {
+        "shop": "清心福全",
+        "item": "隱藏版",
+        "sugar": "半糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "4/14": [
+      {
+        "shop": "迷克夏",
+        "item": "香柚綠茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "4/15": [
+      {
+        "shop": "一沐日",
+        "item": "蕎麥鮮奶茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "草仔粿",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "4/16": [
+      {
+        "shop": "上宇林",
+        "item": "紅龍鮮奶茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "太極",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "4/17": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "4/18": [
+      {
+        "shop": "UG",
+        "item": "葡柚十五茉",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      },
+      {
+        "shop": "青嵐茶飲",
+        "item": "京都焙茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "4/19": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠913茶王拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$110",
+        "note": ""
+      }
+    ],
+    "4/21": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "4/22": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "4/23": [
+      {
+        "shop": "茶聚",
+        "item": "沐蘭鮮奶紅",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$20",
+        "note": ""
+      }
+    ],
+    "4/25": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠+麻粿",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "4/26": [
+      {
+        "shop": "COMEBUY",
+        "item": "金萱拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "4/27": [
+      {
+        "shop": "杜芳子",
+        "item": "麥茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$35",
+        "note": ""
+      }
+    ],
+    "4/28": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "4/29": [
+      {
+        "shop": "迷克夏",
+        "item": "香柚綠茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "4/30": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "曼光蘋紅",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "5/1": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠新奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "5/2": [
+      {
+        "shop": "先喝道",
+        "item": "英式水果茶",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "麻粿",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "5/3": [
+      {
+        "shop": "双妃奶茶",
+        "item": "長春奶茶",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "5/4": [
+      {
+        "shop": "萬波",
+        "item": "蘭葉那堤",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "5/10": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "5/12": [
+      {
+        "shop": "上宇林",
+        "item": "太極鮮奶茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "琥珀珍珠拿鐵",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "5/13": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "5/14": [
+      {
+        "shop": "三砌茶",
+        "item": "曼光蘋紅",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "5/15": [
+      {
+        "shop": "林三茶研所",
+        "item": "烏龍鮮奶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "5/16": [
+      {
+        "shop": "三砌茶",
+        "item": "曼光蘋紅",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "5/19": [
+      {
+        "shop": "迷客夏",
+        "item": "香柚綠茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "5/20": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "5/21": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "5/22": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "5/23": [
+      {
+        "shop": "小茶齋",
+        "item": "桂花青茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$72",
+        "note": ""
+      }
+    ],
+    "5/24": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "5/25": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "5/26": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥拿鐵",
+        "sugar": "微微糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$72",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "5/27": [
+      {
+        "shop": "一點茶飲",
+        "item": "桂花青茶",
+        "sugar": "有糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "5/28": [
+      {
+        "shop": "三砌茶",
+        "item": "37茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "5/29": [
+      {
+        "shop": "三砌茶",
+        "item": "橙香冰綠",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "5/30": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "5/31": [
+      {
+        "shop": "坪林手",
+        "item": "金萱",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "6/1": [
+      {
+        "shop": "山焙",
+        "item": "金烏拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "6/2": [
+      {
+        "shop": "天仁茗茶",
+        "item": "913茶王",
+        "sugar": "無糖",
+        "ice": "常溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "6/3": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "6/4": [
+      {
+        "shop": "迷客夏",
+        "item": "玄米抹茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      },
+      {
+        "shop": "可不可熟成紅茶",
+        "item": "白玉奶茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "6/5": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "6/6": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠+麻粿",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "迷客夏",
+        "item": "台味可樂拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "6/7": [
+      {
+        "shop": "茶湯會",
+        "item": "焙茶拿鐵珍珠",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "八曜和茶",
+        "item": "和風307",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "6/8": [
+      {
+        "shop": "紳士亭茶飲",
+        "item": "鮮榨柳橙綠",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "6/9": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "6/10": [
+      {
+        "shop": "三砌茶",
+        "item": "橙香冰綠",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "6/11": [
+      {
+        "shop": "五桐號",
+        "item": "柚香荔枝凍飲",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸奶綠",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      }
+    ],
+    "6/12": [
+      {
+        "shop": "大茗",
+        "item": "鐵觀音拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸青",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      }
+    ],
+    "6/13": [
+      {
+        "shop": "UG",
+        "item": "三窨十五茉/牧場直送",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "6/14": [
+      {
+        "shop": "山焙",
+        "item": "金烏拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "6/15": [
+      {
+        "shop": "清原",
+        "item": "紫芋波波沙",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "6/17": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "6/18": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "6/19": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "鐵觀音拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "6/20": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "37茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "6/21": [
+      {
+        "shop": "茶湯會",
+        "item": "鐵觀音鮮奶茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "6/22": [
+      {
+        "shop": "萬波",
+        "item": "蘭葉那堤",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "6/23": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "6/24": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "蜜香珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "檸檬春烏龍",
+        "sugar": "一分糖",
+        "ice": "小碎冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "6/25": [
+      {
+        "shop": "天仁茗茶",
+        "item": "香橙綠茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$86",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "6/26": [
+      {
+        "shop": "大茗",
+        "item": "檸檬桂花青茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$69",
+        "note": ""
+      },
+      {
+        "shop": "青嵐茶飲",
+        "item": "極品青嵐茶王",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "NT$30",
+        "note": ""
+      }
+    ],
+    "6/27": [
+      {
+        "shop": "50嵐",
+        "item": "波霸青",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "6/28": [
+      {
+        "shop": "抿茶",
+        "item": "手炒焦糖金賞鮮奶茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": "微糖有一點甜，但最低又只能點微糖。喝起來還不錯，有點像有飲的椪糖，但比他好喝一百萬倍"
+      }
+    ],
+    "6/29": [
+      {
+        "shop": "林三茶研所",
+        "item": "黃金烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "雙料",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "6/30": [
+      {
+        "shop": "上宇林",
+        "item": "太極鮮奶茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "杜芳子",
+        "item": "桂花蜜烏龍",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "寒天",
+        "size": "L",
+        "price": "NT$70",
+        "note": "睡不著"
+      }
+    ],
+    "7/2": [
+      {
+        "shop": "珍煮丹",
+        "item": "西瓜烏龍",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": "一分糖太甜，烏龍跟西瓜汁不太搭，喝起來不清爽"
+      },
+      {
+        "shop": "comebuy",
+        "item": "嗨神",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      }
+    ],
+    "7/3": [
+      {
+        "shop": "一沐日",
+        "item": "蕎麥鮮奶茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "7/4": [
+      {
+        "shop": "得正",
+        "item": "烘吉鮮奶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "7/5": [
+      {
+        "shop": "坪林手",
+        "item": "包種茶",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "樺達三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "7/6": [
+      {
+        "shop": "山焙",
+        "item": "金烏拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "7/7": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "7/8": [
+      {
+        "shop": "參杯",
+        "item": "熟韻紅茶鮮奶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "赤丸",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "山焙",
+        "item": "黑烏拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "7/9": [
+      {
+        "shop": "珍煮丹",
+        "item": "黑糖珍珠鮮奶",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "7/11": [
+      {
+        "shop": "不夜侯製茶所",
+        "item": "U503鮮乳茶",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "7/12": [
+      {
+        "shop": "黑泷堂",
+        "item": "紅茶拿鐵",
+        "sugar": "微糖",
+        "ice": "微冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "7/16": [
+      {
+        "shop": "得正",
+        "item": "香橙春烏龍",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "黃金珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "得正",
+        "item": "紅茶鮮奶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "7/17": [
+      {
+        "shop": "山焙",
+        "item": "金烏拿鐵",
+        "sugar": "一分糖",
+        "ice": "小碎冰",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "7/18": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "7/26": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "7/27": [
+      {
+        "shop": "不夜侯",
+        "item": "503鮮乳茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "7/28": [
+      {
+        "shop": "三砌茶",
+        "item": "37茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "7/29": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "7/30": [
+      {
+        "shop": "三砌茶",
+        "item": "紅柚翡翠",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$78",
+        "note": ""
+      }
+    ],
+    "7/31": [
+      {
+        "shop": "迷客夏",
+        "item": "珍珠大正紅茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/1": [
+      {
+        "shop": "先喝道",
+        "item": "輕焙穀麥茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "蜜香珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "山焙",
+        "item": "金烏西瓜",
+        "sugar": "",
+        "ice": "固定",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": "比珍煮丹西瓜味在少一點，但比較喝得出茶香"
+      }
+    ],
+    "8/2": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/4": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "8/5": [
+      {
+        "shop": "天仁茗茶",
+        "item": "冰913珍珠拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$110",
+        "note": ""
+      }
+    ],
+    "8/7": [
+      {
+        "shop": "三砌茶",
+        "item": "37茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "小碎冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/8": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/9": [
+      {
+        "shop": "上宇林",
+        "item": "太極鮮奶茶",
+        "sugar": "不加糖",
+        "ice": "碎冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "8/10": [
+      {
+        "shop": "大茗",
+        "item": "酪梨奶蓋紅玉",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "8/11": [
+      {
+        "shop": "青山",
+        "item": "夏青",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "37茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/12": [
+      {
+        "shop": "樺達奶茶",
+        "item": "樺達奶茶三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/13": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "8/15": [
+      {
+        "shop": "山焙",
+        "item": "金烏拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "8/16": [
+      {
+        "shop": "季緣",
+        "item": "東方美人鮮奶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "烏龍茶凍",
+        "size": "L",
+        "price": "NT$85",
+        "note": "奶水，好空虛"
+      }
+    ],
+    "8/17": [
+      {
+        "shop": "清原",
+        "item": "濃芋珍珠鮮奶",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "8/18": [
+      {
+        "shop": "迷客夏",
+        "item": "香柚綠茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "8/19": [
+      {
+        "shop": "上宇林",
+        "item": "太極鮮奶茶",
+        "sugar": "二分糖",
+        "ice": "完全去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$89",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "8/20": [
+      {
+        "shop": "三砌茶",
+        "item": "37茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "8/21": [
+      {
+        "shop": "五桐號",
+        "item": "茉莉抹茶奶霜",
+        "sugar": "無糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$89",
+        "note": ""
+      }
+    ],
+    "8/22": [
+      {
+        "shop": "50嵐",
+        "item": "重焙烏龍拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/24": [
+      {
+        "shop": "五桐號",
+        "item": "珍珠濃煮拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "8/25": [
+      {
+        "shop": "ug",
+        "item": "三音十五茉/鮮奶茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸青",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "M",
+        "price": "NT$30",
+        "note": ""
+      }
+    ],
+    "8/26": [
+      {
+        "shop": "拾玖茶屋",
+        "item": "靜岡抹茶生乳",
+        "sugar": "減醣",
+        "ice": "固定冰量",
+        "topping": "黃金珍珠",
+        "size": "L",
+        "price": "NT$107",
+        "note": ""
+      },
+      {
+        "shop": "發發",
+        "item": "青青芭樂優格",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$95",
+        "note": "蠻好喝的"
+      }
+    ],
+    "8/28": [
+      {
+        "shop": "烏弄",
+        "item": "桑椹鮮奶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "重焙烏龍拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "8/29": [
+      {
+        "shop": "三砌茶",
+        "item": "37茶王",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "蕎麥凍",
+        "size": "L",
+        "price": "NT$42",
+        "note": ""
+      }
+    ],
+    "8/30": [
+      {
+        "shop": "萬波",
+        "item": "蜂蜜金萱",
+        "sugar": "半糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "8/31": [
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "9/1": [
+      {
+        "shop": "山焙",
+        "item": "金烏歐蕾",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "9/2": [
+      {
+        "shop": "萬波",
+        "item": "白柚金萱",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "9/4": [
+      {
+        "shop": "老賴茶棧",
+        "item": "豆香紅茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": "為了善逸"
+      }
+    ],
+    "9/5": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "9/6": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$95",
+        "note": ""
+      }
+    ],
+    "9/7": [
+      {
+        "shop": "黑波堂",
+        "item": "紅茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$0",
+        "note": "冰店的珍珠，太軟"
+      }
+    ],
+    "9/8": [
+      {
+        "shop": "50嵐",
+        "item": "波霸重焙烏龍拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "大苑子",
+        "item": "百變火龍冰沙",
+        "sugar": "7分糖",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "9/9": [
+      {
+        "shop": "大茗",
+        "item": "檸檬桂花青",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "9/10": [
+      {
+        "shop": "滿上",
+        "item": "白玉珍珠紅茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "9/11": [
+      {
+        "shop": "50嵐",
+        "item": "波霸青茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "9/12": [
+      {
+        "shop": "迷客夏",
+        "item": "珍珠大正紅茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "迷客夏",
+        "item": "柳丁青茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "9/13": [
+      {
+        "shop": "青山",
+        "item": "夏青那堤",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "琥珀珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "9/15": [
+      {
+        "shop": "上宇林",
+        "item": "太極鮮奶茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$100",
+        "note": ""
+      },
+      {
+        "shop": "老賴茶棧",
+        "item": "豆香紅茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": "不挑杯還是31"
+      }
+    ],
+    "9/16": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "9/17": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      },
+      {
+        "shop": "老賴茶棧",
+        "item": "豆香紅茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": "不挑杯還是31"
+      }
+    ],
+    "9/18": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "9/19": [
+      {
+        "shop": "不夜侯",
+        "item": "503鮮乳茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "9/20": [
+      {
+        "shop": "天仁茗茶",
+        "item": "極上抹茶脆珠冰沙",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": "中杯，把珍珠打碎進去，喝完有點冷有點飽"
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "樺達三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "9/21": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "9/22": [
+      {
+        "shop": "三砌茶",
+        "item": "丰樂多綠",
+        "sugar": "無糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": "很水ㄉ多多綠"
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "9/23": [
+      {
+        "shop": "樺達奶茶",
+        "item": "普洱奶茶",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": "超苦"
+      }
+    ],
+    "9/24": [
+      {
+        "shop": "青山",
+        "item": "夏青那堤",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "蕎麥珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "日出茶太",
+        "item": "抹茶拿鐵",
+        "sugar": "三分甜",
+        "ice": "微冰",
+        "topping": "黑珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": "非常之水，粉難ㄏ"
+      }
+    ],
+    "9/25": [
+      {
+        "shop": "三砌茶",
+        "item": "青梅8冰綠",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$105",
+        "note": ""
+      }
+    ],
+    "9/26": [
+      {
+        "shop": "先喝道",
+        "item": "糯烏龍",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "蜜香珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸青",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "9/27": [
+      {
+        "shop": "清原",
+        "item": "濃芋珍珠純鮮奶",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "9/28": [
+      {
+        "shop": "不夜侯",
+        "item": "青森二七仔",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": "下次可以喝喝看無糖"
+      }
+    ],
+    "9/30": [
+      {
+        "shop": "參杯",
+        "item": "抹茶鮮奶",
+        "sugar": "1分糖",
+        "ice": "去冰",
+        "topping": "赤丸珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "10/1": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "全糖",
+        "ice": "微冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/2": [
+      {
+        "shop": "三砌茶",
+        "item": "橙香冰綠",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸麵茶紅茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "10/8": [
+      {
+        "shop": "日出茶太",
+        "item": "熟成厚茶拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "10/9": [
+      {
+        "shop": "甘淋良茶",
+        "item": "柳橙3號茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "參杯",
+        "item": "冬瓜檸檬",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$40",
+        "note": ""
+      }
+    ],
+    "10/10": [
+      {
+        "shop": "迷客夏",
+        "item": "香柚綠茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "10/11": [
+      {
+        "shop": "八曜和茶",
+        "item": "柚香覺醒307",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "蜜漬白玉丸",
+        "size": "L",
+        "price": "NT$77",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸青",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "10/12": [
+      {
+        "shop": "山焙",
+        "item": "金烏西瓜",
+        "sugar": "",
+        "ice": "固定",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "10/13": [
+      {
+        "shop": "龜記",
+        "item": "豆漿紅茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "荔枝烏龍",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "10/14": [
+      {
+        "shop": "忘記了",
+        "item": "",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸麵茶紅茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "10/15": [
+      {
+        "shop": "天仁茗茶",
+        "item": "極上抹茶脆珠冰沙",
+        "sugar": "",
+        "ice": "",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      },
+      {
+        "shop": "三砌茶",
+        "item": "37茶王拿鐵",
+        "sugar": "一分糖",
+        "ice": "小碎冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/16": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "10/17": [
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/18": [
+      {
+        "shop": "comebuy",
+        "item": "海神奶茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/19": [
+      {
+        "shop": "得正",
+        "item": "香橙春烏龍",
+        "sugar": "微微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "10/20": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "10/21": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/22": [
+      {
+        "shop": "得正",
+        "item": "春烏龍",
+        "sugar": "微微糖",
+        "ice": "熱",
+        "topping": "黃金珍珠",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      },
+      {
+        "shop": "五桐號",
+        "item": "豆豆紅",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "10/23": [
+      {
+        "shop": "谷得好好",
+        "item": "珍珠茶那提",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/24": [
+      {
+        "shop": "清原",
+        "item": "紅茶鮮奶",
+        "sugar": "一分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "10/25": [
+      {
+        "shop": "不夜侯",
+        "item": "青森二七仔",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸青茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "10/27": [
+      {
+        "shop": "50嵐",
+        "item": "波霸青茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/28": [
+      {
+        "shop": "谷得好好",
+        "item": "紅萱紅茶",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      }
+    ],
+    "10/29": [
+      {
+        "shop": "UG",
+        "item": "三窨十五茉/UG奶茶",
+        "sugar": "1分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "comebuy",
+        "item": "嗨神奶茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/30": [
+      {
+        "shop": "大茗",
+        "item": "鐵觀音拿鐵",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "10/31": [
+      {
+        "shop": "晴喜摘",
+        "item": "蒔花鮮奶茶",
+        "sugar": "2分糖",
+        "ice": "去冰",
+        "topping": "白珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "913茶王",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      }
+    ],
+    "11/1": [
+      {
+        "shop": "青山",
+        "item": "水梨春青",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "琥珀珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": "蠻好喝的，很清爽"
+      },
+      {
+        "shop": "山焙",
+        "item": "金烏拿鐵",
+        "sugar": "一分糖",
+        "ice": "完全去冰",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "11/2": [
+      {
+        "shop": "天仁茗茶",
+        "item": "菊葉珍珠奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$60",
+        "note": "第二杯半價，超級難喝"
+      }
+    ],
+    "11/3": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/4": [
+      {
+        "shop": "得正",
+        "item": "春烏龍",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "黃金珍珠",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/5": [
+      {
+        "shop": "谷得好好",
+        "item": "珍珠茶那提",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$70",
+        "note": ""
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/6": [
+      {
+        "shop": "麻古茶坊",
+        "item": "紅萱烏龍",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      }
+    ],
+    "11/7": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/8": [
+      {
+        "shop": "林三茶研所",
+        "item": "黃金烏龍拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "雙料",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "11/9": [
+      {
+        "shop": "天仁茗茶",
+        "item": "913茶王拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$68",
+        "note": "第二杯半價"
+      }
+    ],
+    "11/10": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/11": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "11/12": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/13": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "11/14": [
+      {
+        "shop": "龜記",
+        "item": "豆漿紅茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$0",
+        "note": "科長請客"
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "M",
+        "price": "NT$60",
+        "note": ""
+      },
+      {
+        "shop": "comebuy",
+        "item": "金萱拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/15": [
+      {
+        "shop": "天仁茗茶",
+        "item": "香橙綠茶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$100",
+        "note": ""
+      }
+    ],
+    "11/16": [
+      {
+        "shop": "一沐日",
+        "item": "黃金蕎麥拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "清心福全",
+        "item": "珍珠鮮奶茶",
+        "sugar": "微糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/17": [
+      {
+        "shop": "50嵐",
+        "item": "波霸青",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "M",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/18": [
+      {
+        "shop": "迷客夏",
+        "item": "靜岡焙焙鮮奶",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$100",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "11/19": [
+      {
+        "shop": "谷得好好",
+        "item": "紅玉茶那提",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/20": [
+      {
+        "shop": "50嵐",
+        "item": "阿華田拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "11/21": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "comebuy",
+        "item": "金萱拿鐵",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/22": [
+      {
+        "shop": "八曜和茶",
+        "item": "茉妃505",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "蜜漬白玉丸",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "11/23": [
+      {
+        "shop": "清原",
+        "item": "四季青茶",
+        "sugar": "一分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "11/24": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/25": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "嫩仙草",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸四季拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/26": [
+      {
+        "shop": "晴喜摘",
+        "item": "日照東片",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "白珍珠",
+        "size": "M",
+        "price": "NT$35",
+        "note": ""
+      }
+    ],
+    "11/27": [
+      {
+        "shop": "麻古茶坊",
+        "item": "紅萱烏龍",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$55",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸四季拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/28": [
+      {
+        "shop": "再睡5分鐘",
+        "item": "四季金萱",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      }
+    ],
+    "11/29": [
+      {
+        "shop": "烏弄",
+        "item": "民間鄉冬片仔",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "杏仁凍",
+        "size": "L",
+        "price": "NT$45",
+        "note": ""
+      },
+      {
+        "shop": "清心福全",
+        "item": "隱藏版",
+        "sugar": "半糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "11/30": [
+      {
+        "shop": "清原",
+        "item": "鮮奶紅茶(青茶)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "12/1": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      },
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "12/2": [
+      {
+        "shop": "麻古茶坊",
+        "item": "粉粿橙香紅萱",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/3": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/4": [
+      {
+        "shop": "麻古茶坊",
+        "item": "波霸紅茶拿鐵",
+        "sugar": "無糖",
+        "ice": "溫熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/5": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/6": [
+      {
+        "shop": "清心福全",
+        "item": "原鄉四季",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "12/7": [
+      {
+        "shop": "50嵐",
+        "item": "麵茶四季拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "12/8": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": "點數折450點"
+      }
+    ],
+    "12/9": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "12/10": [
+      {
+        "shop": "CoCo",
+        "item": "小湯圓奶茶",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "12/11": [
+      {
+        "shop": "50嵐",
+        "item": "波霸青",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      },
+      {
+        "shop": "樺達奶茶",
+        "item": "三分甜",
+        "sugar": "熱",
+        "ice": "",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/12": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": "點數折450點"
+      },
+      {
+        "shop": "50嵐",
+        "item": "珍珠綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "M",
+        "price": "NT$60",
+        "note": ""
+      }
+    ],
+    "12/13": [
+      {
+        "shop": "ODD ONE OUT",
+        "item": "五窨茉莉鮮奶茶",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$100",
+        "note": "很普"
+      },
+      {
+        "shop": "山焙",
+        "item": "金烏拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "白玉",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/14": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/15": [
+      {
+        "shop": "谷得好好",
+        "item": "紅玉蕎麥絲那堤",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$80",
+        "note": ""
+      }
+    ],
+    "12/16": [
+      {
+        "shop": "50嵐",
+        "item": "四季奶青瑪奇朵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "波霸",
+        "size": "L",
+        "price": "NT$75",
+        "note": "喝一般四季拿鐵就好"
+      },
+      {
+        "shop": "晴喜摘",
+        "item": "獅子紅茶鮮奶茶",
+        "sugar": "二分糖",
+        "ice": "微冰",
+        "topping": "白珍珠",
+        "size": "L",
+        "price": "NT$85",
+        "note": ""
+      }
+    ],
+    "12/17": [
+      {
+        "shop": "大茗",
+        "item": "熟成油切蕎麥(無咖啡因)",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "波霸珍珠",
+        "size": "L",
+        "price": "NT$50",
+        "note": ""
+      }
+    ],
+    "12/19": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/20": [
+      {
+        "shop": "清原",
+        "item": "紅茶鮮奶",
+        "sugar": "一分糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      },
+      {
+        "shop": "天仁茗茶",
+        "item": "913珍珠拿鐵",
+        "sugar": "",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$110",
+        "note": ""
+      }
+    ],
+    "12/21": [
+      {
+        "shop": "不夜侯",
+        "item": "大村葡萄紅",
+        "sugar": "無糖",
+        "ice": "完全去冰",
+        "topping": "白玉珍珠",
+        "size": "L",
+        "price": "NT$0",
+        "note": ""
+      }
+    ],
+    "12/22": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "M",
+        "price": "NT$60",
+        "note": ""
+      },
+      {
+        "shop": "COMEBUY",
+        "item": "玫瑰普洱奶茶",
+        "sugar": "微糖",
+        "ice": "熱",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/23": [
+      {
+        "shop": "COMEBUY",
+        "item": "玫瑰普洱拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "珍珠",
+        "size": "L",
+        "price": "NT$80",
+        "note": "難喝"
+      }
+    ],
+    "12/24": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/26": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$45",
+        "note": "點數折450點"
+      }
+    ],
+    "12/27": [
+      {
+        "shop": "巃蕪",
+        "item": "龍焙神奶",
+        "sugar": "一分糖",
+        "ice": "溫",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": "還不錯ㄏ"
+      }
+    ],
+    "12/28": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠913茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$110",
+        "note": ""
+      }
+    ],
+    "12/29": [
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ],
+    "12/30": [
+      {
+        "shop": "谷得好好",
+        "item": "珍珠茶那提",
+        "sugar": "一分糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "M",
+        "price": "NT$60",
+        "note": ""
+      },
+      {
+        "shop": "COMEBUY",
+        "item": "玫瑰普洱奶茶",
+        "sugar": "微糖",
+        "ice": "熱",
+        "topping": "",
+        "size": "L",
+        "price": "NT$65",
+        "note": ""
+      }
+    ],
+    "12/31": [
+      {
+        "shop": "天仁茗茶",
+        "item": "珍珠鮮奶綠",
+        "sugar": "無糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$90",
+        "note": ""
+      },
+      {
+        "shop": "50嵐",
+        "item": "波霸綠茶拿鐵",
+        "sugar": "微糖",
+        "ice": "去冰",
+        "topping": "",
+        "size": "L",
+        "price": "NT$75",
+        "note": ""
+      }
+    ]
+  },
+  "threadsPhotosByDate": {},
   "activeYear": "2027",
   "years": [
     "2027",
@@ -24186,4800 +28944,42 @@
       ]
     }
   },
-  "rows": [
-    {
-      "date": "1月1日",
-      "mdKey": "1/1",
-      "shop": "林三茶研所",
-      "item": "黃金烏龍拿鐵",
-      "sugar": "無糖",
-      "ice": "去冰",
-      "topping": "雙料",
-      "size": "L",
-      "price": "85",
-      "note": "",
-      "y2025Shop": "",
-      "y2025Item": "",
-      "y2025Sugar": "",
-      "y2025Ice": "",
-      "y2025Topping": "",
-      "y2025Size": "",
-      "y2025Price": ""
-    }
-  ],
-  "year2025ByDate": {
-    "1/1": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "1/2": [
-      {
-        "shop": "得正",
-        "item": "輕烏龍鮮奶",
-        "sugar": "微微糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "1/3": [
-      {
-        "shop": "老賴茶棧",
-        "item": "四季春茶",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "1/4": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥拿鐵",
-        "sugar": "微微糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "1/5": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥拿鐵",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "麻粿",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "1/6": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "1/7": [
-      {
-        "shop": "樺達奶茶",
-        "item": "樺達奶茶",
-        "sugar": "三分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "1/8": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "參杯",
-        "item": "金萱烏龍鮮奶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "1/9": [
-      {
-        "shop": "天仁茗茶",
-        "item": "913珍珠拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$110",
-        "note": ""
-      }
-    ],
-    "1/10": [
-      {
-        "shop": "大茗",
-        "item": "油切蕎麥",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "1/12": [
-      {
-        "shop": "清原",
-        "item": "鮮奶綠",
-        "sugar": "二分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "1/14": [
-      {
-        "shop": "林三茶研所",
-        "item": "四季青拿鐵",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "珍珠/粉角",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "茶詠春",
-        "item": "烏龍鮮奶",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "1/15": [
-      {
-        "shop": "林三茶研所",
-        "item": "大麥拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "粉角",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$100",
-        "note": ""
-      }
-    ],
-    "1/16": [
-      {
-        "shop": "天仁茗茶",
-        "item": "香橙綠茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "1/17": [
-      {
-        "shop": "50嵐",
-        "item": "波霸紅茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "1/18": [
-      {
-        "shop": "清心福全",
-        "item": "隱藏版",
-        "sugar": "半蜜",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "1/20": [
-      {
-        "shop": "茶聚",
-        "item": "沐蘭鮮奶紅",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "1/21": [
-      {
-        "shop": "上宇林",
-        "item": "紅龍鮮奶茶",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "太極",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "1/22": [
-      {
-        "shop": "茶詠春",
-        "item": "蕎茶大麥",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "1/24": [
-      {
-        "shop": "麻古茶坊",
-        "item": "百香雙Q果",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "十盛",
-        "item": "極濃鍋煮",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "琥珀珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "1/25": [
-      {
-        "shop": "萬波",
-        "item": "麥仔冬瓜露",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "1/26": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "1/30": [
-      {
-        "shop": "DING TEA",
-        "item": "Bubble Milk Tea",
-        "sugar": "1/2 DUONG",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "85000 越南盾",
-        "note": "越南盾"
-      }
-    ],
-    "1/31": [
-      {
-        "shop": "先喝道",
-        "item": "金杯烏瓦拿鐵",
-        "sugar": "微微糖",
-        "ice": "溫",
-        "topping": "蜜香珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "2/2": [
-      {
-        "shop": "萬波",
-        "item": "麥仔那提",
-        "sugar": "微微糖",
-        "ice": "溫",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "2/3": [
-      {
-        "shop": "得正",
-        "item": "烘吉奶茶",
-        "sugar": "微微糖",
-        "ice": "溫",
-        "topping": "黃金珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "2/4": [
-      {
-        "shop": "參杯",
-        "item": "33烏龍鮮奶",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "赤丸珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "2/5": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥茶",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "蜜香珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "蘋果玉露青",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$69",
-        "note": ""
-      }
-    ],
-    "2/7": [
-      {
-        "shop": "参杯",
-        "item": "麥",
-        "sugar": "一分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "2/8": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "2/10": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "2/11": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "2/12": [
-      {
-        "shop": "林三茶研所",
-        "item": "大麥拿鐵",
-        "sugar": "一分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "2/13": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "2/14": [
-      {
-        "shop": "大茗",
-        "item": "蘋果玉露青",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$69",
-        "note": ""
-      }
-    ],
-    "2/15": [
-      {
-        "shop": "先喝道",
-        "item": "金杯烏瓦拿鐵",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "珍珠+麻粿",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "2/16": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸青茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$30",
-        "note": ""
-      }
-    ],
-    "2/17": [
-      {
-        "shop": "大茗",
-        "item": "百香翡翠青",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "2/19": [
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "2/20": [
-      {
-        "shop": "参杯",
-        "item": "香橙綠茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "赤丸",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "七奈竹",
-        "item": "古早豆漿奶茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "2/21": [
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "蘋果玉露青",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$69",
-        "note": ""
-      }
-    ],
-    "2/24": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "2/25": [
-      {
-        "shop": "林三茶研所",
-        "item": "烏龍拿鐵",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "2/26": [
-      {
-        "shop": "林三茶研所",
-        "item": "四季春茶",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      },
-      {
-        "shop": "得正",
-        "item": "香橙春烏龍",
-        "sugar": "微微糖",
-        "ice": "常溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "2/27": [
-      {
-        "shop": "COMEBUY",
-        "item": "海神",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "2/28": [
-      {
-        "shop": "三分春色",
-        "item": "焙茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "常溫",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "3/3": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/5": [
-      {
-        "shop": "有飲",
-        "item": "宇治濃抹茶拿鐵",
-        "sugar": "微糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "3/6": [
-      {
-        "shop": "UG",
-        "item": "三窨十五茉/UG奶茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "茶凍",
-        "size": "L",
-        "price": "NT$108",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "檸檬桂花青",
-        "sugar": "微糖",
-        "ice": "完全去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "3/7": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙榖麥拿鐵",
-        "sugar": "微糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/8": [
-      {
-        "shop": "萬波",
-        "item": "麥仔冬瓜露",
-        "sugar": "固定甜度",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "3/9": [
-      {
-        "shop": "我家休閒站",
-        "item": "綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "3/10": [
-      {
-        "shop": "參杯",
-        "item": "柳橙綠茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/11": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "得正",
-        "item": "香橙春烏龍",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "3/12": [
-      {
-        "shop": "珍煮丹",
-        "item": "百香雙響",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸紅茶拿鐵",
-        "sugar": "微糖",
-        "ice": "微冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "3/14": [
-      {
-        "shop": "天仁茗茶",
-        "item": "鮮奶綠",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "3/17": [
-      {
-        "shop": "上宇林",
-        "item": "美人鮮奶茶",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "3/18": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥茶",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "蜜香珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/19": [
-      {
-        "shop": "UG",
-        "item": "三窨十五茉/UG奶茶",
-        "sugar": "微微糖",
-        "ice": "熱",
-        "topping": "燕麥",
-        "size": "L",
-        "price": "NT$108",
-        "note": ""
-      }
-    ],
-    "3/20": [
-      {
-        "shop": "UG",
-        "item": "三窨十五茉",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$58",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "3/21": [
-      {
-        "shop": "龜記",
-        "item": "極品鮮乳茶",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/22": [
-      {
-        "shop": "春水堂",
-        "item": "蕎麥四季春",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "八曜和茶",
-        "item": "柚香覺醒307",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$77",
-        "note": ""
-      }
-    ],
-    "3/23": [
-      {
-        "shop": "小雅",
-        "item": "芋頭西米露牛奶",
-        "sugar": "",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "3/24": [
-      {
-        "shop": "特好喝",
-        "item": "茶王歐提",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/25": [
-      {
-        "shop": "林三茶研所",
-        "item": "四季青拿鐵",
-        "sugar": "1分糖",
-        "ice": "完全去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "ug",
-        "item": "青檸桂蜜",
-        "sugar": "微糖",
-        "ice": "微冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/26": [
-      {
-        "shop": "迷客夏",
-        "item": "香柚綠茶",
-        "sugar": "1分糖",
-        "ice": "去冰",
-        "topping": "珍珠/脆波波球",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "3/30": [
-      {
-        "shop": "先喝道",
-        "item": "莊園紅茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "3/31": [
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "4/1": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "4/2": [
-      {
-        "shop": "龜記",
-        "item": "豆漿紅茶",
-        "sugar": "1分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      }
-    ],
-    "4/3": [
-      {
-        "shop": "鮮芋仙",
-        "item": "小葉拿鐵",
-        "sugar": "半糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "4/4": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "4/5": [
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "4/7": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$100",
-        "note": ""
-      }
-    ],
-    "4/8": [
-      {
-        "shop": "瀚漟",
-        "item": "抹茶開心果奶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "4/9": [
-      {
-        "shop": "得正",
-        "item": "香橙春烏龍",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "4/10": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠+麻粿",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "可不可熟成紅茶",
-        "item": "胭脂拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$79",
-        "note": ""
-      }
-    ],
-    "4/11": [
-      {
-        "shop": "得正",
-        "item": "白毫烏龍",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      }
-    ],
-    "4/12": [
-      {
-        "shop": "清心福全",
-        "item": "隱藏版",
-        "sugar": "半糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "4/14": [
-      {
-        "shop": "迷克夏",
-        "item": "香柚綠茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "4/15": [
-      {
-        "shop": "一沐日",
-        "item": "蕎麥鮮奶茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "草仔粿",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "4/16": [
-      {
-        "shop": "上宇林",
-        "item": "紅龍鮮奶茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "太極",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "4/17": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "4/18": [
-      {
-        "shop": "UG",
-        "item": "葡柚十五茉",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      },
-      {
-        "shop": "青嵐茶飲",
-        "item": "京都焙茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "4/19": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠913茶王拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$110",
-        "note": ""
-      }
-    ],
-    "4/21": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "4/22": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "4/23": [
-      {
-        "shop": "茶聚",
-        "item": "沐蘭鮮奶紅",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$20",
-        "note": ""
-      }
-    ],
-    "4/25": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠+麻粿",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "4/26": [
-      {
-        "shop": "COMEBUY",
-        "item": "金萱拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "4/27": [
-      {
-        "shop": "杜芳子",
-        "item": "麥茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$35",
-        "note": ""
-      }
-    ],
-    "4/28": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "4/29": [
-      {
-        "shop": "迷克夏",
-        "item": "香柚綠茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "4/30": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "曼光蘋紅",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "5/1": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠新奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "5/2": [
-      {
-        "shop": "先喝道",
-        "item": "英式水果茶",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "麻粿",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "5/3": [
-      {
-        "shop": "双妃奶茶",
-        "item": "長春奶茶",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "5/4": [
-      {
-        "shop": "萬波",
-        "item": "蘭葉那堤",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "5/10": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "5/12": [
-      {
-        "shop": "上宇林",
-        "item": "太極鮮奶茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "琥珀珍珠拿鐵",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "5/13": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "5/14": [
-      {
-        "shop": "三砌茶",
-        "item": "曼光蘋紅",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "5/15": [
-      {
-        "shop": "林三茶研所",
-        "item": "烏龍鮮奶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "5/16": [
-      {
-        "shop": "三砌茶",
-        "item": "曼光蘋紅",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "5/19": [
-      {
-        "shop": "迷客夏",
-        "item": "香柚綠茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "5/20": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "5/21": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "5/22": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "5/23": [
-      {
-        "shop": "小茶齋",
-        "item": "桂花青茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$72",
-        "note": ""
-      }
-    ],
-    "5/24": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "5/25": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "5/26": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥拿鐵",
-        "sugar": "微微糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$72",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "5/27": [
-      {
-        "shop": "一點茶飲",
-        "item": "桂花青茶",
-        "sugar": "有糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "5/28": [
-      {
-        "shop": "三砌茶",
-        "item": "37茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "5/29": [
-      {
-        "shop": "三砌茶",
-        "item": "橙香冰綠",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "5/30": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "5/31": [
-      {
-        "shop": "坪林手",
-        "item": "金萱",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "6/1": [
-      {
-        "shop": "山焙",
-        "item": "金烏拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "6/2": [
-      {
-        "shop": "天仁茗茶",
-        "item": "913茶王",
-        "sugar": "無糖",
-        "ice": "常溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "6/3": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "6/4": [
-      {
-        "shop": "迷客夏",
-        "item": "玄米抹茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      },
-      {
-        "shop": "可不可熟成紅茶",
-        "item": "白玉奶茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "6/5": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "6/6": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠+麻粿",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "迷客夏",
-        "item": "台味可樂拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "6/7": [
-      {
-        "shop": "茶湯會",
-        "item": "焙茶拿鐵珍珠",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "八曜和茶",
-        "item": "和風307",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "6/8": [
-      {
-        "shop": "紳士亭茶飲",
-        "item": "鮮榨柳橙綠",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "6/9": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "6/10": [
-      {
-        "shop": "三砌茶",
-        "item": "橙香冰綠",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "6/11": [
-      {
-        "shop": "五桐號",
-        "item": "柚香荔枝凍飲",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸奶綠",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      }
-    ],
-    "6/12": [
-      {
-        "shop": "大茗",
-        "item": "鐵觀音拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸青",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      }
-    ],
-    "6/13": [
-      {
-        "shop": "UG",
-        "item": "三窨十五茉/牧場直送",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "6/14": [
-      {
-        "shop": "山焙",
-        "item": "金烏拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "6/15": [
-      {
-        "shop": "清原",
-        "item": "紫芋波波沙",
-        "sugar": "",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "6/17": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "6/18": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "6/19": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "鐵觀音拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "6/20": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "37茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "6/21": [
-      {
-        "shop": "茶湯會",
-        "item": "鐵觀音鮮奶茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "6/22": [
-      {
-        "shop": "萬波",
-        "item": "蘭葉那堤",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "6/23": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "6/24": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "蜜香珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "檸檬春烏龍",
-        "sugar": "一分糖",
-        "ice": "小碎冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "6/25": [
-      {
-        "shop": "天仁茗茶",
-        "item": "香橙綠茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$86",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "6/26": [
-      {
-        "shop": "大茗",
-        "item": "檸檬桂花青茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$69",
-        "note": ""
-      },
-      {
-        "shop": "青嵐茶飲",
-        "item": "極品青嵐茶王",
-        "sugar": "",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "NT$30",
-        "note": ""
-      }
-    ],
-    "6/27": [
-      {
-        "shop": "50嵐",
-        "item": "波霸青",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "6/28": [
-      {
-        "shop": "抿茶",
-        "item": "手炒焦糖金賞鮮奶茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": "微糖有一點甜，但最低又只能點微糖。喝起來還不錯，有點像有飲的椪糖，但比他好喝一百萬倍"
-      }
-    ],
-    "6/29": [
-      {
-        "shop": "林三茶研所",
-        "item": "黃金烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "雙料",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "6/30": [
-      {
-        "shop": "上宇林",
-        "item": "太極鮮奶茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "杜芳子",
-        "item": "桂花蜜烏龍",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "寒天",
-        "size": "L",
-        "price": "NT$70",
-        "note": "睡不著"
-      }
-    ],
-    "7/2": [
-      {
-        "shop": "珍煮丹",
-        "item": "西瓜烏龍",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": "一分糖太甜，烏龍跟西瓜汁不太搭，喝起來不清爽"
-      },
-      {
-        "shop": "comebuy",
-        "item": "嗨神",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      }
-    ],
-    "7/3": [
-      {
-        "shop": "一沐日",
-        "item": "蕎麥鮮奶茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "7/4": [
-      {
-        "shop": "得正",
-        "item": "烘吉鮮奶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "7/5": [
-      {
-        "shop": "坪林手",
-        "item": "包種茶",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "樺達三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "7/6": [
-      {
-        "shop": "山焙",
-        "item": "金烏拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "7/7": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "7/8": [
-      {
-        "shop": "參杯",
-        "item": "熟韻紅茶鮮奶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "赤丸",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "山焙",
-        "item": "黑烏拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "7/9": [
-      {
-        "shop": "珍煮丹",
-        "item": "黑糖珍珠鮮奶",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "7/11": [
-      {
-        "shop": "不夜侯製茶所",
-        "item": "U503鮮乳茶",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "7/12": [
-      {
-        "shop": "黑泷堂",
-        "item": "紅茶拿鐵",
-        "sugar": "微糖",
-        "ice": "微冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "7/16": [
-      {
-        "shop": "得正",
-        "item": "香橙春烏龍",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "黃金珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "得正",
-        "item": "紅茶鮮奶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "7/17": [
-      {
-        "shop": "山焙",
-        "item": "金烏拿鐵",
-        "sugar": "一分糖",
-        "ice": "小碎冰",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "7/18": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "7/26": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "7/27": [
-      {
-        "shop": "不夜侯",
-        "item": "503鮮乳茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "7/28": [
-      {
-        "shop": "三砌茶",
-        "item": "37茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "7/29": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "7/30": [
-      {
-        "shop": "三砌茶",
-        "item": "紅柚翡翠",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$78",
-        "note": ""
-      }
-    ],
-    "7/31": [
-      {
-        "shop": "迷客夏",
-        "item": "珍珠大正紅茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/1": [
-      {
-        "shop": "先喝道",
-        "item": "輕焙穀麥茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "蜜香珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "山焙",
-        "item": "金烏西瓜",
-        "sugar": "",
-        "ice": "固定",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": "比珍煮丹西瓜味在少一點，但比較喝得出茶香"
-      }
-    ],
-    "8/2": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/4": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "8/5": [
-      {
-        "shop": "天仁茗茶",
-        "item": "冰913珍珠拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$110",
-        "note": ""
-      }
-    ],
-    "8/7": [
-      {
-        "shop": "三砌茶",
-        "item": "37茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "小碎冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/8": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/9": [
-      {
-        "shop": "上宇林",
-        "item": "太極鮮奶茶",
-        "sugar": "不加糖",
-        "ice": "碎冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "8/10": [
-      {
-        "shop": "大茗",
-        "item": "酪梨奶蓋紅玉",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "8/11": [
-      {
-        "shop": "青山",
-        "item": "夏青",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "37茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/12": [
-      {
-        "shop": "樺達奶茶",
-        "item": "樺達奶茶三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/13": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "8/15": [
-      {
-        "shop": "山焙",
-        "item": "金烏拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "8/16": [
-      {
-        "shop": "季緣",
-        "item": "東方美人鮮奶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "烏龍茶凍",
-        "size": "L",
-        "price": "NT$85",
-        "note": "奶水，好空虛"
-      }
-    ],
-    "8/17": [
-      {
-        "shop": "清原",
-        "item": "濃芋珍珠鮮奶",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "8/18": [
-      {
-        "shop": "迷客夏",
-        "item": "香柚綠茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "8/19": [
-      {
-        "shop": "上宇林",
-        "item": "太極鮮奶茶",
-        "sugar": "二分糖",
-        "ice": "完全去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$89",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "8/20": [
-      {
-        "shop": "三砌茶",
-        "item": "37茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "8/21": [
-      {
-        "shop": "五桐號",
-        "item": "茉莉抹茶奶霜",
-        "sugar": "無糖",
-        "ice": "完全去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$89",
-        "note": ""
-      }
-    ],
-    "8/22": [
-      {
-        "shop": "50嵐",
-        "item": "重焙烏龍拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/24": [
-      {
-        "shop": "五桐號",
-        "item": "珍珠濃煮拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "8/25": [
-      {
-        "shop": "ug",
-        "item": "三音十五茉/鮮奶茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸青",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "M",
-        "price": "NT$30",
-        "note": ""
-      }
-    ],
-    "8/26": [
-      {
-        "shop": "拾玖茶屋",
-        "item": "靜岡抹茶生乳",
-        "sugar": "減醣",
-        "ice": "固定冰量",
-        "topping": "黃金珍珠",
-        "size": "L",
-        "price": "NT$107",
-        "note": ""
-      },
-      {
-        "shop": "發發",
-        "item": "青青芭樂優格",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$95",
-        "note": "蠻好喝的"
-      }
-    ],
-    "8/28": [
-      {
-        "shop": "烏弄",
-        "item": "桑椹鮮奶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "重焙烏龍拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "8/29": [
-      {
-        "shop": "三砌茶",
-        "item": "37茶王",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "蕎麥凍",
-        "size": "L",
-        "price": "NT$42",
-        "note": ""
-      }
-    ],
-    "8/30": [
-      {
-        "shop": "萬波",
-        "item": "蜂蜜金萱",
-        "sugar": "半糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "8/31": [
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "9/1": [
-      {
-        "shop": "山焙",
-        "item": "金烏歐蕾",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "9/2": [
-      {
-        "shop": "萬波",
-        "item": "白柚金萱",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "9/4": [
-      {
-        "shop": "老賴茶棧",
-        "item": "豆香紅茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": "為了善逸"
-      }
-    ],
-    "9/5": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "9/6": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$95",
-        "note": ""
-      }
-    ],
-    "9/7": [
-      {
-        "shop": "黑波堂",
-        "item": "紅茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$0",
-        "note": "冰店的珍珠，太軟"
-      }
-    ],
-    "9/8": [
-      {
-        "shop": "50嵐",
-        "item": "波霸重焙烏龍拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "大苑子",
-        "item": "百變火龍冰沙",
-        "sugar": "7分糖",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "9/9": [
-      {
-        "shop": "大茗",
-        "item": "檸檬桂花青",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "9/10": [
-      {
-        "shop": "滿上",
-        "item": "白玉珍珠紅茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "9/11": [
-      {
-        "shop": "50嵐",
-        "item": "波霸青茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "9/12": [
-      {
-        "shop": "迷客夏",
-        "item": "珍珠大正紅茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "迷客夏",
-        "item": "柳丁青茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "9/13": [
-      {
-        "shop": "青山",
-        "item": "夏青那堤",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "琥珀珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "9/15": [
-      {
-        "shop": "上宇林",
-        "item": "太極鮮奶茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$100",
-        "note": ""
-      },
-      {
-        "shop": "老賴茶棧",
-        "item": "豆香紅茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": "不挑杯還是31"
-      }
-    ],
-    "9/16": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "9/17": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      },
-      {
-        "shop": "老賴茶棧",
-        "item": "豆香紅茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": "不挑杯還是31"
-      }
-    ],
-    "9/18": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "9/19": [
-      {
-        "shop": "不夜侯",
-        "item": "503鮮乳茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "9/20": [
-      {
-        "shop": "天仁茗茶",
-        "item": "極上抹茶脆珠冰沙",
-        "sugar": "",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": "中杯，把珍珠打碎進去，喝完有點冷有點飽"
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "樺達三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "9/21": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "9/22": [
-      {
-        "shop": "三砌茶",
-        "item": "丰樂多綠",
-        "sugar": "無糖",
-        "ice": "完全去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": "很水ㄉ多多綠"
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "9/23": [
-      {
-        "shop": "樺達奶茶",
-        "item": "普洱奶茶",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": "超苦"
-      }
-    ],
-    "9/24": [
-      {
-        "shop": "青山",
-        "item": "夏青那堤",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "蕎麥珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "日出茶太",
-        "item": "抹茶拿鐵",
-        "sugar": "三分甜",
-        "ice": "微冰",
-        "topping": "黑珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": "非常之水，粉難ㄏ"
-      }
-    ],
-    "9/25": [
-      {
-        "shop": "三砌茶",
-        "item": "青梅8冰綠",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$105",
-        "note": ""
-      }
-    ],
-    "9/26": [
-      {
-        "shop": "先喝道",
-        "item": "糯烏龍",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "蜜香珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸青",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "9/27": [
-      {
-        "shop": "清原",
-        "item": "濃芋珍珠純鮮奶",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "9/28": [
-      {
-        "shop": "不夜侯",
-        "item": "青森二七仔",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": "下次可以喝喝看無糖"
-      }
-    ],
-    "9/30": [
-      {
-        "shop": "參杯",
-        "item": "抹茶鮮奶",
-        "sugar": "1分糖",
-        "ice": "去冰",
-        "topping": "赤丸珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "10/1": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "全糖",
-        "ice": "微冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/2": [
-      {
-        "shop": "三砌茶",
-        "item": "橙香冰綠",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸麵茶紅茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "10/8": [
-      {
-        "shop": "日出茶太",
-        "item": "熟成厚茶拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "10/9": [
-      {
-        "shop": "甘淋良茶",
-        "item": "柳橙3號茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "參杯",
-        "item": "冬瓜檸檬",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$40",
-        "note": ""
-      }
-    ],
-    "10/10": [
-      {
-        "shop": "迷客夏",
-        "item": "香柚綠茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "10/11": [
-      {
-        "shop": "八曜和茶",
-        "item": "柚香覺醒307",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "蜜漬白玉丸",
-        "size": "L",
-        "price": "NT$77",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸青",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "10/12": [
-      {
-        "shop": "山焙",
-        "item": "金烏西瓜",
-        "sugar": "",
-        "ice": "固定",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "10/13": [
-      {
-        "shop": "龜記",
-        "item": "豆漿紅茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "荔枝烏龍",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "10/14": [
-      {
-        "shop": "忘記了",
-        "item": "",
-        "sugar": "",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸麵茶紅茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "10/15": [
-      {
-        "shop": "天仁茗茶",
-        "item": "極上抹茶脆珠冰沙",
-        "sugar": "",
-        "ice": "",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      },
-      {
-        "shop": "三砌茶",
-        "item": "37茶王拿鐵",
-        "sugar": "一分糖",
-        "ice": "小碎冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/16": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "10/17": [
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/18": [
-      {
-        "shop": "comebuy",
-        "item": "海神奶茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/19": [
-      {
-        "shop": "得正",
-        "item": "香橙春烏龍",
-        "sugar": "微微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "10/20": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "10/21": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/22": [
-      {
-        "shop": "得正",
-        "item": "春烏龍",
-        "sugar": "微微糖",
-        "ice": "熱",
-        "topping": "黃金珍珠",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      },
-      {
-        "shop": "五桐號",
-        "item": "豆豆紅",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "10/23": [
-      {
-        "shop": "谷得好好",
-        "item": "珍珠茶那提",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/24": [
-      {
-        "shop": "清原",
-        "item": "紅茶鮮奶",
-        "sugar": "一分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "10/25": [
-      {
-        "shop": "不夜侯",
-        "item": "青森二七仔",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸青茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "10/27": [
-      {
-        "shop": "50嵐",
-        "item": "波霸青茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/28": [
-      {
-        "shop": "谷得好好",
-        "item": "紅萱紅茶",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      }
-    ],
-    "10/29": [
-      {
-        "shop": "UG",
-        "item": "三窨十五茉/UG奶茶",
-        "sugar": "1分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "comebuy",
-        "item": "嗨神奶茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/30": [
-      {
-        "shop": "大茗",
-        "item": "鐵觀音拿鐵",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "10/31": [
-      {
-        "shop": "晴喜摘",
-        "item": "蒔花鮮奶茶",
-        "sugar": "2分糖",
-        "ice": "去冰",
-        "topping": "白珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "913茶王",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      }
-    ],
-    "11/1": [
-      {
-        "shop": "青山",
-        "item": "水梨春青",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "琥珀珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": "蠻好喝的，很清爽"
-      },
-      {
-        "shop": "山焙",
-        "item": "金烏拿鐵",
-        "sugar": "一分糖",
-        "ice": "完全去冰",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "11/2": [
-      {
-        "shop": "天仁茗茶",
-        "item": "菊葉珍珠奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$60",
-        "note": "第二杯半價，超級難喝"
-      }
-    ],
-    "11/3": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/4": [
-      {
-        "shop": "得正",
-        "item": "春烏龍",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "黃金珍珠",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/5": [
-      {
-        "shop": "谷得好好",
-        "item": "珍珠茶那提",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$70",
-        "note": ""
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/6": [
-      {
-        "shop": "麻古茶坊",
-        "item": "紅萱烏龍",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      }
-    ],
-    "11/7": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/8": [
-      {
-        "shop": "林三茶研所",
-        "item": "黃金烏龍拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "雙料",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "11/9": [
-      {
-        "shop": "天仁茗茶",
-        "item": "913茶王拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$68",
-        "note": "第二杯半價"
-      }
-    ],
-    "11/10": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/11": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "11/12": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/13": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "11/14": [
-      {
-        "shop": "龜記",
-        "item": "豆漿紅茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$0",
-        "note": "科長請客"
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "M",
-        "price": "NT$60",
-        "note": ""
-      },
-      {
-        "shop": "comebuy",
-        "item": "金萱拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/15": [
-      {
-        "shop": "天仁茗茶",
-        "item": "香橙綠茶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$100",
-        "note": ""
-      }
-    ],
-    "11/16": [
-      {
-        "shop": "一沐日",
-        "item": "黃金蕎麥拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "清心福全",
-        "item": "珍珠鮮奶茶",
-        "sugar": "微糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/17": [
-      {
-        "shop": "50嵐",
-        "item": "波霸青",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "M",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/18": [
-      {
-        "shop": "迷客夏",
-        "item": "靜岡焙焙鮮奶",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$100",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "11/19": [
-      {
-        "shop": "谷得好好",
-        "item": "紅玉茶那提",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/20": [
-      {
-        "shop": "50嵐",
-        "item": "阿華田拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "11/21": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "comebuy",
-        "item": "金萱拿鐵",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/22": [
-      {
-        "shop": "八曜和茶",
-        "item": "茉妃505",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "蜜漬白玉丸",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "11/23": [
-      {
-        "shop": "清原",
-        "item": "四季青茶",
-        "sugar": "一分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "11/24": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/25": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "嫩仙草",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸四季拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/26": [
-      {
-        "shop": "晴喜摘",
-        "item": "日照東片",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "白珍珠",
-        "size": "M",
-        "price": "NT$35",
-        "note": ""
-      }
-    ],
-    "11/27": [
-      {
-        "shop": "麻古茶坊",
-        "item": "紅萱烏龍",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$55",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸四季拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/28": [
-      {
-        "shop": "再睡5分鐘",
-        "item": "四季金萱",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      }
-    ],
-    "11/29": [
-      {
-        "shop": "烏弄",
-        "item": "民間鄉冬片仔",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "杏仁凍",
-        "size": "L",
-        "price": "NT$45",
-        "note": ""
-      },
-      {
-        "shop": "清心福全",
-        "item": "隱藏版",
-        "sugar": "半糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "11/30": [
-      {
-        "shop": "清原",
-        "item": "鮮奶紅茶(青茶)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "12/1": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      },
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "12/2": [
-      {
-        "shop": "麻古茶坊",
-        "item": "粉粿橙香紅萱",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/3": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/4": [
-      {
-        "shop": "麻古茶坊",
-        "item": "波霸紅茶拿鐵",
-        "sugar": "無糖",
-        "ice": "溫熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/5": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/6": [
-      {
-        "shop": "清心福全",
-        "item": "原鄉四季",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "12/7": [
-      {
-        "shop": "50嵐",
-        "item": "麵茶四季拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "12/8": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": "點數折450點"
-      }
-    ],
-    "12/9": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "12/10": [
-      {
-        "shop": "CoCo",
-        "item": "小湯圓奶茶",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "12/11": [
-      {
-        "shop": "50嵐",
-        "item": "波霸青",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      },
-      {
-        "shop": "樺達奶茶",
-        "item": "三分甜",
-        "sugar": "熱",
-        "ice": "",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/12": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": "點數折450點"
-      },
-      {
-        "shop": "50嵐",
-        "item": "珍珠綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "M",
-        "price": "NT$60",
-        "note": ""
-      }
-    ],
-    "12/13": [
-      {
-        "shop": "ODD ONE OUT",
-        "item": "五窨茉莉鮮奶茶",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$100",
-        "note": "很普"
-      },
-      {
-        "shop": "山焙",
-        "item": "金烏拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "白玉",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/14": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/15": [
-      {
-        "shop": "谷得好好",
-        "item": "紅玉蕎麥絲那堤",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$80",
-        "note": ""
-      }
-    ],
-    "12/16": [
-      {
-        "shop": "50嵐",
-        "item": "四季奶青瑪奇朵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "波霸",
-        "size": "L",
-        "price": "NT$75",
-        "note": "喝一般四季拿鐵就好"
-      },
-      {
-        "shop": "晴喜摘",
-        "item": "獅子紅茶鮮奶茶",
-        "sugar": "二分糖",
-        "ice": "微冰",
-        "topping": "白珍珠",
-        "size": "L",
-        "price": "NT$85",
-        "note": ""
-      }
-    ],
-    "12/17": [
-      {
-        "shop": "大茗",
-        "item": "熟成油切蕎麥(無咖啡因)",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "波霸珍珠",
-        "size": "L",
-        "price": "NT$50",
-        "note": ""
-      }
-    ],
-    "12/19": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/20": [
-      {
-        "shop": "清原",
-        "item": "紅茶鮮奶",
-        "sugar": "一分糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      },
-      {
-        "shop": "天仁茗茶",
-        "item": "913珍珠拿鐵",
-        "sugar": "",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$110",
-        "note": ""
-      }
-    ],
-    "12/21": [
-      {
-        "shop": "不夜侯",
-        "item": "大村葡萄紅",
-        "sugar": "無糖",
-        "ice": "完全去冰",
-        "topping": "白玉珍珠",
-        "size": "L",
-        "price": "NT$0",
-        "note": ""
-      }
-    ],
-    "12/22": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "M",
-        "price": "NT$60",
-        "note": ""
-      },
-      {
-        "shop": "COMEBUY",
-        "item": "玫瑰普洱奶茶",
-        "sugar": "微糖",
-        "ice": "熱",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/23": [
-      {
-        "shop": "COMEBUY",
-        "item": "玫瑰普洱拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "珍珠",
-        "size": "L",
-        "price": "NT$80",
-        "note": "難喝"
-      }
-    ],
-    "12/24": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/26": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$45",
-        "note": "點數折450點"
-      }
-    ],
-    "12/27": [
-      {
-        "shop": "巃蕪",
-        "item": "龍焙神奶",
-        "sugar": "一分糖",
-        "ice": "溫",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": "還不錯ㄏ"
-      }
-    ],
-    "12/28": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠913茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$110",
-        "note": ""
-      }
-    ],
-    "12/29": [
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ],
-    "12/30": [
-      {
-        "shop": "谷得好好",
-        "item": "珍珠茶那提",
-        "sugar": "一分糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "M",
-        "price": "NT$60",
-        "note": ""
-      },
-      {
-        "shop": "COMEBUY",
-        "item": "玫瑰普洱奶茶",
-        "sugar": "微糖",
-        "ice": "熱",
-        "topping": "",
-        "size": "L",
-        "price": "NT$65",
-        "note": ""
-      }
-    ],
-    "12/31": [
-      {
-        "shop": "天仁茗茶",
-        "item": "珍珠鮮奶綠",
-        "sugar": "無糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$90",
-        "note": ""
-      },
-      {
-        "shop": "50嵐",
-        "item": "波霸綠茶拿鐵",
-        "sugar": "微糖",
-        "ice": "去冰",
-        "topping": "",
-        "size": "L",
-        "price": "NT$75",
-        "note": ""
-      }
-    ]
-  },
-  "threadsPhotosByDate": {},
   "newsItems": [
+    {
+      "date": "12/30",
+      "source": "食尚玩家",
+      "title": "CoCo珍奶39元、免費喝八曜和茶！跨年「手搖飲優惠」７間，TEA TOP買一送一",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5vZkZUZHZ2NUEzaDR5ZUhXTU9WU1ZJZU1ITHptSWlsUzdqMWtGTlRyQi1XZnhzQXVKZHhuWTk2TUc4eU0zbDhWbXBzNjdjNnZiQUEtag?oc=5",
+      "note": "CoCo珍奶特價39元，八曜和茶免費喝，TEA TOP買一送一，共七間手搖飲品牌推出跨年優惠活動。"
+    },
     {
       "date": "1/1",
       "source": "上報Up Media",
-      "title": "【2027 元旦手搖飲優惠懶人包】CoCo、Mr. WISH、可不可等 7 家飲料好康 買一送一、兩杯只要 65 元",
+      "title": "【2027 一月手搖飲優惠懶人包】CoCo、Mr. WISH、可不可等 7 家飲料好康 買一送一、兩杯只要 65 元",
       "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9vRVpFcHNMc2ZVLWhqT3paMm93dlNwT2kxNmRDX2Rfay05ME1DM24zRHJkWk5xU280ZjFQaVJReTFLQ2NlLW50LTRKUHY4UnRZUThJUTNrNzQyX1E?oc=5",
-      "note": "2027元旦手搖飲優惠懶人包，CoCo、Mr. WISH、可不可等7家品牌推出買一送一與兩杯65元好康。"
+      "note": "CoCo、Mr. WISH、可不可等七家手搖飲品牌推出一月優惠活動，祭出指定飲品買一送一以及兩杯六十五元的好康優惠。"
     },
     {
-      "date": "12/31",
-      "source": "Yahoo新聞",
-      "title": "買1送1喝到元旦！6款人氣手搖飲祭優惠 CoCo都可39元珍奶到今晚",
-      "link": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxNY19HXzhpX0RyalZfamR5MUhKT2pva0lBVVI0QlFrRUk2ek1zT3dmbnBFZkdJZ1lteHY1X2RGMEpPb3RtYVoxQ1BHZ0Z4LTFaYXhROFp5aDNkQnBrRUl2YkxIMWpqZkdtMkpXOVA2ZlBKSktmSkxuVE55cnkyQm84Z3FtOGdyU0NzZS1SZHJOb1VIMW41WVpsb251MjRIbThXUzJjVF84M19YOFdGc18wLUlheTZzX0I0eFAxZW11N21uUS1tZV9lcjdwVUNEM1ptMlVoZEZTZTBBTldEaElfUmVPa0xLRFJCcmhuakNNVldCdXEyMmRJRXpza1RqRV9vZUIyQ0RsekVWT192ZUgwSFdyVVRpMHlwUEpHc1N2V0hIQTFkVFZWNEZERjY5MHJCTFFIenBmdGVkOXRWUmhLd050d3JlWEkyZWtFdk5tdklidGNwcGlsWDA4d1ljTGhGX2V2NVRyVG5UWFQzZHhEa1RhNXVVQQ?oc=5",
-      "note": "CoCo都可等6款人氣手搖飲推出買一送一優惠活動，一路喝到元旦，CoCo珍奶更特價39元至今晚。"
+      "date": "1/1",
+      "source": "vocus",
+      "title": "2027年1月手搖飲優惠查證：茶湯會抽飲品、CoCo買一送一與2杯80元、再睡5分鐘抹茶折20元",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1lbHdqa0d6UjFVTVlnNmx6UVFWMjZ1ZlJYYWxiU0p1MC1qUk56eGlWSXotR0luVTB6MjNOQnFDLVRsR0dPcDVrcncwUGcwcmZmYXVIZ3c5YXFSN0VNNGfSAWNBVV95cUxOOHB3cDVPUklvLWhjb3pzSzhxVHlMTnJQVmo4WVFEaHhGeDJOTVA2VEFqMC1OSGEtZFhrcHhPQzh4OEZDOEd5ckVKTWFYZ01RUFNwaWdnUzg4bWk0dk51bUh4RDA?oc=5",
+      "note": "茶湯會推抽飲品活動，CoCo享買一送一與兩杯八十元優惠，再睡5分鐘抹茶系列則可折抵二十元。"
     },
     {
       "date": "12/31",
       "source": "ETtoday旅遊雲",
       "title": "手搖飲「跨年元旦」優惠　指定飲品買1送1、加10元多1杯",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Eb2ZnclBJX1UtSkNaemZfVnBBMG56VHQxUHcwTDdRRXBSNTJtM2d4NVVDcEtyY2V1MlhtT2h1NU5IN0dNTlVkN01SNUpKeTNfc1d3ZzRvdWFFQdIBT0FVX3lxTFBtRHFlN1BsWl9zY0tyV3hFU211NkdydE4tWWcyR2RZRnRpMl85QWZoVGhRdjRFSmxIQU9oTkJTLTlzYkdDX1BHZkRrZUdXVEE?oc=5",
-      "note": "跨年元旦期間各大手搖飲品牌推出優惠活動，包含指定飲品買1送1以及加10元多1杯的好康。"
-    },
-    {
-      "date": "12/30",
-      "source": "食尚玩家",
-      "title": "CoCo珍奶39元、免費喝八曜和茶！跨年「手搖飲優惠」７間，TEA TOP買一送一",
-      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5vZkZUZHZ2NUEzaDR5ZUhXTU9WU1ZJZU1ITHptSWlsUzdqMWtGTlRyQi1XZnhzQXVKZHhuWTk2TUc4eU0zbDhWbXBzNjdjNnZiQUEtag?oc=5",
-      "note": "CoCo推出珍珠奶茶特價39元，八曜和茶祭出免費喝優惠，TEA TOP則有買一送一活動。"
+      "note": "各大手搖飲品牌推出跨年元旦優惠，指定飲品可享買一送一或加十元多一杯。"
     },
     {
       "date": "12/31",
       "source": "風傳媒",
       "title": "跨年優惠一次看！CoCo都可珍奶39元、超商咖啡29元起，9 家手搖飲與超商優惠懶人包",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9iLWdJalRkNWJnQmg4aVZKTW1ocmtUU0hNbkJUNV9ZSmt2YW42SVR6cFZNWFg1akM0TEM2cXlZbXlleUdLckVwcVJhRm5qUGFK?oc=5",
-      "note": "CoCo都可跨年推出珍珠奶茶特價39元優惠，全台手搖飲與超商也同步祭出多款飲品折扣活動。"
+      "note": "CoCo都可推出跨年限定優惠，人氣珍珠奶茶特價39元，並匯集多家手搖飲與超商飲品祭出最低29元起折扣。"
     }
   ],
-  "newsUpdatedAt": "2027/01/01 09:32"
+  "newsUpdatedAt": "2027/01/02 09:32"
 }
