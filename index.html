@@ -147,9 +147,9 @@
     .kpi:nth-child(4)::before { background: var(--taro); }
     .kpi .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
     .kpi .val { font-size: 24px; font-weight: 800; margin-top: 6px; word-break: break-word; }
-    .kpi-shop-val { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
-    .kpi-shop-name { font-size: 18px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    .kpi-shop-count { font-size: 13px; color: var(--muted); font-weight: 700; line-height: 1.2; }
+    .kpi-shop-val { display: block; line-height: 1.3; word-break: break-word; }
+    .kpi-shop-name { font-size: inherit; }
+    .kpi-shop-count { font-size: 0.72em; color: var(--muted); font-weight: 700; margin-left: 4px; }
     .grid-2 {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px; margin-bottom: 16px; width: 100%;
@@ -544,7 +544,6 @@
       select, input[type="search"] { width: 100%; max-width: 100%; min-width: 0; }
       .kpis { gap: 10px; width: 100%; }
       .kpi .val { font-size: 20px; }
-      .kpi-shop-name { font-size: 15px; }
       .card { padding: 14px; width: 100%; }
       .chart-box { height: 240px; }
       .heatmap-months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -1365,9 +1364,11 @@
       document.getElementById('kpiAvg').textContent = `${rows.length ? Math.round(totalSpend / rows.length) : 0} 元`;
       const topShopEl = document.getElementById('kpiTopShop');
       if (topShops[0]) {
-        const [shopName, shopCount] = topShops[0];
-        topShopEl.title = `${shopName}（${shopCount}次）`;
-        topShopEl.innerHTML = `<span class="kpi-shop-val"><span class="kpi-shop-name">${esc(shopName)}</span><span class="kpi-shop-count">${shopCount} 次</span></span>`;
+        const maxCount = topShops[0][1];
+        const tiedShops = topShops.filter(([, count]) => count === maxCount);
+        const namesText = tiedShops.map(([name]) => name).join('、');
+        topShopEl.title = `${namesText}（${maxCount}次）`;
+        topShopEl.innerHTML = `<span class="kpi-shop-val"><span class="kpi-shop-name">${esc(namesText)}</span><span class="kpi-shop-count">(${maxCount}次)</span></span>`;
       } else {
         topShopEl.title = '';
         topShopEl.textContent = '-';
@@ -1662,7 +1663,7 @@
 
     async function syncAfterAdd(prevSig, record = null) {
       const seq = ++syncSeq;
-      showToast('已加入畫面，背景同步中…');
+      showToast('胖！背景同步中…');
 
       const targetKey = record ? makeDrinkKey(record) : '';
       const targetYear = String(record?.year || selectedYear);
@@ -1682,13 +1683,11 @@
           const sigChanged = getRowsSignature(yearRows) !== prevSig;
 
           if (foundByKey || sigChanged) {
-            showToast('胖！已與試算表對齊');
+            showToast('同步好囉！');
             return;
           }
         }
       }
-
-      showToast('已暫存畫面，尚未確認寫入試算表，請稍後下拉同步');
     }
 
     async function clearAppCachesAndReload() {
