@@ -835,6 +835,7 @@
     let gasSyncInFlight = null;
     let isSubmittingDrink = false;
     let swReg = null;
+    let savedScrollY = 0;
     const charts = {};
 
     const normShop = (s) => {
@@ -1761,11 +1762,23 @@
 
     const addBackdrop = document.getElementById('addDrinkBackdrop');
     const openAddModal = () => {
+      savedScrollY = window.scrollY || window.pageYOffset || 0;
       document.getElementById('fDate').value = getTodayLabel();
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${savedScrollY}px`;
+      document.body.style.left = '0';
+      document.body.style.right = '0';
+      document.body.style.width = '100%';
       addBackdrop.classList.add('open');
     };
     const closeAddModal = () => {
       addBackdrop.classList.remove('open');
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.left = '';
+      document.body.style.right = '';
+      document.body.style.width = '';
+      window.scrollTo(0, savedScrollY);
     };
 
     document.getElementById('openAddDrinkBtn').addEventListener('click', openAddModal);
